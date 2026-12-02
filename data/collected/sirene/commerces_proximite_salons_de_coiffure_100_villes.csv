@@ -1,0 +1,101 @@
+__id,activite,ville,code_commune,departement,region,population,etablissements,dont_employeurs,pour_10000_habitants,habitants_par_etablissement,rang_sur_les_villes,ouvertures_12_mois,fermetures_12_mois,solde_12_mois,evolution_pct,evolution_depuis,date_des_donnees
+301,Salon de coiffure,Cannes,06029,Alpes-Maritimes,Provence-Alpes-Côte d'Azur,74350,195,78,26.23,381,1,21,8,13,,,2026-11-01
+302,Salon de coiffure,Antibes,06004,Alpes-Maritimes,Provence-Alpes-Côte d'Azur,77637,144,63,18.55,539,2,11,14,-3,,,2026-11-01
+303,Salon de coiffure,Perpignan,66136,Pyrénées-Orientales,Occitanie,121616,225,104,18.5,541,3,26,23,3,,,2026-11-01
+304,Salon de coiffure,Valence,26362,Drôme,Auvergne-Rhône-Alpes,64458,119,64,18.46,542,4,17,10,7,,,2026-11-01
+305,Salon de coiffure,Troyes,10387,Aube,Grand Est,62088,113,63,18.2,549,5,13,8,5,,,2026-11-01
+306,Salon de coiffure,Béziers,34032,Hérault,Occitanie,81545,148,74,18.15,551,6,11,13,-2,,,2026-11-01
+307,Salon de coiffure,Narbonne,11262,Aude,Occitanie,57587,104,50,18.06,554,7,8,5,3,,,2026-11-01
+308,Salon de coiffure,Mulhouse,68224,Haut-Rhin,Grand Est,104978,187,125,17.81,561,8,18,12,6,,,2026-11-01
+309,Salon de coiffure,Nice,06088,Alpes-Maritimes,Provence-Alpes-Côte d'Azur,357737,626,277,17.5,571,9,95,51,44,,,2026-11-01
+310,Salon de coiffure,Nancy,54395,Meurthe-et-Moselle,Grand Est,103671,180,101,17.36,576,10,21,12,9,,,2026-11-01
+311,Salon de coiffure,Rouen,76540,Seine-Maritime,Normandie,117662,204,124,17.34,577,11,19,16,3,,,2026-11-01
+312,Salon de coiffure,Pau,64445,Pyrénées-Atlantiques,Nouvelle-Aquitaine,80441,136,71,16.91,591,12,12,13,-1,,,2026-11-01
+313,Salon de coiffure,Paris,75056,Paris,Île-de-France,2103778,3469,2263,16.49,606,13,320,210,110,,,2026-11-01
+314,Salon de coiffure,Bordeaux,33063,Gironde,Nouvelle-Aquitaine,267991,430,239,16.05,623,14,64,37,27,,,2026-11-01
+315,Salon de coiffure,Metz,57463,Moselle,Grand Est,122572,194,122,15.83,632,15,22,10,12,,,2026-11-01
+316,Salon de coiffure,Fréjus,83061,Var,Provence-Alpes-Côte d'Azur,59719,93,47,15.57,642,16,20,8,12,,,2026-11-01
+317,Salon de coiffure,Grenoble,38185,Isère,Auvergne-Rhône-Alpes,156140,242,137,15.5,645,17,15,31,-16,,,2026-11-01
+318,Salon de coiffure,Lyon,69123,Rhône,Auvergne-Rhône-Alpes,519127,802,504,15.45,647,18,67,60,7,,,2026-11-01
+319,Salon de coiffure,Colmar,68066,Haut-Rhin,Grand Est,66970,103,69,15.38,650,19,5,2,3,,,2026-11-01
+320,Salon de coiffure,Chambéry,73065,Savoie,Auvergne-Rhône-Alpes,59964,92,49,15.34,652,20,11,13,-2,,,2026-11-01
+321,Salon de coiffure,Lorient,56121,Morbihan,Bretagne,58329,88,56,15.09,663,21,11,6,5,,,2026-11-01
+322,Salon de coiffure,Bourges,18033,Cher,Centre-Val de Loire,64186,94,48,14.64,683,22,12,9,3,,,2026-11-01
+323,Salon de coiffure,Montauban,82121,Tarn-et-Garonne,Occitanie,62945,92,56,14.62,684,23,4,10,-6,,,2026-11-01
+324,Salon de coiffure,Dunkerque,59183,Nord,Hauts-de-France,86263,126,66,14.61,685,24,6,6,0,,,2026-11-01
+325,Salon de coiffure,Besançon,25056,Doubs,Bourgogne-Franche-Comté,118489,171,84,14.43,693,25,21,10,11,,,2026-11-01
+326,Salon de coiffure,Nîmes,30189,Gard,Occitanie,151839,219,104,14.42,693,26,28,32,-4,,,2026-11-01
+327,Salon de coiffure,La Rochelle,17300,Charente-Maritime,Nouvelle-Aquitaine,79851,114,68,14.28,700,27,7,10,-3,,,2026-11-01
+328,Salon de coiffure,Ajaccio,2A004,Corse-du-Sud,Corse,76320,108,69,14.15,707,28,9,6,3,,,2026-11-01
+329,Salon de coiffure,Strasbourg,67482,Bas-Rhin,Grand Est,293771,414,219,14.09,710,29,30,10,20,,,2026-11-01
+330,Salon de coiffure,Clermont-Ferrand,63113,Puy-de-Dôme,Auvergne-Rhône-Alpes,146351,205,98,14.01,714,30,18,17,1,,,2026-11-01
+331,Salon de coiffure,Toulon,83137,Var,Provence-Alpes-Côte d'Azur,179116,250,99,13.96,716,31,28,18,10,,,2026-11-01
+332,Salon de coiffure,Quimper,29232,Finistère,Bretagne,64385,89,40,13.82,723,32,6,7,-1,,,2026-11-01
+333,Salon de coiffure,Dijon,21231,Côte-d'Or,Bourgogne-Franche-Comté,161830,221,108,13.66,732,33,22,12,10,,,2026-11-01
+334,Salon de coiffure,Caen,14118,Calvados,Normandie,109400,147,101,13.44,744,34,16,18,-2,,,2026-11-01
+335,Salon de coiffure,Aix-en-Provence,13001,Bouches-du-Rhône,Provence-Alpes-Côte d'Azur,149695,201,110,13.43,745,35,21,12,9,,,2026-11-01
+336,Salon de coiffure,Tours,37261,Indre-et-Loire,Centre-Val de Loire,139259,187,118,13.43,745,36,17,15,2,,,2026-11-01
+337,Salon de coiffure,Meaux,77284,Seine-et-Marne,Île-de-France,56905,75,48,13.18,759,37,10,13,-3,,,2026-11-01
+338,Salon de coiffure,Calais,62193,Pas-de-Calais,Hauts-de-France,67571,87,50,12.88,777,38,11,7,4,,,2026-11-01
+339,Salon de coiffure,Limoges,87085,Haute-Vienne,Nouvelle-Aquitaine,129937,167,95,12.85,778,39,10,5,5,,,2026-11-01
+340,Salon de coiffure,Lille,59350,Nord,Hauts-de-France,238246,305,176,12.8,781,40,33,23,10,,,2026-11-01
+341,Salon de coiffure,Montpellier,34172,Hérault,Occitanie,310240,394,201,12.7,787,41,30,20,10,,,2026-11-01
+342,Salon de coiffure,La Seyne-sur-Mer,83126,Var,Provence-Alpes-Côte d'Azur,63732,80,37,12.55,797,42,7,6,1,,,2026-11-01
+343,Salon de coiffure,Niort,79191,Deux-Sèvres,Nouvelle-Aquitaine,59854,75,45,12.53,798,43,8,6,2,,,2026-11-01
+344,Salon de coiffure,Le Mans,72181,Sarthe,Pays de la Loire,146249,181,108,12.38,808,44,20,12,8,,,2026-11-01
+345,Salon de coiffure,Saint-Étienne,42218,Loire,Auvergne-Rhône-Alpes,173136,213,113,12.3,813,45,29,31,-2,,,2026-11-01
+346,Salon de coiffure,Avignon,84007,Vaucluse,Provence-Alpes-Côte d'Azur,92188,113,63,12.26,816,46,10,12,-2,,,2026-11-01
+347,Salon de coiffure,Angers,49007,Maine-et-Loire,Pays de la Loire,159022,194,112,12.2,820,47,28,15,13,,,2026-11-01
+348,Salon de coiffure,Annecy,74010,Haute-Savoie,Auvergne-Rhône-Alpes,132117,156,84,11.81,847,48,22,12,10,,,2026-11-01
+349,Salon de coiffure,Amiens,80021,Somme,Hauts-de-France,136449,161,97,11.8,848,49,11,6,5,,,2026-11-01
+350,Salon de coiffure,Reims,51454,Marne,Grand Est,177674,205,121,11.54,867,50,22,14,8,,,2026-11-01
+351,Salon de coiffure,Argenteuil,95018,Val-d'Oise,Île-de-France,106130,121,81,11.4,877,51,29,18,11,,,2026-11-01
+352,Salon de coiffure,Saint-Maur-des-Fossés,94068,Val-de-Marne,Île-de-France,76572,87,57,11.36,880,52,6,4,2,,,2026-11-01
+353,Salon de coiffure,Marseille,13055,Bouches-du-Rhône,Provence-Alpes-Côte d'Azur,886040,1006,480,11.35,881,53,121,98,23,,,2026-11-01
+354,Salon de coiffure,Poitiers,86194,Vienne,Nouvelle-Aquitaine,89916,102,63,11.34,882,54,12,9,3,,,2026-11-01
+355,Salon de coiffure,Le Havre,76351,Seine-Maritime,Normandie,166687,188,100,11.28,887,55,17,12,5,,,2026-11-01
+356,Salon de coiffure,Drancy,93029,Seine-Saint-Denis,Île-de-France,72390,79,50,10.91,916,56,5,7,-2,,,2026-11-01
+357,Salon de coiffure,Levallois-Perret,92044,Hauts-de-Seine,Île-de-France,68092,74,47,10.87,920,57,9,1,8,,,2026-11-01
+358,Salon de coiffure,Aubervilliers,93001,Seine-Saint-Denis,Île-de-France,88365,95,59,10.75,930,58,21,14,7,,,2026-11-01
+359,Salon de coiffure,Orléans,45234,Loiret,Centre-Val de Loire,116357,124,86,10.66,938,59,10,13,-3,,,2026-11-01
+360,Salon de coiffure,Villeurbanne,69266,Rhône,Auvergne-Rhône-Alpes,163684,172,83,10.51,952,60,20,17,3,,,2026-11-01
+361,Salon de coiffure,Saint-Nazaire,44184,Loire-Atlantique,Pays de la Loire,74568,78,44,10.46,956,61,5,7,-2,,,2026-11-01
+362,Salon de coiffure,Toulouse,31555,Haute-Garonne,Occitanie,514819,530,272,10.29,971,62,83,51,32,,,2026-11-01
+363,Salon de coiffure,Cherbourg-en-Cotentin,50129,Manche,Normandie,78258,80,57,10.22,978,63,6,5,1,,,2026-11-01
+364,Salon de coiffure,Asnières-sur-Seine,92004,Hauts-de-Seine,Île-de-France,93941,95,70,10.11,989,64,8,13,-5,,,2026-11-01
+365,Salon de coiffure,Roubaix,59512,Nord,Hauts-de-France,98286,99,53,10.07,993,65,13,13,0,,,2026-11-01
+366,Salon de coiffure,Brest,29019,Finistère,Bretagne,142346,142,81,9.98,1002,66,11,17,-6,,,2026-11-01
+367,Salon de coiffure,Nantes,44109,Loire-Atlantique,Pays de la Loire,327734,324,168,9.89,1012,67,24,26,-2,,,2026-11-01
+368,Salon de coiffure,Pantin,93055,Seine-Saint-Denis,Île-de-France,61929,61,40,9.85,1015,68,10,5,5,,,2026-11-01
+369,Salon de coiffure,Rennes,35238,Ille-et-Vilaine,Bretagne,230890,225,131,9.74,1026,69,23,14,9,,,2026-11-01
+370,Salon de coiffure,Tourcoing,59599,Nord,Hauts-de-France,98772,94,52,9.52,1051,70,22,14,8,,,2026-11-01
+371,Salon de coiffure,Versailles,78646,Yvelines,Île-de-France,84095,80,59,9.51,1051,71,6,3,3,,,2026-11-01
+372,Salon de coiffure,Sarcelles,95585,Val-d'Oise,Île-de-France,59173,56,41,9.46,1057,72,10,11,-1,,,2026-11-01
+373,Salon de coiffure,Mérignac,33281,Gironde,Nouvelle-Aquitaine,78090,72,46,9.22,1085,73,10,7,3,,,2026-11-01
+374,Salon de coiffure,Saint-Denis,93066,Seine-Saint-Denis,Île-de-France,149077,134,89,8.99,1113,74,23,15,8,,,2026-11-01
+375,Salon de coiffure,Neuilly-sur-Seine,92051,Hauts-de-Seine,Île-de-France,59538,53,38,8.9,1123,75,7,4,3,,,2026-11-01
+376,Salon de coiffure,Noisy-le-Grand,93051,Seine-Saint-Denis,Île-de-France,72978,64,35,8.77,1140,76,9,3,6,,,2026-11-01
+377,Salon de coiffure,Boulogne-Billancourt,92012,Hauts-de-Seine,Île-de-France,119019,104,65,8.74,1144,77,10,8,2,,,2026-11-01
+378,Salon de coiffure,Ivry-sur-Seine,94041,Val-de-Marne,Île-de-France,65064,56,31,8.61,1162,78,9,7,2,,,2026-11-01
+379,Salon de coiffure,Clichy,92024,Hauts-de-Seine,Île-de-France,64410,54,42,8.38,1193,79,2,4,-2,,,2026-11-01
+380,Salon de coiffure,Montreuil,93048,Seine-Saint-Denis,Île-de-France,111934,93,54,8.31,1204,80,11,9,2,,,2026-11-01
+381,Salon de coiffure,Pessac,33318,Gironde,Nouvelle-Aquitaine,67339,51,31,7.57,1320,81,3,3,0,,,2026-11-01
+382,Salon de coiffure,Maisons-Alfort,94046,Val-de-Marne,Île-de-France,56799,43,28,7.57,1321,82,2,5,-3,,,2026-11-01
+383,Salon de coiffure,Champigny-sur-Marne,94017,Val-de-Marne,Île-de-France,78072,59,32,7.56,1323,83,11,8,3,,,2026-11-01
+384,Salon de coiffure,Aulnay-sous-Bois,93005,Seine-Saint-Denis,Île-de-France,87599,64,41,7.31,1369,84,11,2,9,,,2026-11-01
+385,Salon de coiffure,Colombes,92025,Hauts-de-Seine,Île-de-France,91053,66,42,7.25,1380,85,5,11,-6,,,2026-11-01
+386,Salon de coiffure,Cergy,95127,Val-d'Oise,Île-de-France,70906,49,35,6.91,1447,86,9,2,7,,,2026-11-01
+387,Salon de coiffure,Évry-Courcouronnes,91228,Essonne,Île-de-France,66919,46,31,6.87,1455,87,6,4,2,,,2026-11-01
+388,Salon de coiffure,Vénissieux,69259,Rhône,Auvergne-Rhône-Alpes,65502,45,23,6.87,1456,88,6,5,1,,,2026-11-01
+389,Salon de coiffure,Créteil,94028,Val-de-Marne,Île-de-France,93397,64,41,6.85,1459,89,8,3,5,,,2026-11-01
+390,Salon de coiffure,Clamart,92023,Hauts-de-Seine,Île-de-France,58576,38,28,6.49,1541,90,3,1,2,,,2026-11-01
+391,Salon de coiffure,Vitry-sur-Seine,94081,Val-de-Marne,Île-de-France,93963,59,40,6.28,1593,91,5,3,2,,,2026-11-01
+392,Salon de coiffure,Rueil-Malmaison,92063,Hauts-de-Seine,Île-de-France,82874,52,40,6.27,1594,92,6,3,3,,,2026-11-01
+393,Salon de coiffure,Issy-les-Moulineaux,92040,Hauts-de-Seine,Île-de-France,67669,42,25,6.21,1611,93,3,5,-2,,,2026-11-01
+394,Salon de coiffure,Villeneuve-d'Ascq,59009,Nord,Hauts-de-France,62868,37,19,5.89,1699,94,4,5,-1,,,2026-11-01
+395,Salon de coiffure,Antony,92002,Hauts-de-Seine,Île-de-France,64263,37,29,5.76,1737,95,6,2,4,,,2026-11-01
+396,Salon de coiffure,Le Blanc-Mesnil,93007,Seine-Saint-Denis,Île-de-France,62376,35,21,5.61,1782,96,7,6,1,,,2026-11-01
+397,Salon de coiffure,Courbevoie,92026,Hauts-de-Seine,Île-de-France,82902,46,36,5.55,1802,97,2,4,-2,,,2026-11-01
+398,Salon de coiffure,Nanterre,92050,Hauts-de-Seine,Île-de-France,97783,53,39,5.42,1845,98,5,8,-3,,,2026-11-01
+399,Salon de coiffure,Villejuif,94076,Val-de-Marne,Île-de-France,60183,32,19,5.32,1881,99,6,3,3,,,2026-11-01
+400,Salon de coiffure,Bobigny,93008,Seine-Saint-Denis,Île-de-France,56927,23,11,4.04,2475,100,2,1,1,,,2026-11-01

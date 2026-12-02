@@ -1,0 +1,9 @@
+departement_nom,departement_code,nb_fiches_maps,nb_domaines_distincts,nb_domaines_analysables,nb_domaines_balisage_local,nb_domaines_horaires,taux_balisage_local_pct,taux_trio_pct
+Paris,75,1671,573,435,109,63,25.1,13.8
+Seine-et-Marne,77,1259,214,126,30,15,23.8,11.1
+Yvelines,78,1125,229,141,33,22,23.4,14.2
+Essonne,91,1115,228,137,30,17,21.9,11.7
+Hauts-de-Seine,92,1029,215,129,28,18,21.7,13.2
+Seine-Saint-Denis,93,825,142,90,22,11,24.4,12.2
+Val-de-Marne,94,1118,227,149,37,18,24.8,11.4
+Val-d'Oise,95,982,174,121,38,22,31.4,17.4

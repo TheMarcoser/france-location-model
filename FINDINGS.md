@@ -1,0 +1,50 @@
+# Findings: hairdressers and barbershops in France (Dec 2026)
+
+Live report (artifact): https://claude.ai/artifact/Q8nxpQ6ESsBHkaD59tXBxw. Its source is in `site/`.
+
+## Market size
+- 95,049 hairdressers (INSEE BPE 2025), about 719 residents each. Arrondissement rows excluded to avoid double counting.
+- SIRENE (1 May 2026): 113,610 active 96.02A establishments, 49% of them home or mobile hairdressers without a shop (57,826 shops, 55,463 home).
+- Last 5 years: 54,897 opened, 42,285 closed. Last 12 months: 11,354 opened, 8,128 closed.
+- Still open about 5 years later (2019–21 cohorts): employer salons 71%, shops 65%, men's salons 60%, home hairdressers 57%.
+
+## Men's salons
+- No official gender field. Salons were classified by business name only (barber/barbier/homme/men/gentleman…).
+- 6,591 active men's salons (5,032 with a shop). Openings rose from 66 in 2012 to 1,443 in 2025 (×22). Women's-named salons: 351; mixed: 410.
+- Men now start 26.6% of new solo hairdressing businesses (10.9% in 2012).
+
+## What explains salon density (model, pipeline/model.py and towns.py)
+- Unit: 34,770 communes plus the PLM arrondissements. Judged out of sample, leaving out one département at a time.
+- Towns of 5,000+ (n=2,198), share of differences in salons per resident predicted:
+  - age and sex: 22%
+  - + social class and income: 30%
+  - + housing and origin: 30%
+  - + jobs, tourism and rent: 32%
+  - + catchment: 35%
+  - + high street: 49%
+- Ceiling with département fixed effects: 59%. Gradient boosting: 50%, so it is not better.
+- 99 largest cities: 76% out of sample. The old 5-factor model reached 66%, and only in sample.
+- Drivers, as % per one standard deviation:
+  - cafés and restaurants with staff per resident: +15%
+  - small shops per resident: +13%
+  - biggest town within 10 km: +7%
+  - farther from a city of 50k+: +3%
+  - immigrant share: −7%
+  - households without a car: −6%
+  - second homes: −4%
+  - income: no effect
+  - population 2–20 km away: no effect
+- Age: the over-65 share alone explains 20% in towns of 5k+ and stays positive with controls. It flips only when all age groups enter together (collinearity).
+- Travel: 91% of people live in a commune with a hairdresser. For communes without one, the nearest commune with one is within 3.6 km for half of them and within 6.2 km for 90%.
+- Men's salons follow jobs per resident (+27%), the high street, and blue-collar share (+18%). The immigrant share is not significant once these are controlled.
+
+## Ranking (analysis in rank_final4.py, data in data/derived/analysis/rank_final4.json)
+- Six factors: room 25%, survival 25%, spending power 20%, young customers 15%, growth 10%, momentum 5%. Robustness checked over 3,000 random weightings.
+- Top 5: Clamart, Cergy, Rennes, Rueil-Malmaison, Toulouse.
+- Top 12 in all four versions: Clamart, Cergy, Rennes, Rueil-Malmaison, Noisy-le-Grand, Pessac.
+- Bottom: Grenoble, Aubervilliers, Montauban, Vénissieux, Roubaix.
+
+## Caveats
+- A gap between expected and actual salons does not predict later openings or survival (|r| ≤ 0.2).
+- BPE counts include home hairdressers.
+- Shop counts and salons both follow footfall, so the high-street effect is predictive, not causal.
