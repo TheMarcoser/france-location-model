@@ -6,4 +6,7 @@
 - Judge models out of sample (leave-one-département-out), not by in-sample R².
 - Publish aggregates only: no personal names of sole traders.
 - In anything client-facing, don't name specific AI providers.
-- Raw data goes in data/ (git-ignored). Scripts in pipeline/ run in the order given in README.md.
+- All data is committed in data/ (raw, collected, derived). No download is needed to re-run. Keep every file under 100 MB (split parquet if needed).
+- Scripts in pipeline/ run in the order given in README.md; old absolute paths need the mapping in README.md.
+- Read HISTORY.md for past decisions and fixes. The current task is TASK_survival.md.
+- The report is site/ (static: index.html + data.json + geo.json + sim.json), deployed on Vercel.
