@@ -53,6 +53,13 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:7px 8px;b
 #load{font-size:14px;color:var(--mute)}
 .cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--gold);color:#15161a;font-weight:600;text-decoration:none}
 @media(max-width:600px){#map{height:460px;min-height:0}table{font-size:13px}.row{grid-template-columns:7.5em minmax(0,1fr) 3.8em}.brand small{display:none}}
+.simtop{display:flex;gap:16px;flex-wrap:wrap;align-items:end}.simtop label{display:flex;flex-direction:column;gap:6px}
+.simtop select,.simtop input{font:inherit;background:#1d1f24;color:#f3ecdc;border:1px solid #3a3d45;border-radius:8px;padding:9px 10px;min-width:200px}
+.btnS{font:inherit;background:transparent;color:#cdab4f;border:1px solid #cdab4f;border-radius:8px;padding:9px 14px;cursor:pointer}
+.sl{display:grid;grid-template-columns:1fr 92px;gap:2px 12px;align-items:center;margin:0 0 12px}.sl label{font-size:14px}.sl output{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.sl input[type=range]{grid-column:1/3;width:100%;accent-color:#cdab4f}.sl .chg{color:#cdab4f}
+.bigN{font-size:56px;font-weight:600;line-height:1;color:#f3ecdc}.gapP{font-size:20px;margin:10px 0 0}
+.push{display:grid;grid-template-columns:1fr 60px;gap:4px 10px;font-size:14px}.push .u{color:#cdab4f}.push .d{color:#c9c3b5}
 </style></head><body>
 <div class="brand"><a class="wm" href="https://100horizon.com"><b>100</b><span>horizon</span></a><small>Market brief · Barbershops and hair salons · France · December 2026</small></div>
 <header class="band"><div class="wrap">
@@ -86,6 +93,15 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:7px 8px;b
 </div></section>
 <section class="band" id="model"><div class="wrap">
 <h2>What explains where salons are: a model of every town in France</h2>
+<div class="note" style="max-width:900px;margin:0 0 26px"><b style="color:#cdab4f">In one minute.</b> The model guesses how many hairdressers a town should have, given who lives there and what the town is like. Its score (R²) is the share of the real differences between towns it gets right. We test it on towns it has never seen, so the score is honest.
+<div class="scroll" style="margin-top:14px"><table><thead><tr><th></th><th>Old model</th><th>New model</th></tr></thead><tbody>
+<tr><td>Places used</td><td>99 largest cities</td><td>All 34,770 communes and arrondissements; scored on the 2,198 towns of 5,000+</td></tr>
+<tr><td>What it knows</td><td>5 things: over-65 share, jobs per resident, income, poverty, students</td><td>34 things: age, sex, class, income, movers, housing, origin, jobs, tourism, rents, surroundings, high street</td></tr>
+<tr><td>Score, all hairdressers</td><td>66%, checked only on the same 99 cities (flattering)</td><td><b>49%</b> on towns of 5,000+ it never saw; <b>76%</b> on the 99 big cities it never saw</td></tr>
+<tr><td>Score, salons with a shop</td><td>not tested</td><td><b>37%</b> (home hairdressers excluded)</td></tr>
+<tr><td>Score, men's salons by name</td><td>not tested</td><td><b>16%</b>: weak, because most barbers don't say it in their name and most small towns have none</td></tr>
+<tr><td>Biggest single factor</td><td>Over-65 share</td><td>The high street: small shops, cafés and restaurants per resident</td></tr></tbody></table></div>
+<p class="small" style="margin:12px 0 0">So for a barbershop: about half of why one town has more salons than another is explained by data you can look up. The other half is the street, the premises, the owner and the price. You can try it on any town in the simulator below.</p></div>
 <p style="max-width:860px">The five-factor model above uses 99 cities. To get further we rebuilt it on all <span id="mN"></span> communes and Paris, Lyon and Marseille arrondissements in mainland France. We added the 2023 census (age, sex, social class, people who moved in during the last year, second homes, flats, households without a car), 2023 income, the 2022 immigrant share, salaried jobs, rents, hotels, and the location of every active business in the register. For each place we also measured its surroundings: population 0–2, 2–5, 5–10, 10–20 and 20–40 km away, distance to the nearest salon and to the nearest city of 50,000, and whether it is the biggest town within 10 km.</p>
 <p style="max-width:860px">The fair test is towns of 5,000 residents or more (<span id="mT"></span> of them), where a barbershop would open. How much of the difference in salons per resident can the model predict for a département it has never seen? Each département is left out in turn, the model is fitted on the rest, then checked on the one left out. Population alone predicts nothing here: big towns don't have more salons per person.</p>
 <div class="grid2" style="gap:36px;align-items:start">
@@ -99,9 +115,20 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:7px 8px;b
 <p class="small mute">Caution: shops and salons both follow footfall, so this is a strong predictor, not proof that shops create salons. For a founder the lesson is the same: pick the busy street, not the quiet residential area with "no competition".</p></div>
 <div><h3>How far people go for a haircut</h3><p>91% of people in mainland France live in a commune with at least one hairdresser. The other 9% live in communes with none. For half of those communes the nearest one with a hairdresser is within 3.6 km, and for 9 in 10 within 6.2 km (straight-line distance between town centres). That matches INSEE's access studies: hairdressers are an everyday service, and half the population reaches everyday services in under 4 minutes by road. In sparse areas it is about 6 minutes, and 10 in very sparse ones. In practice a salon's catchment is its own town and the next few kilometres. In cities it is the neighbourhood: we model Paris, Lyon and Marseille by arrondissement for that reason.</p></div></div>
 <div class="grid2" style="gap:36px;margin-top:28px;align-items:start">
-<div><h3>Who has more salons, and who fewer</h3><p>Towns with many children, many second homes or many households without a car have fewer salons per resident. Older towns have more: in towns of 5,000+, the over-65 share alone explains 20% of the differences and stays clearly positive after adding income and the high street. It only changes sign when every age group goes into the model together, because the groups overlap so much. Income has no clear effect once the rest is known, as in the city model. Towns with a higher immigrant share have about 7% fewer registered salons for a typical difference. Part of the demand may go to home or informal hairdressing that registers don't count well. We can't separate the two.</p></div>
+<div><h3>Who has more salons, and who fewer</h3><p>Towns with many children, many second homes or many households without a car have fewer salons per resident. Age works through the mix. Compared with adults aged 25–64, every other group comes with fewer salons per resident: children most, then over-65s, then 15–24s. Adults of working age are the core clientele. Older towns still have more salons than towns full of children, which is why the over-65 share alone explains 20% of the differences between towns of 5,000+. Income has no clear effect once the rest is known, as in the city model. Towns with a higher immigrant share have about 7% fewer registered salons for a typical difference. Part of the demand may go to home or informal hairdressing that registers don't count well. We can't separate the two.</p></div>
 <div><h3>Men's salons follow jobs and the high street</h3><p>We ran the same model on the roughly 4,800 shop salons in mainland France whose name marks them as men's. They cluster where people work: a typical difference in jobs per resident goes with 27% more men's salons, and the high street matters even more than for salons overall. They are more common in towns with more blue-collar workers (+18%) and in flats, and less common where households have no car. Once these are known, the immigrant share has no clear link with men's salons. Being in a town of commuters and workers is what counts.</p></div></div>
 <p class="small mute" style="margin-top:24px">What stays unexplained (about half): the street and premises a salon picks, the owner's skill and reputation, prices, and hairdressers working from home, who are counted in INSEE's salon numbers but follow a different logic. Sources: INSEE BPE 2025, census 2023 and 2022 (Iris), Filosofi 2023, URSSAF 2025, SIRENE May 2026, rents 2023 (Ministère du Logement). Poisson model on all places, linear model on log salons per resident for towns of 5,000+, robust standard errors.</p>
+</div></section>
+<section class="band alt" id="sim"><div class="wrap">
+<h2>Simulator: how many salons should this town have?</h2>
+<p style="max-width:860px">Pick a town of 5,000+ residents. The model gives the number of salons a town like it usually has, next to the real number. Then move the sliders to see what changes the answer: a younger town, more cafés, a new district. It's the same model as above, with each town's own data loaded.</p>
+<div class="simtop"><label class="small mute">Model<select id="sB"></select></label>
+<label class="small mute" style="flex:1;min-width:220px">Town<div class="search" style="position:relative"><input id="sQ" type="search" placeholder="Type a town, e.g. Poitiers, Paris 11e…" autocomplete="off"><div class="res" id="sRes"></div></div></label>
+<button id="sReset" class="btnS">Reset to real values</button></div>
+<div class="grid2" style="gap:36px;align-items:start;margin-top:22px">
+<div id="sOut"></div>
+<div><h3 style="margin-top:0">What if…</h3><div id="sSl"></div></div></div>
+<p class="small mute" style="margin-top:22px">How to read it: "expected" is what towns with the same profile have on average, after testing on towns the model never saw. The range is where 8 in 10 similar towns fall. A town above its range is crowded; below it, there may be room, but the model can't see the street, rents or competitors' quality. The sliders change one thing and keep the rest of the town as it is. That's a what-if, not a forecast: real towns rarely change one thing alone.</p>
 </div></section>
 
 <section class="band"><div class="wrap"><h2>Six things the data says that you wouldn't guess</h2>
@@ -343,4 +370,65 @@ function statics(){const t=D.tot;const AV=t.r;
  build();fit();paint();$('load').remove();new ResizeObserver(()=>{fit();draw()}).observe(box)}
  catch(err){$('load').textContent='Could not load the data: '+err.message}})();
 }
+</script><script>
+(async()=>{try{
+const S=await (await fetch('sim.json')).json(),C=S.cols,ix=Object.fromEntries(C.map((c,i)=>[c,i])),rows=S.rows,M=S.models;
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=n=>Number(n).toLocaleString('en-GB');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+let B='hair',town=rows.find(r=>r[0]==='Poitiers')||rows[0],X={};
+$('sB').innerHTML=Object.entries(M).map(([k,m])=>'<option value="'+k+'">'+esc(m.label)+' · score '+Math.round(m.r2.full*100)+'%</option>').join('');
+const pc=v=>(v*100).toFixed(1)+'%';
+// sliders in natural units: key, label, toModel(x), fromModel(v), fmt, step
+const SL=[
+['lpop','Residents',x=>Math.log(x),v=>Math.exp(v),x=>fmt(Math.round(x)),'pop'],
+['sh014','Children under 15 (instead of adults 25–64)',x=>x/100,v=>v*100,x=>x.toFixed(1)+'%'],
+['sh1524','Aged 15–24 (instead of adults 25–64)',x=>x/100,v=>v*100,x=>x.toFixed(1)+'%'],
+['sh65','Aged 65+ (instead of adults 25–64)',x=>x/100,v=>v*100,x=>x.toFixed(1)+'%'],
+['lmed','Median income (per person, yearly)',x=>Math.log(x),v=>Math.exp(v),x=>'€'+fmt(Math.round(x/100)*100)],
+['pov','Poverty rate',x=>x,v=>v,x=>x.toFixed(1)+'%'],
+['movers','Moved in during the last year',x=>x/100,v=>v*100,x=>x.toFixed(1)+'%'],
+['sh_imm','Immigrant residents',x=>x/100,v=>v*100,x=>x.toFixed(1)+'%'],
+['sh_appt','Homes that are flats',x=>x/100,v=>v*100,x=>x.toFixed(0)+'%'],
+['sh_nocar','Households without a car',x=>x/100,v=>v*100,x=>x.toFixed(0)+'%'],
+['sh_sec','Second homes',x=>x/100,v=>v*100,x=>x.toFixed(1)+'%'],
+['ljpr','Jobs per resident',x=>Math.log(x),v=>Math.exp(v),x=>x.toFixed(2)],
+['hs','Small shops per 1,000 residents',x=>Math.log1p(x),v=>Math.expm1(v),x=>x.toFixed(0)],
+['lfood','Cafés and restaurants with staff, per 1,000',x=>Math.log1p(x),v=>Math.expm1(v),x=>x.toFixed(1)],
+['ltour','Hotels and tourist lodgings, per 1,000',x=>Math.log1p(x),v=>Math.expm1(v),x=>x.toFixed(2)],
+['ld_pole50k','Distance to a city of 50,000+ (km)',x=>Math.log(x+1),v=>Math.exp(v)-1,x=>x.toFixed(0)+' km']];
+const colOf=k=>k==='hs'?'hs_'+B:k, rngOf=k=>S.range[colOf(k)];
+const mean={};for(const c of C.slice(3))if(typeof rows[0][ix[c]]==='number'){let s=0;for(const r of rows)s+=r[ix[c]];mean[c]=s/rows.length}
+function load(){X={};for(const c of C.slice(3))X[c]=town[ix[c]];X.hs=town[ix['hs_'+B]];X.pop=town[ix.pop]}
+function predict(x){const m=M[B];let y=m.coef.const;for(const v of m.X){const key=v==='hs_shops'?'hs':v;y+=m.coef[v]*x[key]}
+ const p=x.pop/1000;return{e:Math.max(0,Math.exp(y)*m.smear*p-.5),lo:Math.max(0,Math.exp(y-1.2816*m.sd)*p-.5),hi:Math.exp(y+1.2816*m.sd)*p-.5,y}}
+function sliders(){ $('sSl').innerHTML=SL.map(([k,lab,to,fr,f],i)=>{const r=rngOf(k)||[X[k],X[k]];let lo=fr(Math.min(r[0],X[k])),hi=fr(Math.max(r[1],X[k]));if(k==='lpop'){lo=5000;hi=Math.max(hi,fr(X[k])*1.5)}
+ const v=fr(X[k]),st=(hi-lo)/200;return '<div class="sl"><label for="s'+i+'">'+lab+'</label><output id="o'+i+'">'+f(v)+'</output><input type="range" id="s'+i+'" min="'+lo+'" max="'+hi+'" step="'+st+'" value="'+v+'"></div>'}).join('')+
+ '<div class="sl"><label><input type="checkbox" id="sTop" '+(X.is_top10?'checked':'')+'> Biggest town within 10 km</label><span></span></div>'+
+ '<div class="sl"><label for="sAdd">Salons you add (opening yours)</label><output id="oAdd">0</output><input type="range" id="sAdd" min="0" max="10" step="1" value="0"></div>';
+ SL.forEach(([k,lab,to,fr,f],i)=>{$('s'+i).oninput=e=>{const x=+e.target.value;X[k]=to(x);if(k==='lpop')X.pop=x;$('o'+i).textContent=f(x);$('o'+i).classList.add('chg');out()}});
+ $('sTop').onchange=e=>{X.is_top10=e.target.checked?1:0;out()};$('sAdd').oninput=e=>{$('oAdd').textContent=e.target.value;out()}}
+function out(){const m=M[B],p=predict(X),real0={};load.call;const act=town[ix['n_'+B]]+ +($('sAdd')?$('sAdd').value:0);
+ const base={};for(const c of C.slice(3))base[c]=town[ix[c]];base.hs=town[ix['hs_'+B]];base.pop=town[ix.pop];const p0=predict(base);
+ const changed=Math.abs(p.e-p0.e)>.05;const gap=p.e-act;
+ // drivers vs average town of 5,000+
+ const G={sh014:'Age mix',sh1524:'Age mix',sh65:'Age mix',sh80:'Age mix',male2064:'Age mix',sh65_10:'Age mix',cadres:'Social class (town and area)',ouvriers:'Social class (town and area)',cadres_10:'Social class (town and area)',lmed:'Income and poverty',pov:'Income and poverty',lmed_10:'Income and poverty',lpopr_0_2:'Surroundings (nearby towns, big cities)',lpopr_2_5:'Surroundings (nearby towns, big cities)',lpopr_5_10:'Surroundings (nearby towns, big cities)',lpopr_10_20:'Surroundings (nearby towns, big cities)',is_top10:'Surroundings (nearby towns, big cities)',ld_pole50k:'Surroundings (nearby towns, big cities)',hs_shops:'Small shops',lfood:'Cafés and restaurants',sh_imm:'Immigrant share',ljpr:'Jobs per resident',sh_nocar:'Households without a car',sh_sec:'Second homes',lpop:'Town size',movers:'New arrivals',sh_appt:'Flats',ltour:'Tourism',lrent:'Rents'};
+ const agg={};for(const v of m.X){const key=v==='hs_shops'?'hs':v,mu=v==='hs_shops'?mean['hs_'+B]:mean[v],g=G[v]||v;agg[g]=(agg[g]||0)+m.coef[v]*(X[key]-mu)}
+ const contrib=Object.entries(agg).sort((a,b)=>b[1]-a[1]);const up=contrib.slice(0,4).filter(x=>x[1]>.01),dn=contrib.slice(-4).reverse().filter(x=>x[1]<-.01);const lab={};
+ const pct=x=>(x>0?'+':'−')+Math.abs(Math.round((Math.exp(x)-1)*100))+'%';
+ const verdict=act>p.hi?'More salons than towns like it: crowded.':act<p.lo?'Fewer salons than towns like it: possible room.':'Within the normal range for towns like it.';
+ $('sOut').innerHTML='<h3 style="margin-top:0">'+esc(town[0])+' <span class="mute" style="font-weight:400">'+esc(town[1])+'</span></h3><p class="small mute" style="margin:0 0 14px">'+esc(m.label)+'</p>'+
+ '<div style="display:flex;gap:34px;flex-wrap:wrap"><div><div class="small mute">Expected'+(changed?' (with your changes)':'')+'</div><div class="bigN">'+Math.round(p.e)+'</div><div class="small mute">8 in 10 similar towns: '+Math.round(p.lo)+'–'+Math.round(p.hi)+'</div></div>'+
+ '<div><div class="small mute">Actual'+(+$('sAdd')?.value?' (+ yours)':'')+'</div><div class="bigN" style="color:#cdab4f">'+fmt(act)+'</div><div class="small mute">'+(act?fmt(Math.round(X.pop/act))+' residents each':'none')+'</div></div></div>'+
+ '<p class="gapP">'+(gap>=0.5?'Room for about <b>'+Math.round(gap)+'</b> more':gap<=-0.5?'<b>'+Math.round(-gap)+'</b> more than expected':'Right on what\'s expected')+'. '+verdict+'</p>'+
+ (changed?'<p class="small" style="margin:6px 0 0">Real town: expected '+Math.round(p0.e)+'. Your changes move it by '+(p.e-p0.e>0?'+':'')+Math.round(p.e-p0.e)+'.</p>':'')+
+ '<h3 style="margin-top:22px">Why, compared with an average town of 5,000+</h3><div class="push">'+up.map(x=>'<span>'+esc(lab[x[0]]||x[0])+'</span><span class="u" style="text-align:right">'+pct(x[1])+'</span>').join('')+dn.map(x=>'<span>'+esc(lab[x[0]]||x[0])+'</span><span class="d" style="text-align:right">'+pct(x[1])+'</span>').join('')+'</div>'+
+ '<p class="small mute" style="margin-top:8px">Effect on salons per resident of how this town differs from the average, other things equal. Model score: '+Math.round(m.r2.full*100)+'% of differences between towns predicted (out of sample).</p>'}
+function setTown(r){town=r;load();sliders();out();$('sQ').value=r[0]}
+$('sB').onchange=e=>{B=e.target.value;setTown(town)};$('sReset').onclick=()=>setTown(town);
+const nm=rows.map(r=>[norm(r[0]),r]);$('sQ').oninput=e=>{const q=norm(e.target.value.trim());if(q.length<2){$('sRes').innerHTML='';$('sRes').style.display='none';return}
+ const hit=nm.filter(([n])=>n.startsWith(q)).concat(nm.filter(([n])=>!n.startsWith(q)&&n.includes(q))).slice(0,8);
+ $('sRes').style.display=hit.length?'block':'none';$('sRes').innerHTML=hit.map(([n,r],i)=>'<button data-i="'+rows.indexOf(r)+'">'+esc(r[0])+' <span class="mute">'+esc(r[1])+' · '+fmt(r[2])+'</span></button>').join('');
+ $('sRes').querySelectorAll('button').forEach(b=>b.onclick=()=>{setTown(rows[+b.dataset.i]);$('sRes').innerHTML='';$('sRes').style.display='none'})};
+setTown(town);
+}catch(e){document.getElementById('sOut').textContent='Could not load the simulator: '+e.message}})();
 </script></body></html>
