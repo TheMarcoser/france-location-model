@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barbershops in France · 100horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a 100horizon market brief, plain and direct, every number sourced
+   IDEA: the first pages of a feasibility report, written for someone about to sign a lease
+   PICTURE: a commune-level map of France, gold where salons crowd, blue where they are scarce
+   COLOUR and TYPE: brand near-black #15161a, gold #cdab4f, cream #f3ecdc, champagne #e2cfa3; DM Sans only
+   LAYOUT: finding + figures, map with legend panel, then one question a founder asks per band, sources last */
+:root{color-scheme:dark;--bg:#15161a;--bg2:#1c1d22;--bg3:#24262c;--ink:#f3ecdc;--mute:#a7a296;--line:#2f3138;--gold:#cdab4f;--champ:#e2cfa3;--lo:#5f7fb0;--zero:#26282e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--bg2)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.wm{font-weight:800;font-size:22px;letter-spacing:-.01em;text-decoration:none}.wm b{color:#f3ecdc;font-weight:800}.wm span{color:var(--champ);font-weight:600}
+.brand small{color:var(--mute);font-size:14px}
+h1,h2,h3{font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .45em;letter-spacing:-.015em}
+h1{font-size:clamp(32px,4.8vw,52px)}h1 em{font-style:normal;color:var(--gold)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:18px}
+p{max-width:68ch;margin:0 0 1em}.mute{color:var(--mute)}.small{font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:22px;margin-top:28px;border-top:1px solid var(--line);padding-top:22px}
+.kpi b{display:block;font-weight:600;font-size:clamp(30px,3.6vw,42px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.02em}.kpi span{font-size:14px;color:var(--mute)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:340px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+#map{height:min(78vh,760px);min-height:420px;background:#101114;border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none;cursor:grab}#map.drag{cursor:grabbing}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ctrl button,.ctrl input{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--ink);cursor:pointer}
+.ctrl button[aria-pressed=true]{background:var(--gold);color:#15161a;border-color:var(--gold);font-weight:600}
+.ctrl input{cursor:text;border-radius:10px;width:min(260px,100%)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--champ);outline-offset:2px}
+.search{position:relative}.res{position:absolute;z-index:5;top:48px;left:0;right:0;background:var(--bg2);border:1px solid var(--line);border-radius:10px;display:none;max-height:300px;overflow:auto}
+.res button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;min-height:40px;background:none}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:22px;cursor:pointer}
+#tip{position:absolute;pointer-events:none;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;box-shadow:0 8px 24px rgb(0 0 0/.4);display:none;z-index:4;max-width:250px}
+#tip b{font-size:16px}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px}
+.leg{list-style:none;margin:10px 0 0;padding:0}.leg li{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:15px}
+.leg i{width:26px;height:16px;border-radius:3px;flex:none}.leg em{margin-left:auto;font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+#sel{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;min-height:120px}
+.dl{display:grid;grid-template-columns:auto auto;gap:2px 12px;font-size:15px;margin:6px 0 0}.dl dt{color:var(--mute)}.dl dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:clamp(28px,4vw,56px)}
+.row{display:grid;grid-template-columns:10em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.row .bar{height:14px;border-radius:2px}.row span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--champ)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mute);font-weight:500;font-size:14px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px}
+.card{background:var(--bg3);border-radius:12px;padding:22px}.card .big{font-size:clamp(28px,3vw,36px);font-weight:600;color:var(--gold);line-height:1}
+.note{border-left:2px solid var(--gold);padding-left:14px;color:var(--mute);font-size:14px;max-width:68ch}
+#load{font-size:14px;color:var(--mute)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--gold);color:#15161a;font-weight:600;text-decoration:none}
+@media(max-width:600px){#map{height:460px;min-height:0}table{font-size:13px}.row{grid-template-columns:7.5em minmax(0,1fr) 3.8em}.brand small{display:none}}
+</style></head><body>
+<div class="brand"><a class="wm" href="https://100horizon.com"><b>100</b><span>horizon</span></a><small>Market brief · Barbershops and hair salons · France · December 2026</small></div>
+<header class="band"><div class="wrap">
+<h1>France has <em>95,049</em> hair salons. Where can a new barbershop still work?</h1>
+<p class="lead">One salon for every 719 residents on average. Older towns have far more salons, half of all hairdressing businesses have no shop, and men's salons are the fastest-growing segment by far: 22 times more openings in 2025 than in 2012. Once you account for who lives where, how long salons survive and how many barbers are already there, a handful of towns stand out.</p>
+<div class="kpis" id="kpis"></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="ctrl" role="toolbar" aria-label="Map view">
+<button id="v-dens" aria-pressed="true">Salons per 10,000 residents</button>
+<button id="v-count" aria-pressed="false">Number of salons</button>
+<button id="v-zero" aria-pressed="false">Communes with no salon</button>
+<button id="v-dep" aria-pressed="false">By département</button>
+<div class="search"><input id="q" type="search" placeholder="Find a commune…" autocomplete="off" aria-label="Find a commune"><div class="res" id="res"></div></div>
+</div>
+<div class="mapgrid">
+<div class="fig" id="map"><canvas id="cv"></canvas><div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Reset view">⟲</button></div><div id="tip"></div><p id="load" style="position:absolute;left:16px;top:10px">Loading map data…</p></div>
+<aside class="panel"><h3 id="legT">Salons per 10,000 residents</h3><p class="small mute" id="legN" style="margin:0"></p><ul class="leg" id="leg"></ul>
+<div id="sel"><p class="small mute">Hover or tap a commune for its numbers. Scroll or pinch to zoom, drag to move.</p></div></aside>
+</div>
+<p class="small mute" style="margin-top:10px">Mainland France and Corsica, 2025. A village with one salon and a few hundred residents shows a high rate; the département view is steadier. Overseas départements are in the rankings below.</p>
+</div></section>
+
+<section class="band alt" id="drivers"><div class="wrap grid2">
+<div><h2>Age, not money, decides how many salons a town has</h2>
+<p>We tested five things against salon density in France's 99 largest cities. The share of residents aged 65 and over explains more than half of the differences on its own (across all 2,198 towns of 5,000+ it explains 20%, see the full model below). Each extra point of over-65s goes with about 0.75 more salons per 10,000 residents. Together the five factors explain <span id="r2"></span> of the differences.</p>
+<div class="scroll"><table id="drvT"></table></div>
+<p class="small mute">Strength is how sure the model is of the effect (t statistic): above 2 is clear, below 1 is noise. Each effect holds the other four constant.</p></div>
+<div><div class="fig" style="min-height:380px"><svg id="ages" role="img" aria-label="Share of residents aged 65 and over against salons per 10,000 residents, 99 largest cities"></svg></div><p class="small mute">99 largest cities, 2025 salon counts, 2023 age structure. Gold: more salons than the national rate.</p></div>
+</div></section>
+<section class="band" id="model"><div class="wrap">
+<h2>What explains where salons are: a model of every town in France</h2>
+<p style="max-width:860px">The five-factor model above uses 99 cities. To get further we rebuilt it on all <span id="mN"></span> communes and Paris, Lyon and Marseille arrondissements in mainland France. We added the 2023 census (age, sex, social class, people who moved in during the last year, second homes, flats, households without a car), 2023 income, the 2022 immigrant share, salaried jobs, rents, hotels, and the location of every active business in the register. For each place we also measured its surroundings: population 0–2, 2–5, 5–10, 10–20 and 20–40 km away, distance to the nearest salon and to the nearest city of 50,000, and whether it is the biggest town within 10 km.</p>
+<p style="max-width:860px">The fair test is towns of 5,000 residents or more (<span id="mT"></span> of them), where a barbershop would open. How much of the difference in salons per resident can the model predict for a département it has never seen? Each département is left out in turn, the model is fitted on the rest, then checked on the one left out. Population alone predicts nothing here: big towns don't have more salons per person.</p>
+<div class="grid2" style="gap:36px;align-items:start">
+<div><h3>Share of the differences predicted, towns of 5,000+</h3><div id="mSteps"></div>
+<p class="small mute">Out of sample (each département predicted by a model that never saw it). A few blocks lower the score slightly: they add noise, not information. A version that also knows each town's département reaches <span id="mFE"></span>, a rough ceiling for what public data can explain. A machine-learning model (gradient boosting) on the same variables does no better (<span id="mGB"></span>), so we kept the simple, readable one.</p>
+<div class="note" style="margin-top:18px">On the 99 largest cities the new model predicts <b id="m99"></b> of the differences out of sample. The old five-factor model reached 66% only on the data it was fitted on. The ranking below now uses the new model to measure "room".</div></div>
+<div><h3>What moves salon numbers, towns of 5,000+</h3><div class="scroll"><table id="mDrv"></table></div>
+<p class="small mute">Effect of a typical difference between towns (one standard deviation) on salons per resident, with everything else in the table held constant. Clarity is the t statistic: above 3 is very clear, under 2 is noise.</p></div></div>
+<div class="grid2" style="gap:36px;margin-top:34px;align-items:start">
+<div><h3>Salons follow the high street, not where people sleep</h3><p>The strongest predictor by far is how many small shops, cafés and restaurants a town has per resident. Hairdressers sit where people already go to shop and eat. Retail outlets with employees (supermarkets, chains) predict salons less well than the count of all small shops: the independent high street is what matters. Once you know a town's high street, the population living 2 to 20 km around adds almost nothing. Being the biggest town within 10 km adds about 7%. Every doubling of the distance to a city of 50,000 adds about 2%, because fewer people leave town for a haircut.</p>
+<p class="small mute">Caution: shops and salons both follow footfall, so this is a strong predictor, not proof that shops create salons. For a founder the lesson is the same: pick the busy street, not the quiet residential area with "no competition".</p></div>
+<div><h3>How far people go for a haircut</h3><p>91% of people in mainland France live in a commune with at least one hairdresser. The other 9% live in communes with none. For half of those communes the nearest one with a hairdresser is within 3.6 km, and for 9 in 10 within 6.2 km (straight-line distance between town centres). That matches INSEE's access studies: hairdressers are an everyday service, and half the population reaches everyday services in under 4 minutes by road. In sparse areas it is about 6 minutes, and 10 in very sparse ones. In practice a salon's catchment is its own town and the next few kilometres. In cities it is the neighbourhood: we model Paris, Lyon and Marseille by arrondissement for that reason.</p></div></div>
+<div class="grid2" style="gap:36px;margin-top:28px;align-items:start">
+<div><h3>Who has more salons, and who fewer</h3><p>Towns with many children, many second homes or many households without a car have fewer salons per resident. Older towns have more: in towns of 5,000+, the over-65 share alone explains 20% of the differences and stays clearly positive after adding income and the high street. It only changes sign when every age group goes into the model together, because the groups overlap so much. Income has no clear effect once the rest is known, as in the city model. Towns with a higher immigrant share have about 7% fewer registered salons for a typical difference. Part of the demand may go to home or informal hairdressing that registers don't count well. We can't separate the two.</p></div>
+<div><h3>Men's salons follow jobs and the high street</h3><p>We ran the same model on the roughly 4,800 shop salons in mainland France whose name marks them as men's. They cluster where people work: a typical difference in jobs per resident goes with 27% more men's salons, and the high street matters even more than for salons overall. They are more common in towns with more blue-collar workers (+18%) and in flats, and less common where households have no car. Once these are known, the immigrant share has no clear link with men's salons. Being in a town of commuters and workers is what counts.</p></div></div>
+<p class="small mute" style="margin-top:24px">What stays unexplained (about half): the street and premises a salon picks, the owner's skill and reputation, prices, and hairdressers working from home, who are counted in INSEE's salon numbers but follow a different logic. Sources: INSEE BPE 2025, census 2023 and 2022 (Iris), Filosofi 2023, URSSAF 2025, SIRENE May 2026, rents 2023 (Ministère du Logement). Poisson model on all places, linear model on log salons per resident for towns of 5,000+, robust standard errors.</p>
+</div></section>
+
+<section class="band"><div class="wrap"><h2>Six things the data says that you wouldn't guess</h2>
+<div class="cards" id="surp"></div></div></section>
+
+
+<section class="band alt" id="flows"><div class="wrap">
+<h2>Five years of openings and closures</h2>
+<p>From the national business register (SIRENE, snapshot of 1 May 2026): every hairdressing business ever registered, with its opening date and, if it closed, its closing date. Over the five years to May 2026, <span id="f5"></span></p>
+<div class="grid2">
+<div><h3>Openings and closures per year, all hairdressing</h3><div class="fig" style="min-height:300px"><svg id="yrs" role="img" aria-label="Openings and closures of hairdressing businesses per year, 2012 to 2025"></svg></div><p class="small mute">Calendar years. 2024–25: some businesses were reclassified between salon and home hairdressing when the new 2025 activity codes were assigned, so the salon/home split is less reliable for those years than the totals.</p></div>
+<div><h3>Openings of men's salons per year</h3><div class="fig" style="min-height:300px"><svg id="men" role="img" aria-label="Openings and closures of men's salons per year"></svg></div><p class="small mute">Businesses whose name says barber, barbier, homme, men, gentleman and similar. Real numbers are higher: many barbers don't put it in their name.</p></div>
+</div>
+<div class="grid2" style="margin-top:36px">
+<div><h3>Still open five years later</h3><p class="small">Share of businesses opened between May 2019 and April 2021 that are still active in May 2026.</p><div id="surv"></div></div>
+<div><h3>Men's or women's salons: what the data can tell</h3>
+<p class="small">No official field records a salon's clientele: INSEE's hairdressing code covers men and women alike, and beard trimming sits in the same code. So we read the business names. Of the 113,610 active hairdressing businesses, <b>6,591</b> have a men's name (5,032 of them shops), <b>351</b> say "femme" or similar and <b>410</b> say "mixte". The rest, about 94%, don't say. In practice that means men's salons label themselves and almost everyone else is a women's or mixed salon by default, so "men's salons" here is a reliable lower bound and "women's salons" can't be measured this way.</p>
+<p class="small mute">The register's new 2025 activity codes do split hairdressing, but into shop salons (96.21G) and home or mobile hairdressing (96.21H), not by gender.</p></div>
+</div></div></section>
+<section class="band" id="ranking"><div class="wrap">
+<h2>Where a new barbershop has the best odds: the ranking</h2>
+<p>We scored France's 99 largest cities on six things an investor would look at, using two independent sources for openings and closures: the business register over five years, and Étude Locale over the last 12 months. Each factor is turned into a score relative to the other cities, then weighted.</p>
+<div class="scroll"><table id="methT"></table></div>
+<p>Rates from a town with only 30 salons are noisy, so each one is pulled toward the national or predicted value, more strongly when the town is small. Income counts on a log scale, so very rich towns don't win on income alone. Population growth is measured on today's boundaries, so merged towns like Évry-Courcouronnes aren't inflated. Weights are a judgement call, so we re-ran the ranking with 3,000 random sets of weights. The order below is each town's average position across all of them, with the range it lands in 8 times out of 10.</p>
+<div class="cards" id="top5" style="margin-top:28px"></div>
+<div class="note" style="margin-top:28px;color:#e2cfa3">Six towns stay in the top 12 in all four versions of the data and method (1-year only, 5-year only, both combined, and both combined with the new model): <b id="cons"></b>. If you want a shortlist that doesn't depend on our choices, start there. They are marked ● in the table.</div><h3 style="margin-top:36px">Full table: top 20 and bottom 5</h3>
+<div class="scroll"><table id="rankT"></table></div>
+<p class="small mute" style="margin-top:10px">Expected vs actual: salons per 10,000 residents the full model expects from the town's people, housing, jobs, surroundings and high street, against the real figure. Shops opened / closed: shop salons in the business register, May 2021 – May 2026. Closed, 12 months: share of salons closed to Nov 2026 (Étude Locale). Men's salons: active businesses with a men's name. Income: 2023 median standard of living.</p>
+<div class="note" style="margin-top:18px">What this ranking is not: a recommendation to sign a lease. It cannot see rents, the street, competitors' prices or the share of men aged 15–44, and the salon counts mix barbers with every other hair salon. It says where the odds look better before that work starts.</div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+<div><h2>The south coast is the most crowded market</h2><p>The densest départements are all in the south: Var, Alpes-Maritimes and Vaucluse each have more than 19 salons per 10,000 residents, 40% above the national rate. At the other end sit the inner Paris suburbs, Guyane and Mayotte.</p><div id="deps"></div></div>
+<div><h2>Paris has twice the salons per person of its inner suburbs</h2><p>Paris: 16.9 per 10,000. Hauts-de-Seine: 8.5. Seine-Saint-Denis: 8.4. Val-de-Marne: 9.5. The inner suburbs are young: 12–16% of residents are over 65, against 18% in Paris. Age explains most of this gap, so a low rate there is expected, not proof of unmet demand.</p>
+<h3 style="margin-top:22px">Richer areas don't have more salons</h3><p class="small">Across 96 mainland départements, 2023 median income and salon density are weakly <em>negatively</em> linked (correlation <span id="rI"></span>), and the pattern holds outside the Paris region (<span id="rN"></span>). Once age is accounted for, the link mostly disappears: richer départements are simply younger.</p>
+<div class="fig" style="min-height:300px"><svg id="scs" role="img" aria-label="Median income against salons per 10,000 residents, by département"></svg></div></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Big cities with fewer, and more, salons than their population predicts</h2><p>Raw counts mislead: a young town naturally has fewer salons. These lists compare each city with what the full model predicts from its people, housing, jobs, surroundings and high street. A shortfall is not automatically an opening: across the 99 cities, it does not predict more openings or fewer closures.</p>
+<div class="grid2" style="gap:28px"><div><h3>Fewer than expected</h3><div class="scroll"><table id="lowT"></table></div></div><div><h3>More than expected</h3><div class="scroll"><table id="hiT"></table></div></div></div>
+</div></section>
+
+<section class="band alt"><div class="wrap grid2">
+<div><h2>The market still grows, but 1 in 13 big-city salons closed last year</h2><p id="churnP"></p><div id="churn"></div></div>
+<div><h2>Villages are empty, mid-size cities are slightly thin</h2><p>54% of communes have no salon, but they hold only 8.7% of the population. From 1,000 residents up, density sits near 15 per 10,000, then dips in cities of 20,000–100,000.</p><div class="scroll"><table id="sz"></table></div></div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+<div><h2>A salon is one of the cheapest businesses to buy</h2><p>Median price paid for an existing business, mainland France, Nov 2021 – Nov 2026. Only beauty salons are cheaper. 53% of salon sales went for under €50,000.</p><div id="trades"></div></div>
+<div><h2>Resale prices double from one département to another</h2><p>Median salon sale price, départements with at least 40 sales.</p><div class="grid2" style="gap:20px"><div><h3>Highest</h3><div id="fhi"></div></div><div><h3>Lowest</h3><div id="flo"></div></div></div><p class="small mute" id="fnote"></p></div>
+</div></section>
+
+<section class="band alt"><div class="wrap grid2">
+<div><h2>A third of Paris hairdressers have no link on Google Maps</h2><p>Of 1,671 Paris hairdresser listings checked in October 2026, 48.7% link to a website, 18.4% only to a booking platform or social page, and 32.9% to nothing. Plumbers and restaurants are above 80% with a website. Being easy to find and book is still a way to stand out.</p><div id="web"></div></div>
+<div><h2>The wider trade has grown for 25 years</h2><p>URSSAF figures for "other personal services" (hairdressing, beauty and similar), France. Hairdressing alone is not split out in this series.</p><div class="fig" style="min-height:260px"><svg id="urs" role="img" aria-label="Establishments and salaried jobs, 1998 to 2025, indexed"></svg></div><p class="small mute" id="urN"></p></div>
+</div></section>
+
+<section class="band"><div class="wrap"><h2>Two cities up close</h2><div class="cards" id="spots"></div></div></section>
+
+<section class="band"><div class="wrap"><h2>What we could not test, and why</h2>
+<ul>
+<li><b>Origin and nationality.</b> Barbershop demand is strong in some communities, so the share of immigrant residents would likely matter. INSEE publishes it for 2023, but only as file downloads we could not reach here.</li>
+<li><b>Income by age and men aged 15–44.</b> The core barbershop customer. Also only available as INSEE downloads; we used the share aged 15–39, both sexes, instead.</li>
+<li><b>Barbers on their own.</b> Official counts lump them in with all hair salons. We identify men's salons by name in the business register, which misses barbers that don't say so in their name.</li>
+<li><b>Rent and footfall.</b> Not in any open dataset at street level. Advertised commercial rents in Levallois-Perret, for example, run from roughly €250 to €450 per m² a year.</li>
+</ul></div></section>
+<section class="band alt"><div class="wrap"><h2>What the national numbers can't tell you</h2>
+<p>Density maps show where to look, not where to sign. Whether a street can carry another barbershop depends on footfall, rent, the age and habits of the neighbourhood, who the nearby competitors are and what they charge. That is what a 100horizon feasibility report covers, for one address, in 72 hours.</p>
+<a class="cta" href="https://100horizon.com">Test your location at 100horizon.com</a></div></section>
+
+<footer class="band"><div class="wrap"><h2>Sources and checks</h2>
+<ul class="small">
+<li><b>Salon counts:</b> INSEE, "Artisans, commerces et professions libérales de santé par commune : nombre et densité (2025)", type A501 Coiffure, data.gouv.fr. Barbers are included and cannot be separated from hairdressers. All 16,074 communes with at least one salon.</li>
+<li><b>Population:</b> INSEE populations légales, via the official commune reference (Découpage administratif 2025). <b>Income and poverty:</b> median standard of living and poverty rate 2023 by département (INSEE, via the Tableau de bord des mobilités durables, published Nov 2026; Guadeloupe, Martinique, Guyane and Mayotte missing).</li>
+<li><b>Openings, closures, staff:</b> Étude Locale, 100 largest cities, data at 1 Nov 2026 (based on the SIRENE business register). <b>Sale prices:</b> Étude Locale from BODACC notices, Nov 2021 – Nov 2026.</li>
+<li><b>Websites:</b> Linkuma barometer, Paris, 28 Oct 2026. <b>Jobs:</b> URSSAF, sector NA88 96. <b>Map:</b> france-geojson, simplified; 77 small merged communes have no match.</li>
+<li><b>Age structure 2023, jobs located in each town 2023, median standard of living and poverty 2023 by commune:</b> Tableau de bord des mobilités durables (INSEE data), data.gouv.fr. <b>Students:</b> Ministry of Higher Education, enrolments 2025-26 by commune (missing for Paris, Lyon, Marseille and Antibes, which use a model without students). <b>Population growth:</b> legal populations 2016 and 2022 from successive commune references.</li>
+<li><b>Business register:</b> INSEE SIRENE establishment and company stock files of 1 May 2026 (copy hosted by Data-Gouv-ML on Hugging Face; the newer files on data.gouv.fr could not be reached from here). All 256,795 establishments ever registered under code 96.02A. Shop vs home from the 2025 activity code (96.21G / 96.21H) or the artisan register code (9602AA / 9602AB). Clientele from business names only; no personal names were used. Survival: businesses opened May 2019 – April 2021, still active at the snapshot.</li>
+<li><b>Ranking method:</b> six standardised factors capped at ±2, closure rates shrunk toward a model prediction with weight salons/(salons+60), log income, 3,000 Dirichlet weightings for robustness; growth computed on 2019 and 2022 legal populations on current boundaries. Density model R² 0.66 across 95 cities with student data.</li>
+<li><b>Recency:</b> every source is its latest release on data.gouv.fr as of 2 Dec 2026. Salon counts are INSEE's BPE 2025 edition; a third-party copy of the full BPE labelled 2026 (497 MB) could not be downloaded from here to compare.</li><li><b>Checks:</b> Paris, Lyon and Marseille appear in the source both as whole cities and by arrondissement; arrondissements were removed to avoid counting 5,510 salons twice. Every département rate recomputed here matches INSEE's published rate. In the 100 largest cities, Étude Locale's SIRENE-based count is a median 12% below INSEE's, so the two sources agree on scale but not to the unit.</li>
+</ul>
+<p class="small mute">Prepared by 100horizon from public open data. 100horizon.com</p></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null?'–':Number(n).toLocaleString('en-GB');
+const f1=n=>n==null?'–':Number(n).toFixed(1);
+const eur=n=>'€'+fmt(n);
+async function getJSON(u,label){const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);const rd=r.body.getReader();let got=0,ch=[];for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('load').textContent='Loading '+label+'… '+(got/1048576).toFixed(1)+' MB'}const b=new Uint8Array(got);let o=0;for(const c of ch){b.set(c,o);o+=c.length}return JSON.parse(new TextDecoder().decode(b))}
+const ZERO='#26282e',HAS='#1d1f24';
+const DB=[[0,'No salon',ZERO],[8,'Under 8','#4f6fa3'],[12,'8 – 12','#8197bb'],[16,'12 – 16 (France 13.9)','#8a8578'],[20,'16 – 20','#b39350'],[30,'20 – 30','#cdab4f'],[1e9,'30 or more','#f0d98f']];
+const DDB=[[0,'',''],[10,'Under 10','#4f6fa3'],[12,'10 – 12','#8197bb'],[13.9,'12 – 13.9 (France)','#a3a7b3'],[15.5,'13.9 – 15.5','#8a8578'],[17,'15.5 – 17','#b39350'],[19,'17 – 19','#cdab4f'],[1e9,'19 or more','#f0d98f']];
+const CB=[[1,'1','#4a4433'],[3,'2 – 3','#6f6240'],[9,'4 – 9','#9c8447'],[29,'10 – 29','#cdab4f'],[99,'30 – 99','#e2cfa3'],[1e9,'100 or more','#fff6dc']];
+const ZB=[[200,'Under 200 residents','#4a4c55'],[500,'200 – 499','#6b6e79'],[1000,'500 – 999','#a3a7b3'],[1e9,'1,000 or more','#cdab4f']];
+let D,G,view='dens',paths={},depPaths={},bbox={},grid=new Map(),cell=60,sel=null,hov=null,names=[];
+const cv=$('cv'),ctx=cv.getContext('2d'),box=$('map');let T={k:1,x:0,y:0},base={k:1,x:0,y:0},W=0,H=0,dpr=1;
+function rec(code){const c=D.alias[code]||code;return [c,D.com[c]]}
+function colorFor(code){const [c,r]=rec(code);if(!r)return ZERO;
+ if(view==='count')return r[3]?CB.find(b=>r[3]<=b[0])[2]:ZERO;
+ if(view==='zero')return r[3]?HAS:ZB.find(b=>r[2]<b[0])[2];
+ if(!r[3])return ZERO;const v=r[3]/r[2]*1e4;return DB.slice(1).find(b=>v<b[0])[2]}
+const depOf=d=>D.dep.find(e=>e.d===d);
+function depColor(d){const x=depOf(d);if(!x||!x.r)return ZERO;return DDB.slice(1).find(b=>x.r<b[0])[2]}
+function decode(rings){const p=new Path2D();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const r of rings){let x=r[0],y=-r[1];p.moveTo(x,y);for(let i=2;i<r.length;i+=2){x+=r[i];y-=r[i+1];p.lineTo(x,y);if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}p.closePath()}return {p,b:[x0,y0,x1,y1]}}
+function build(){for(const [k,r] of Object.entries(G.c)){const o=decode(r);paths[k]=o.p;bbox[k]=o.b;for(let gx=Math.floor(o.b[0]/cell);gx<=Math.floor(o.b[2]/cell);gx++)for(let gy=Math.floor(o.b[1]/cell);gy<=Math.floor(o.b[3]/cell);gy++){const key=gx+','+gy;if(!grid.has(key))grid.set(key,[]);grid.get(key).push(k)}}
+ let X0=1e9,Y0=1e9,X1=-1e9,Y1=-1e9;for(const [k,r] of Object.entries(G.d)){const o=decode(r);depPaths[k]=o.p;X0=Math.min(X0,o.b[0]);Y0=Math.min(Y0,o.b[1]);X1=Math.max(X1,o.b[2]);Y1=Math.max(Y1,o.b[3])}base.ext=[X0,Y0,X1,Y1]}
+function fit(){const r=box.getBoundingClientRect();dpr=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;const [x0,y0,x1,y1]=base.ext;const k=Math.min(W/(x1-x0),H/(y1-y0))*.94;base={...base,k,x:(W-(x1-x0)*k)/2-x0*k,y:(H-(y1-y0)*k)/2-y0*k};T={k,x:base.x,y:base.y}}
+let raf=0;const draw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(paint)};
+function paint(){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(T.k*dpr,0,0,T.k*dpr,T.x*dpr,T.y*dpr);const lw=1/T.k;
+ if(view==='dep'){for(const [d,p] of Object.entries(depPaths)){ctx.fillStyle=depColor(d);ctx.fill(p,'evenodd')}}
+ else{for(const [k,p] of Object.entries(paths)){ctx.fillStyle=colorFor(k);ctx.fill(p,'evenodd')}if(T.k>base.k*3){ctx.strokeStyle='#101114';ctx.lineWidth=.6*lw;for(const p of Object.values(paths))ctx.stroke(p)}}
+ ctx.strokeStyle='#101114';ctx.lineWidth=(view==='dep'?1.6:1.2)*lw;for(const p of Object.values(depPaths))ctx.stroke(p);
+ const hl=hov||sel;if(hl){ctx.strokeStyle='#f3ecdc';ctx.lineWidth=2.4*lw;const p=view==='dep'?depPaths[hl.d]:paths[hl.k];if(p)ctx.stroke(p)}}
+function pick(mx,my){const x=(mx-T.x)/T.k,y=(my-T.y)/T.k;const list=grid.get(Math.floor(x/cell)+','+Math.floor(y/cell))||[];ctx.setTransform(1,0,0,1,0,0);
+ for(const k of list){const b=bbox[k];if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;if(ctx.isPointInPath(paths[k],x,y,'evenodd'))return k}return null}
+function info(k){const [c,r]=rec(k);if(!r)return {k,html:'<b>'+esc(k)+'</b><br>No data (merged commune)'};const v=r[2]?r[3]/r[2]*1e4:null;const dep=depOf(r[1]);
+ return {k,d:r[1],html:'<b>'+esc(r[0])+'</b> <span class="mute">'+esc(r[1])+'</span><dl class="dl"><dt>Salons</dt><dd>'+fmt(r[3])+'</dd><dt>Residents</dt><dd>'+fmt(r[2])+'</dd><dt>Per 10,000</dt><dd>'+(r[3]?f1(v):'0')+'</dd><dt>Residents per salon</dt><dd>'+(r[3]?fmt(Math.round(r[2]/r[3])):'–')+'</dd>'+(dep?'<dt>'+esc(dep.n)+'</dt><dd>'+f1(dep.r)+' /10k</dd>':'')+'</dl>'}}
+function depInfo(k){const [c,r]=rec(k);if(!r)return null;const x=depOf(r[1]);if(!x)return null;return {k,d:x.d,html:'<b>'+esc(x.n)+'</b> <span class="mute">'+esc(x.d)+'</span><dl class="dl"><dt>Salons</dt><dd>'+fmt(x.s)+'</dd><dt>Residents</dt><dd>'+fmt(x.p)+'</dd><dt>Per 10,000</dt><dd>'+f1(x.r)+'</dd><dt>Residents per salon</dt><dd>'+fmt(Math.round(x.p/x.s))+'</dd><dt>Median income</dt><dd>'+(x.med?eur(x.med):'–')+'</dd><dt>Poverty rate</dt><dd>'+(x.pov!=null?f1(x.pov)+'%':'–')+'</dd></dl>'}}
+const tip=$('tip');
+function hover(e){const r=box.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;const k=pick(mx,my);const i=k?(view==='dep'?depInfo(k):info(k)):null;
+ if(!i){tip.style.display='none';if(hov){hov=null;draw()}return}if(!hov||hov.k!==i.k){hov=i;draw()}
+ tip.innerHTML=i.html;tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.min(mx+14,W-tw-6)+'px';tip.style.top=Math.max(6,Math.min(my+14,H-th-6))+'px'}
+let drag=null,moved=0;const pts=new Map();
+box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,tx:T.x,ty:T.y};moved=0;box.classList.add('drag')});
+box.addEventListener('pointermove',e=>{if(pts.has(e.pointerId))pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(drag.pd){const r=box.getBoundingClientRect();zoomAt((a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top,d/drag.pd)}drag.pd=d;moved=9;return}
+ if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));if(moved>4){T.x=drag.tx+dx;T.y=drag.ty+dy;tip.style.display='none';draw()}}else if(G)hover(e)});
+const up=e=>{pts.delete(e.pointerId);box.classList.remove('drag');if(drag&&moved<5&&G){hover(e);if(hov){sel=hov;$('sel').innerHTML=hov.html;draw()}}if(!pts.size)drag=null};
+box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);box.addEventListener('pointerleave',()=>{tip.style.display='none';if(hov){hov=null;draw()}});
+function zoomAt(mx,my,f){const k=Math.max(base.k*.8,Math.min(base.k*80,T.k*f));f=k/T.k;T.x=mx-(mx-T.x)*f;T.y=my-(my-T.y)*f;T.k=k;draw()}
+box.addEventListener('wheel',e=>{e.preventDefault();const r=box.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*.0015))},{passive:false});
+$('zi').onclick=()=>zoomAt(W/2,H/2,1.6);$('zo').onclick=()=>zoomAt(W/2,H/2,1/1.6);$('zr').onclick=()=>{T={k:base.k,x:base.x,y:base.y};draw()};
+for(const b of ['zi','zo','zr'])$(b).addEventListener('pointerdown',e=>e.stopPropagation());
+function legend(){const L=view==='count'?CB:view==='zero'?ZB:view==='dep'?DDB:DB;$('legT').textContent={dens:'Salons per 10,000 residents',count:'Number of salons',zero:'Communes with no salon',dep:'Salons per 10,000 residents, by département'}[view];
+ const cnt=L.map(()=>0);let other=0;
+ if(view==='dep'){for(const x of D.dep){if(x.d.length>2||!x.r)continue;cnt[DDB.findIndex((b,j)=>j>0&&x.r<b[0])]++}}
+ else for(const r of Object.values(D.com)){if(r[1].length>2)continue;if(view==='zero'){if(r[3]){other++;continue}cnt[ZB.findIndex(b=>r[2]<b[0])]++}else if(view==='count'){if(!r[3]){other++;continue}cnt[CB.findIndex(b=>r[3]<=b[0])]++}else{if(!r[3]){cnt[0]++;continue}const v=r[3]/r[2]*1e4;cnt[DB.findIndex((b,j)=>j>0&&v<b[0])]++}}
+ $('legN').textContent='Count of '+(view==='dep'?'départements':'communes')+' in each band, mainland France.';
+ let rows=L.map((b,i)=>view==='dep'&&i===0?'':'<li><i style="background:'+b[2]+'"></i>'+esc(b[1])+'<em>'+fmt(cnt[i])+'</em></li>').join('');
+ if(view==='count')rows='<li><i style="background:'+ZERO+';outline:1px solid #3a3d45"></i>No salon<em>'+fmt(other)+'</em></li>'+rows;
+ if(view==='zero')rows+='<li><i style="background:'+HAS+';outline:1px solid #3a3d45"></i>Has at least one salon<em>'+fmt(other)+'</em></li>';
+ if(view==='dens')rows=rows.replace('<i style="background:'+ZERO+'">','<i style="background:'+ZERO+';outline:1px solid #3a3d45">');
+ $('leg').innerHTML=rows}
+for(const v of ['dens','count','zero','dep'])$('v-'+v).onclick=()=>{view=v;for(const w of ['dens','count','zero','dep'])$('v-'+w).setAttribute('aria-pressed',w===v);sel=null;hov=null;legend();draw()};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+$('q').addEventListener('input',()=>{const q=norm($('q').value.trim()),res=$('res');if(q.length<2||!D){res.style.display='none';return}const out=[];for(const n of names){if(n[0].startsWith(q)){out.push(n);if(out.length>=8)break}}
+ res.innerHTML=out.map(n=>'<button data-c="'+esc(n[1])+'">'+esc(D.com[n[1]][0])+' <span class="mute">'+esc(D.com[n[1]][1])+'</span></button>').join('')||'<p class="small mute" style="padding:8px">No match</p>';res.style.display='block'});
+$('res').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!G)return;const c=b.dataset.c;$('res').style.display='none';$('q').value=D.com[c][0];
+ const k=paths[c]?c:Object.keys(D.alias).find(a=>D.alias[a]===c);if(view==='dep')$('v-dens').click();const i=info(c);sel={k:k||c,d:i.d,html:i.html};$('sel').innerHTML=i.html;
+ if(k&&bbox[k]){const b2=bbox[k],cx=(b2[0]+b2[2])/2,cy=(b2[1]+b2[3])/2,kk=Math.min(base.k*25,Math.min(W/(b2[2]-b2[0]+1),H/(b2[3]-b2[1]+1))*.25);T={k:kk,x:W/2-cx*kk,y:H/2-cy*kk}}draw()});
+function bars(list,max,col,lab,val,show){return list.map(x=>'<div class="row"><span>'+esc(lab(x))+'</span><div class="bar" style="width:'+Math.max(2,Math.abs(val(x))/max*100)+'%;background:'+col(x)+'"></div><span>'+esc(show(x))+'</span></div>').join('')}
+function statics(){const t=D.tot;const AV=t.r;
+ $('kpis').innerHTML=[[fmt(t.s),'hair salons and barbershops, 2025'],[fmt(t.rps),'residents per salon on average'],['×22','more men\'s salon openings in 2025 (1,443) than in 2012 (66)'],[eur(45000),'median price to buy an existing salon']].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+esc(k[1])+'</span></div>').join('');
+ const dp=D.dep.filter(x=>x.r!=null).sort((a,b)=>b.r-a.r);const top=dp.slice(0,10),bot=dp.slice(-10);
+ const dc=x=>x.r>=AV?'#cdab4f':'#5f7fb0';$('deps').innerHTML=bars(top,dp[0].r,dc,x=>x.n,x=>x.r,x=>f1(x.r))+'<div class="small mute" style="margin:8px 0">… '+(dp.length-20)+' more …</div>'+bars(bot,dp[0].r,dc,x=>x.n,x=>x.r,x=>f1(x.r));
+ $('rI').textContent=D.corr[0].toFixed(2);$('rN').textContent=D.corr[3].toFixed(2);
+ const m=D.dep.filter(x=>x.med&&x.r&&x.d.length===2);const s=$('scs');
+ const sdraw=()=>{const W=s.clientWidth,H=s.clientHeight,L=40,B=34,R=14,Tp=10;const x0=19000,x1=Math.max(...m.map(x=>x.med))+600,y1=22;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-v/y1*(H-B-Tp);let g='';
+  for(const v of [0,5,10,15,20])g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#2f3138"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="#a7a296">'+v+'</text>';
+  for(const v of [20000,24000,28000,32000])if(v<x1)g+='<text x="'+X(v)+'" y="'+(H-B+17)+'" text-anchor="middle" font-size="12" fill="#a7a296">€'+(v/1000)+'k</text>';
+  g+='<text x="'+(W-R)+'" y="'+(H-3)+'" text-anchor="end" font-size="12" fill="#a7a296">Median standard of living, 2023 →</text><text x="'+L+'" y="'+(Tp+2)+'" font-size="12" fill="#a7a296" dy="-2">salons /10k</text>';
+  g+=m.map(x=>'<circle cx="'+X(x.med).toFixed(1)+'" cy="'+Y(x.r).toFixed(1)+'" r="5" fill="'+dc(x)+'" fill-opacity=".85"><title>'+esc(x.n)+': '+f1(x.r)+' per 10k, '+eur(x.med)+'</title></circle>').join('');
+  if(W>480)for(const d of ['75','92','93','78','83','06']){const x=m.find(e=>e.d===d);if(!x)continue;const rt=X(x.med)>W-150;g+='<text x="'+(X(x.med)+(rt?-8:8))+'" y="'+(Y(x.r)+4)+'" text-anchor="'+(rt?'end':'start')+'" font-size="12" fill="#f3ecdc">'+esc(x.n)+'</text>'}
+  s.innerHTML=g};new ResizeObserver(sdraw).observe(s);
+ const RK=D.rank;
+ const head='<thead><tr><th>City</th><th class="n">Actual</th><th class="n">Expected</th><th class="n">Difference</th></tr></thead>';
+ const tr=x=>'<tr><td>'+esc(x.ville)+' <span class="mute">'+esc(x.dep)+'</span></td><td class="n">'+f1(x.dens)+'</td><td class="n">'+f1(x.pred)+'</td><td class="n">'+(x.gap_pct>0?'−':'+')+Math.abs(Math.round(x.gap_pct))+'%</td></tr>';
+ const lo=[...RK].sort((a,b)=>b.gap_pct-a.gap_pct).slice(0,10),hi=[...RK].sort((a,b)=>a.gap_pct-b.gap_pct).slice(0,10);
+
+
+ const SN=D.sirene,YR=D.yearly;
+ $('f5').textContent=fmt(SN.open5)+' hairdressing businesses opened and '+fmt(SN.close5)+' closed, a net gain of '+fmt(SN.open5-SN.close5)+' (+'+Math.round((SN.open5-SN.close5)/SN.active2021*100)+'% on May 2021). Counting shop salons only: '+fmt(SN.shops_open5)+' opened, '+fmt(SN.shops_close5)+' closed. In the last 12 months: '+fmt(SN.open1)+' opened, '+fmt(SN.close1)+' closed.';
+ const lineChart=(svg,series,ymax,labels)=>{const W=svg.clientWidth,H=svg.clientHeight,L=48,B=26,R=70,Tp=12;const x0=YR[0].y,x1=YR[YR.length-1].y;const X=y=>L+(y-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-v/ymax*(H-B-Tp);let g='';
+  const step=ymax>5000?5000:500;for(let v=0;v<=ymax;v+=step)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#2f3138"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="#a7a296">'+fmt(v)+'</text>';
+  for(const y of [x0,2016,2020,x1])g+='<text x="'+X(y)+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" fill="#a7a296">'+y+'</text>';
+  series.forEach(([k,c,lab])=>{g+='<path d="'+YR.map((r,i)=>(i?'L':'M')+X(r.y).toFixed(1)+' '+Y(r[k]).toFixed(1)).join('')+'" fill="none" stroke="'+c+'" stroke-width="2.5"/><text x="'+(X(x1)+6)+'" y="'+(Y(YR[YR.length-1][k])+4)+'" font-size="12" fill="'+c+'">'+lab+'</text>'});svg.innerHTML=g};
+ const ys=$('yrs'),ms=$('men');const dr=()=>{lineChart(ys,[['open','#cdab4f','Opened'],['close','#8197bb','Closed']],14000);lineChart(ms,[['open_men','#cdab4f','Opened'],['close_men','#8197bb','Closed']],1600)};new ResizeObserver(dr).observe(ys);new ResizeObserver(dr).observe(ms);
+ const svv=[['Salons with staff',SN.surv.employer],['Shop salons',SN.surv.shop],['Men\'s salons',SN.surv.men],['Home or mobile hairdressers',SN.surv.home],['All hairdressing',SN.surv.all]];
+ $('surv').innerHTML=bars(svv,100,x=>x[0]==='All hairdressing'?'#8a8578':'#cdab4f',x=>x[0],x=>x[1],x=>f1(x[1])+'%');
+ const M2=D.model2;$('mN').textContent=fmt(M2.n_all);$('mT').textContent=fmt(M2.n_towns);$('mFE').textContent=Math.round(M2.fe_ceiling*100)+'%';$('mGB').textContent=Math.round(M2.boost*100)+'%';$('m99').textContent=Math.round(M2.r2_99*100)+'%';
+ $('mSteps').innerHTML=bars(M2.steps,0.6,(x)=>x[0].startsWith('+ high')?'#cdab4f':'#8a8578',x=>x[0],x=>x[1],x=>Math.round(x[1]*100)+'%');
+ const MD=[['Cafés and restaurants with staff, per resident','+15%',9.0],['Small shops per resident','+13%',9.4],['Biggest town within 10 km (yes/no)','+7%',3.1],['Farther from a city of 50,000+','+3%',2.7],['Immigrant share','−7%',-6.0],['Households without a car','−6%',-4.3],['Second homes share','−4%',-3.6],['Share of managers in the 10 km around','−7%',-3.1],['Median income','−3%',-1.2],['Population living 2–20 km around','about 0',0.4],['Size of the town itself','−1%',-1.1]];
+ $('mDrv').innerHTML='<thead><tr><th>Factor</th><th class="n">Salons per resident</th><th class="n">Clarity</th></tr></thead><tbody>'+MD.map(x=>'<tr><td>'+esc(x[0])+'</td><td class="n">'+x[1]+'</td><td class="n">'+(Math.abs(x[2])>=3?'Very clear':Math.abs(x[2])>=2?'Clear':'Noise')+' ('+Math.abs(x[2]).toFixed(1)+')</td></tr>').join('')+'</tbody>';
+ const M=D.model;$('r2').textContent=Math.round(M.r2*100)+'%';
+ const dn={o65:['Share aged 65+','per extra point','salons /10k'],jpr:['Jobs per resident','per extra job per resident',''],inc_c:['Median income','per extra €1,000',''],pov_c:['Poverty rate','per extra point',''],spr:['Students per 100 residents','per extra student per 100','']};
+ const sv=t=>Math.abs(t)>=3?'Very clear':Math.abs(t)>=2?'Clear':Math.abs(t)>=1?'Weak':'None';
+ $('drvT').innerHTML='<thead><tr><th>Factor</th><th class="n">Effect on salons per 10,000</th><th class="n">Strength</th></tr></thead><tbody>'+Object.keys(dn).map(k=>{const v=M.density[k];return '<tr><td>'+esc(dn[k][0])+'<br><span class="mute small">'+esc(dn[k][1])+'</span></td><td class="n">'+(v[0]>0?'+':'')+v[0].toFixed(2)+'</td><td class="n">'+sv(v[1])+' ('+v[1].toFixed(1)+')</td></tr>'}).join('')+'</tbody>';
+ const ag=$('ages');const adraw=()=>{const W=ag.clientWidth,H=ag.clientHeight,L=40,B=34,R=14,Tp=12;const x0=8,x1=32,y1=32;const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-v/y1*(H-B-Tp);let g='';
+  for(const v of [0,10,20,30])g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#2f3138"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="#a7a296">'+v+'</text>';
+  for(const v of [10,15,20,25,30])g+='<text x="'+X(v)+'" y="'+(H-B+17)+'" text-anchor="middle" font-size="12" fill="#a7a296">'+v+'%</text>';
+  g+='<text x="'+(W-R)+'" y="'+(H-3)+'" text-anchor="end" font-size="12" fill="#a7a296">Share of residents aged 65+ →</text><text x="'+L+'" y="'+Tp+'" font-size="12" fill="#a7a296">salons /10k</text>';
+  g+=RK.map(x=>'<circle cx="'+X(x.o65).toFixed(1)+'" cy="'+Y(Math.min(x.dens,32)).toFixed(1)+'" r="4.5" fill="'+(x.dens>=13.9?'#cdab4f':'#5f7fb0')+'" fill-opacity=".85"><title>'+esc(x.ville)+': '+f1(x.dens)+' per 10k, '+f1(x.o65)+'% aged 65+</title></circle>').join('');
+  if(W>480)for(const n of ['Cannes','Vichy','Saint-Denis','Cergy','Nice','Clamart']){const x=RK.find(e=>e.ville===n);if(!x)continue;const rt=X(x.o65)>W-120;g+='<text x="'+(X(x.o65)+(rt?-8:8))+'" y="'+(Y(Math.min(x.dens,32))+4)+'" text-anchor="'+(rt?'end':'start')+'" font-size="12" fill="#f3ecdc">'+esc(n)+'</text>'}
+  ag.innerHTML=g};new ResizeObserver(adraw).observe(ag);
+ const pes=RK.find(x=>x.ville==='Pessac'),sar=RK.find(x=>x.ville==='Sarcelles'),mea=RK.find(x=>x.ville==='Meaux');
+ const S=[['Older towns have far more salons','56%','of the difference between big cities is explained by the share of residents over 65 alone. Traditional salons live on regular, older clients, so a young town with few salons is normal, not a gap.'],
+ ['Men\'s salons are the boom','×22','more openings of salons branded for men (barber, barbier, homme…) in 2025 than in 2012: 1,443 against 66. Among sole traders, men now open '+SN.men_owner_share_2025+'% of new hairdressing businesses, up from '+SN.men_owner_share_2012+'%.'],
+ ['Half of hairdressers have no shop','49%','of active hairdressing businesses work from home or travel to clients ('+fmt(SN.home)+' against '+fmt(SN.shops)+' shops). For a new barbershop, the competition that matters is the shops.'],
+ ['Rich towns have fewer salons, but bigger ones worth more','+€2,100','in median resale price for every extra €1,000 of median income in a département, holding salon density, age and jobs constant. In richer cities more salons employ staff (correlation +0.39).'],
+ ['Room on paper isn\'t filled faster','0.13','correlation between a city\'s salon shortfall (versus what its population predicts) and its net openings. Gaps don\'t close by themselves, which suggests many reflect habits rather than missed demand.'],
+ ['A salon costs less to buy than a snack bar','€45,000','median sale price of a hair salon business, against €63,000 for fast food and €140,000 for a bar. Only beauty salons are cheaper.']];
+ $('surp').innerHTML=S.map(x=>'<div class="card"><div class="big">'+esc(x[1])+'</div><h3 style="margin-top:12px">'+esc(x[0])+'</h3><p class="small" style="margin:0;color:#c9c3b5">'+esc(x[2])+'</p></div>').join('');
+ const Wt=M.weights,mn={room:['Room','Salons per resident compared with what the full model below predicts from the town\'s people, housing, jobs, surroundings and high street (60%), and how few men\'s salons there are per resident aged 15–39 (40%).'],survival:['Survival','Share of shop salons opened in 2019–21 still open in 2026, share of shops closed over five years, and share of salons closed in the last 12 months. All corrected for small towns.'],value:['Spending power','Median standard of living 2023 (log). Richer towns pay more per cut and salons resell for more.'],young:['Young customers','Share of residents aged 15–39 and students per resident: the barbershop customer base.'],growth:['Growth','Population growth per year, 2019–2022, on today\'s commune boundaries.'],momentum:['Momentum','Net change in shop salons over five years and over the last 12 months (two sources). Kept light: openings follow demand but also fashion.']};
+ $('methT').innerHTML='<thead><tr><th>Factor</th><th>What it measures</th><th class="n">Weight</th></tr></thead><tbody>'+Object.keys(Wt).map(k=>'<tr><td><b>'+esc(mn[k][0])+'</b></td><td>'+esc(mn[k][1])+'</td><td class="n">'+Math.round(Wt[k]*100)+'%</td></tr>').join('')+'</tbody>';
+ const why={Clamart:['The clearest gap in the top five: the model expects 37% more salons than Clamart has (9.1 per 10,000 against 6.7), and it has only 2 men\'s salons for 19,000 residents aged 15–39. Almost no closures last year (1 of 38) and the fastest growth of the five (+3.3% a year, 2019–22, with the new Panorama district).','An older, family town with few students: better suited to a premium barbershop for working adults than to student prices. Its high street is modest, so pick the centre. Line 15 Sud (Fort d\'Issy–Vanves–Clamart station) is due in autumn 2027.'],
+ Cergy:['The youngest customer base in the top five (43% aged 15–39, 34 students per 100 residents) and shop salons up from 27 to 44 in five years. With its large shopping centre and student population, the model expects 28% more salons than it has.','Income below the national median, and already 9 men\'s salons: more barber competition than Clamart or Rueil. Much of the shopping is in one mall, so the right premises matter more than the town average.'],
+ Rennes:['A large, young city (48% aged 15–39, 32 students per 100 residents) where the model expects 22% more salons than it has. Shop salons grew from 148 to 164 in five years, and 72% of those opened in 2019–21 are still open.','Already 44 men\'s salons and 50 shop closures in five years: a real market, not an empty one. Income below the national median. The gap is spread across the city, so the neighbourhood choice decides.'],
+ 'Rueil-Malmaison':['Rich (€37,730 median), the model expects 13% more salons than it has, few men\'s salons (4), growing (+1.9% a year), and 6 of the 8 shops opened in 2019–21 still open.','The oldest customer base of the five (31% aged 15–39). The Arsenal eco-district on the Mont-Valérien plateau is nearly complete and adds thousands of residents in an area with few shops.'],
+ Toulouse:['The most reliable numbers on the list (452 shops): 76% of shops opened in 2019–21 still open, 48% of residents aged 15–39, and shop salons up 39% in five years.','Already about 8% more salons than the model expects, and 9.6% closed last year: a big, competitive market where location inside the city decides everything. Metro line C is due at the end of 2028.']};
+ const t5=RK.slice(0,5);$('cons').textContent=RK.filter(x=>x.in_all_top12).map(x=>x.ville).join(', ');$('top5').innerHTML=t5.map(x=>'<div class="card"><p class="small mute" style="margin:0">#'+x.robust_rank+' · in the top '+x.rank_p90+' in 9 of 10 weightings</p><h3 style="font-size:24px;margin:6px 0 10px">'+esc(x.ville)+' <span class="mute" style="font-weight:400;font-size:16px">'+esc(x.dep)+'</span></h3><dl class="dl"><dt>Salons per 10,000, actual / expected</dt><dd>'+f1(x.dens)+' / '+f1(x.pred)+'</dd><dt>Residents per salon</dt><dd>'+fmt(x.rps)+'</dd><dt>Shop salons opened / closed, 5 years</dt><dd>'+x.sopen5+' / '+x.sclose5+'</dd><dt>Men\'s salons now</dt><dd>'+x.men_shops+'</dd><dt>Salons closed, last 12 months</dt><dd>'+f1(x.close)+'%</dd><dt>Median income 2023</dt><dd>'+eur(Math.round(x.inc*1000))+'</dd><dt>Aged 15–39 · 65+</dt><dd>'+f1(x.young)+'% · '+f1(x.o65)+'%</dd><dt>Growth per year</dt><dd>'+(x.g>0?'+':'')+x.g.toFixed(1)+'%</dd></dl>'+(why[x.ville]?'<p class="small" style="margin:14px 0 6px"><b class="g" style="color:#cdab4f">Why it ranks: </b>'+esc(why[x.ville][0])+'</p><p class="small mute" style="margin:0"><b>Watch out: </b>'+esc(why[x.ville][1])+'</p>':'')+'</div>').join('');
+ const rrow=x=>'<tr><td class="n">'+x.robust_rank+'</td><td>'+esc(x.ville)+' <span class="mute">'+esc(x.dep)+'</span>'+(x.in_all_top12?' <span style="color:#cdab4f">●</span>':'')+'</td><td class="n">'+x.rank_p10+'–'+x.rank_p90+'</td><td class="n">'+f1(x.dens)+' / '+f1(x.pred)+'</td><td class="n">'+x.men_shops+'</td><td class="n">'+x.sopen5+' / '+x.sclose5+'</td><td class="n">'+f1(x.close)+'%</td><td class="n">'+eur(Math.round(x.inc*1000))+'</td><td class="n">'+f1(x.young)+'%</td><td class="n">'+(x.g>0?'+':'')+x.g.toFixed(1)+'%</td></tr>';
+ $('rankT').innerHTML='<thead><tr><th class="n">#</th><th>City</th><th class="n">Range</th><th class="n">Salons /10k actual / expected</th><th class="n">Men\'s salons</th><th class="n">Shops opened / closed, 5 yrs</th><th class="n">Closed, 12 months</th><th class="n">Income</th><th class="n">Aged 15–39</th><th class="n">Growth</th></tr></thead><tbody>'+RK.slice(0,20).map(rrow).join('')+'<tr><td colspan="10" class="mute small">…</td></tr>'+RK.slice(-5).map(rrow).join('')+'</tbody>';
+ $('lowT').innerHTML=head+'<tbody>'+lo.map(tr).join('')+'</tbody>';$('hiT').innerHTML=head+'<tbody>'+hi.map(tr).join('')+'</tbody>';
+ const V=D.villes,O=V.reduce((s,x)=>s+x.o,0),F=V.reduce((s,x)=>s+x.f,0),E=V.reduce((s,x)=>s+x.e,0),EM=V.reduce((s,x)=>s+(+x.dont_employeurs||0),0),neg=V.filter(x=>x.o<x.f).length;
+ $('churnP').textContent='Across France\'s 100 largest cities, '+fmt(O)+' salons opened and '+fmt(F)+' closed in the 12 months to November 2026: '+f1(O/E*100)+'% opened, '+f1(F/E*100)+'% closed, net +'+f1((O-F)/E*100)+'%. '+neg+' of the 100 cities lost salons. '+Math.round(EM/E*100)+'% of salons employ staff; on the Riviera (Cannes, Toulon) it\'s only 40%. Net change as a share of each city\'s salons, cities with 30+ salons:';
+ const V30=V.filter(x=>x.e>=30).sort((a,b)=>b.net_pct-a.net_pct);const mx=Math.max(...V30.map(x=>Math.abs(x.net_pct)));const sh=x=>(x.net_pct>0?'+':'')+f1(x.net_pct)+'%';
+ $('churn').innerHTML=bars(V30.slice(0,7),mx,()=>'#cdab4f',x=>x.ville,x=>x.net_pct,sh)+'<div class="small mute" style="margin:8px 0">…</div>'+bars(V30.slice(-7),mx,()=>'#5f7fb0',x=>x.ville,x=>x.net_pct,sh)+'<p class="small mute" style="margin-top:10px">Highest closure rates: '+[...V30].sort((a,b)=>b.close_pct-a.close_pct).slice(0,3).map(x=>esc(x.ville)+' '+f1(x.close_pct)+'%').join(', ')+'. Some towns, like Argenteuil, have both high openings and high closures.</p>';
+ $('sz').innerHTML='<thead><tr><th>Residents</th><th class="n">Communes</th><th class="n">With a salon</th><th class="n">Per 10,000</th></tr></thead><tbody>'+D.sizes.map(x=>'<tr><td>'+(x.b>1e7?fmt(x.a)+'+':fmt(x.a)+' – '+fmt(x.b-1))+'</td><td class="n">'+fmt(x.n)+'</td><td class="n">'+f1(x.with)+'%</td><td class="n">'+f1(x.r)+'</td></tr>').join('')+'</tbody>';
+ const tr2=D.trades;$('trades').innerHTML=bars(tr2,tr2[0][1],x=>/Hair/.test(x[0])?'#cdab4f':'#4a4c55',x=>x[0],x=>x[1],x=>eur(x[1]));
+ const fd=D.fonds.filter(x=>x.perimetre==='Département'&&+x.ventes>=40).sort((a,b)=>b.prix_median_eur-a.prix_median_eur);const fr=D.fonds.find(x=>x.perimetre==='France');const fm=+fd[0].prix_median_eur;
+ $('fhi').innerHTML=bars(fd.slice(0,6),fm,()=>'#cdab4f',x=>x.nom,x=>+x.prix_median_eur,x=>eur(x.prix_median_eur));$('flo').innerHTML=bars(fd.slice(-6).reverse(),fm,()=>'#5f7fb0',x=>x.nom,x=>+x.prix_median_eur,x=>eur(x.prix_median_eur));
+ $('fnote').textContent='France: median '+eur(fr.prix_median_eur)+', middle half between '+eur(fr.prix_premier_quartile_eur)+' and '+eur(fr.prix_troisieme_quartile_eur)+', '+fmt(fr.ventes)+' sales. Prices are for the business (fonds de commerce), not the premises.';
+ const web=[['Plumbers',83.8],['Painters',83.7],['Carpenters',80.5],['Restaurants',80.0],['Electricians',75.2],['Garages',75.1],['Roofers',66.7],['Florists',60.4],['Hairdressers',48.7],['Bakeries',40.4]];
+ $('web').innerHTML=bars(web,100,x=>x[0]==='Hairdressers'?'#cdab4f':'#4a4c55',x=>x[0],x=>x[1],x=>f1(x[1])+'%')+'<p class="small mute">Share of Google Maps listings in Paris linking to a website, by trade.</p>';
+ const U=D.urssaf,u0=U[0],u1=U[U.length-1];$('urN').textContent='Establishments '+fmt(u0.etab)+' → '+fmt(u1.etab)+' (+'+Math.round((u1.etab/u0.etab-1)*100)+'%). Salaried jobs '+fmt(u0.emp)+' → '+fmt(u1.emp)+' (+'+Math.round((u1.emp/u0.emp-1)*100)+'%). Index 1998 = 100.';
+ const us=$('urs');const udraw=()=>{const W=us.clientWidth,H=us.clientHeight,L=40,B=26,R=48,Tp=10;const y1=Math.ceil(Math.max(...U.map(x=>x.emp/u0.emp*100))/10)*10;
+  const X=y=>L+(y-1998)/27*(W-L-R),Y=v=>H-B-(v-90)/(y1-90)*(H-B-Tp);let g='';for(const v of [100,120,140])if(v<=y1)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#2f3138"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="#a7a296">'+v+'</text>';
+  for(const y of [1998,2008,2018,2025])g+='<text x="'+X(y)+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" fill="#a7a296">'+y+'</text>';
+  const line=(f,c,lab)=>'<path d="'+U.map((x,i)=>(i?'L':'M')+X(x.y).toFixed(1)+' '+Y(f(x)).toFixed(1)).join('')+'" fill="none" stroke="'+c+'" stroke-width="2.5"/><text x="'+(X(2025)+6)+'" y="'+(Y(f(u1))+4)+'" font-size="12" fill="'+c+'">'+lab+'</text>';
+  us.innerHTML=g+line(x=>x.emp/u0.emp*100,'#cdab4f','Jobs')+line(x=>x.etab/u0.etab*100,'#8197bb','Sites')};new ResizeObserver(udraw).observe(us);
+ const spot=(c,dep,label)=>{const r=D.com[c],v=D.villes.find(x=>x.code_commune===c),f=D.fonds.find(x=>x.perimetre==='Département'&&x.nom===dep);
+  return '<div class="card"><h3>'+esc(r[0])+' <span class="mute" style="font-weight:400">'+esc(label)+'</span></h3><div class="big">'+fmt(Math.round(r[2]/r[3]))+'</div><p class="small mute" style="margin:4px 0 12px">residents per salon (France: '+fmt(t.rps)+')</p><dl class="dl"><dt>Salons (INSEE 2025)</dt><dd>'+fmt(r[3])+'</dd><dt>Per 10,000 residents</dt><dd>'+f1(r[3]/r[2]*1e4)+'</dd>'+(v?'<dt>Opened / closed, last 12 months</dt><dd>'+v.o+' / '+v.f+'</dd><dt>Salons with staff</dt><dd>'+v.emp_pct+'%</dd>':'')+(f?'<dt>Median resale, '+esc(dep)+'</dt><dd>'+eur(f.prix_median_eur)+' ('+fmt(f.ventes)+' sales)</dd>':'')+'</dl></div>'};
+ $('spots').innerHTML=spot('14118','Calvados','· our reference barbershop study')+spot('86194','Vienne','')+'<div class="card"><h3>Reading the two cards</h3><p class="small">Caen is more crowded than average and closed more salons than it opened, and Calvados is one of the dearest départements to buy into. Poitiers has fewer salons per resident, a positive balance and cheaper resale prices, though Vienne\'s price rests on only 27 sales.</p></div>'}
+(async()=>{try{D=await getJSON('data.json','statistics');statics();legend();G=await getJSON('geo.json','map');$('load').textContent='Drawing…';
+ names=Object.entries(D.com).map(([c,r])=>[norm(r[0]),c]).sort((a,b)=>D.com[b[1]][2]-D.com[a[1]][2]);
+ build();fit();paint();$('load').remove();new ResizeObserver(()=>{fit();draw()}).observe(box)}
+ catch(err){$('load').textContent='Could not load the data: '+err.message}})();
+}
+</script></body></html>
