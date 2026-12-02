@@ -38,9 +38,42 @@ Live report (artifact): https://claude.ai/artifact/Q8nxpQ6ESsBHkaD59tXBxw. Its s
 - Travel: 91% of people live in a commune with a hairdresser. For communes without one, the nearest commune with one is within 3.6 km for half of them and within 6.2 km for 90%.
 - Men's salons follow jobs per resident (+27%), the high street, and blue-collar share (+18%). The immigrant share is not significant once these are controlled.
 
+## Final model (Dec 2026, econometric review)
+- 15 variables kept out of 34 tested; the full set scores 49% out of sample, the slim set 51% (LASSO agrees).
+- Dropped for no evidence: income, poverty, rents, flats, new arrivals, rings 2–20 km, area income/age.
+- Effects for a 25th→75th percentile gap:
+  - small shops: +17%
+  - cafés and restaurants: +19%
+  - managers within 10 km: −11%
+  - children: −14%
+  - 65+: −15%, read with the 80+ term (+9%): age shares are relative to ages 25–64
+  - jobs per resident: −6%
+  - immigrant share: −6%
+  - tourism: −4%
+  - second homes: −1%
+  - no car: −3%
+  - distance to a 50k city: +4%
+  - biggest town within 10 km: +4%
+- 99 cities: 81% out of sample.
+- Other estimators: Poisson 50%, negative binomial 50%, boosting 45%, + neighbours' density 53%, ceiling with département effects ≈58%.
+- Residuals are spatially correlated (Moran's I 0.094). The age variance inflation factor (VIF) is up to 17.
+- Bresnahan–Reiss entry thresholds, 877 isolated markets, people within 5 km per salon with a shop:
+  - 1st salon: about 900
+  - 2nd: about 960
+  - 3rd: about 1,060
+  - 4th: about 1,070
+  - 5th: about 1,180
+  - 6th: about 1,260
+  - The competition effect is mild.
+- Next steps, best first:
+  - a survival model per salon
+  - street-level variables within 200 m
+  - spatial or multilevel models
+  - entry models by area type
+
 ## Ranking (analysis in rank_final4.py, data in data/derived/analysis/rank_final4.json)
 - Six factors: room 25%, survival 25%, spending power 20%, young customers 15%, growth 10%, momentum 5%. Robustness checked over 3,000 random weightings.
-- Top 5: Clamart, Cergy, Rennes, Rueil-Malmaison, Toulouse.
+- Top 5 (rank_final5, slim model): Clamart, Cergy, Toulouse, Rennes, Rueil-Malmaison.
 - Top 12 in all four versions: Clamart, Cergy, Rennes, Rueil-Malmaison, Noisy-le-Grand, Pessac.
 - Bottom: Grenoble, Aubervilliers, Montauban, Vénissieux, Roubaix.
 

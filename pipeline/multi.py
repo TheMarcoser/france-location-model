@@ -17,7 +17,7 @@ gkf=GroupKFold(5); out={}; Xall=set(base)
 for k,(label,col,excl) in B.items():
     d=t.copy(); own=d[col]
     d['hs_shops']=np.log1p(1000*(d.retail-(own if excl=='retail' else 0)).clip(lower=0)/d['pop'])
-    X=base+['hs_shops']+([] if excl=='food' else ['lfood'])
+    X=['hs_shops','lfood','sh014','sh1524','sh65','sh80','sh_imm','sh_nocar','sh_sec','ljpr','ltour','ld_pole50k','is_top10','cadres_10','lpop']
     y=np.log((own+0.5)/d['pop']*1000).values
     def oos(cols):
         Xm=sm.add_constant(d[cols].astype(float)); pr=np.zeros(len(d))
@@ -33,5 +33,9 @@ for k,(label,col,excl) in B.items():
             'coef':{v:float(f.params[v]) for v in ['const']+X},'smear':smear,'eff':eff,'X':X}
     print(k,label,out[k]['r2'],'in',out[k]['r2_in'],'top:',sorted(eff.items(),key=lambda z:-abs(z[1][1]))[:4])
     t['n_'+k]=own; t['hs_'+k]=d.hs_shops
+    if k=='hair':
+        Xm=sm.add_constant(d[X].astype(float)); pr=np.zeros(len(d))
+        for tr,te in gkf.split(Xm,y,d.dep_code): pr[te]=sm.OLS(y[tr],Xm.iloc[tr]).fit().predict(Xm.iloc[te])
+        t['oos_slim']=pr; t['fit_slim']=f.fittedvalues
 json.dump(out,open('multi_results.json','w'),indent=1)
 t.to_pickle('towns_multi.pkl')
