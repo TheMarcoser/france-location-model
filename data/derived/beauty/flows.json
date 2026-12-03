@@ -1,0 +1,312 @@
+{
+ "naf": "96.02B",
+ "vintage": "SIRENE stock 1 May 2026",
+ "by_year": {
+  "2010": {
+   "open_total": 12244,
+   "open_shop": 2016,
+   "open_home": 1527,
+   "open_place_unknown": 8701,
+   "open_employer": 1155,
+   "close_total": 6024,
+   "close_shop": 111,
+   "close_home": 47,
+   "close_place_unknown": 5866,
+   "close_employer": 812,
+   "net": 6220,
+   "active_end_reconstructed": 33915
+  },
+  "2011": {
+   "open_total": 12155,
+   "open_shop": 2354,
+   "open_home": 2582,
+   "open_place_unknown": 7219,
+   "open_employer": 1211,
+   "close_total": 7542,
+   "close_shop": 175,
+   "close_home": 161,
+   "close_place_unknown": 7206,
+   "close_employer": 861,
+   "net": 4613,
+   "active_end_reconstructed": 38528
+  },
+  "2012": {
+   "open_total": 12614,
+   "open_shop": 2609,
+   "open_home": 3572,
+   "open_place_unknown": 6433,
+   "open_employer": 1196,
+   "close_total": 8782,
+   "close_shop": 258,
+   "close_home": 335,
+   "close_place_unknown": 8189,
+   "close_employer": 908,
+   "net": 3832,
+   "active_end_reconstructed": 42361
+  },
+  "2013": {
+   "open_total": 11364,
+   "open_shop": 2006,
+   "open_home": 3317,
+   "open_place_unknown": 6041,
+   "open_employer": 1091,
+   "close_total": 8765,
+   "close_shop": 995,
+   "close_home": 1392,
+   "close_place_unknown": 6378,
+   "close_employer": 794,
+   "net": 2599,
+   "active_end_reconstructed": 44959
+  },
+  "2014": {
+   "open_total": 9835,
+   "open_shop": 1688,
+   "open_home": 2349,
+   "open_place_unknown": 5798,
+   "open_employer": 1112,
+   "close_total": 8884,
+   "close_shop": 2011,
+   "close_home": 2572,
+   "close_place_unknown": 4301,
+   "close_employer": 800,
+   "net": 951,
+   "active_end_reconstructed": 45910
+  },
+  "2015": {
+   "open_total": 8260,
+   "open_shop": 2505,
+   "open_home": 3342,
+   "open_place_unknown": 2413,
+   "open_employer": 1077,
+   "close_total": 7895,
+   "close_shop": 1863,
+   "close_home": 2367,
+   "close_place_unknown": 3665,
+   "close_employer": 770,
+   "net": 365,
+   "active_end_reconstructed": 46275
+  },
+  "2016": {
+   "open_total": 8242,
+   "open_shop": 2634,
+   "open_home": 3575,
+   "open_place_unknown": 2033,
+   "open_employer": 1149,
+   "close_total": 7155,
+   "close_shop": 1919,
+   "close_home": 2459,
+   "close_place_unknown": 2777,
+   "close_employer": 793,
+   "net": 1087,
+   "active_end_reconstructed": 47362
+  },
+  "2017": {
+   "open_total": 8789,
+   "open_shop": 2912,
+   "open_home": 4061,
+   "open_place_unknown": 1816,
+   "open_employer": 1244,
+   "close_total": 6410,
+   "close_shop": 1966,
+   "close_home": 2487,
+   "close_place_unknown": 1957,
+   "close_employer": 723,
+   "net": 2379,
+   "active_end_reconstructed": 49741
+  },
+  "2018": {
+   "open_total": 10025,
+   "open_shop": 3071,
+   "open_home": 4854,
+   "open_place_unknown": 2100,
+   "open_employer": 1243,
+   "close_total": 6446,
+   "close_shop": 2023,
+   "close_home": 2625,
+   "close_place_unknown": 1798,
+   "close_employer": 775,
+   "net": 3579,
+   "active_end_reconstructed": 53320
+  },
+  "2019": {
+   "open_total": 13516,
+   "open_shop": 3791,
+   "open_home": 7002,
+   "open_place_unknown": 2723,
+   "open_employer": 1364,
+   "close_total": 6573,
+   "close_shop": 2079,
+   "close_home": 2831,
+   "close_place_unknown": 1663,
+   "close_employer": 769,
+   "net": 6943,
+   "active_end_reconstructed": 60263
+  },
+  "2020": {
+   "open_total": 13816,
+   "open_shop": 3366,
+   "open_home": 7305,
+   "open_place_unknown": 3145,
+   "open_employer": 1200,
+   "close_total": 7622,
+   "close_shop": 2187,
+   "close_home": 3496,
+   "close_place_unknown": 1939,
+   "close_employer": 729,
+   "net": 6194,
+   "active_end_reconstructed": 66457
+  },
+  "2021": {
+   "open_total": 17236,
+   "open_shop": 4104,
+   "open_home": 9639,
+   "open_place_unknown": 3493,
+   "open_employer": 1412,
+   "close_total": 8773,
+   "close_shop": 2346,
+   "close_home": 4312,
+   "close_place_unknown": 2115,
+   "close_employer": 809,
+   "net": 8463,
+   "active_end_reconstructed": 74920
+  },
+  "2022": {
+   "open_total": 19339,
+   "open_shop": 4260,
+   "open_home": 9011,
+   "open_place_unknown": 6068,
+   "open_employer": 1674,
+   "close_total": 8778,
+   "close_shop": 2478,
+   "close_home": 4205,
+   "close_place_unknown": 2095,
+   "close_employer": 868,
+   "net": 10561,
+   "active_end_reconstructed": 85481
+  },
+  "2023": {
+   "open_total": 19605,
+   "open_shop": 954,
+   "open_home": 1024,
+   "open_place_unknown": 17627,
+   "open_employer": 1573,
+   "close_total": 11880,
+   "close_shop": 2830,
+   "close_home": 4966,
+   "close_place_unknown": 4084,
+   "close_employer": 949,
+   "net": 7725,
+   "active_end_reconstructed": 93207
+  },
+  "2024": {
+   "open_total": 22156,
+   "open_shop": 101,
+   "open_home": 256,
+   "open_place_unknown": 21799,
+   "open_employer": 1425,
+   "close_total": 16601,
+   "close_shop": 3056,
+   "close_home": 6302,
+   "close_place_unknown": 7243,
+   "close_employer": 999,
+   "net": 5555,
+   "active_end_reconstructed": 98761
+  },
+  "2025": {
+   "open_total": 23455,
+   "open_shop": 186,
+   "open_home": 423,
+   "open_place_unknown": 22846,
+   "open_employer": 1236,
+   "close_total": 12643,
+   "close_shop": 2126,
+   "close_home": 2483,
+   "close_place_unknown": 8034,
+   "close_employer": 966,
+   "net": 10812,
+   "active_end_reconstructed": 109573
+  }
+ },
+ "last_12_months": {
+  "window": "2025-05-02 to 2026-05-01",
+  "open_total": 22366,
+  "open_shop": 281,
+  "open_home": 688,
+  "open_place_unknown": 21397,
+  "open_employer": 974,
+  "close_total": 11918,
+  "close_shop": 1904,
+  "close_home": 2064,
+  "close_place_unknown": 7950,
+  "close_employer": 885,
+  "net": 10448,
+  "active_on_censor_date": 113972
+ },
+ "note": "Closures are registered late; the most recent year is incomplete. 'employer' is the current employer flag (not at opening). active_end_reconstructed uses creation and closure dates only.",
+ "comparison_96_02A_totals": {
+  "2010": {
+   "open_total": 11152,
+   "close_total": 7181
+  },
+  "2011": {
+   "open_total": 10242,
+   "close_total": 7697
+  },
+  "2012": {
+   "open_total": 10316,
+   "close_total": 7921
+  },
+  "2013": {
+   "open_total": 9972,
+   "close_total": 7590
+  },
+  "2014": {
+   "open_total": 9569,
+   "close_total": 7742
+  },
+  "2015": {
+   "open_total": 8840,
+   "close_total": 7692
+  },
+  "2016": {
+   "open_total": 8732,
+   "close_total": 7458
+  },
+  "2017": {
+   "open_total": 8648,
+   "close_total": 7204
+  },
+  "2018": {
+   "open_total": 8873,
+   "close_total": 7205
+  },
+  "2019": {
+   "open_total": 9699,
+   "close_total": 6929
+  },
+  "2020": {
+   "open_total": 9126,
+   "close_total": 6739
+  },
+  "2021": {
+   "open_total": 9574,
+   "close_total": 6947
+  },
+  "2022": {
+   "open_total": 10083,
+   "close_total": 7377
+  },
+  "2023": {
+   "open_total": 10288,
+   "close_total": 8102
+  },
+  "2024": {
+   "open_total": 11354,
+   "close_total": 9902
+  },
+  "2025": {
+   "open_total": 11687,
+   "close_total": 8432
+  }
+ }
+}

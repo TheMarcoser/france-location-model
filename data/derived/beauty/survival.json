@@ -1,0 +1,1248 @@
+{
+ "naf_codes": {
+  "96.02B": "beauty institutes (instituts de beaut\u00e9)",
+  "96.02A": "hairdressing (comparison)"
+ },
+ "cohorts": "creation year 2012-2021, mainland France",
+ "censor_date": "2026-05-01",
+ "rule": "survived at N years = not closed on or before creation + N years; only establishments whose N-year date is on or before the censor date are included; closure date = dateDebut when etat F; 'incl_moves' counts a closure followed by a same-NAF opening by the same SIREN within 90 days as survival",
+ "vintage": "SIRENE stock 1 May 2026; legal units same stock",
+ "results": {
+  "96.02B": {
+   "3y": {
+    "all": {
+     "n": 113697,
+     "share_active": 58.5,
+     "share_active_incl_moves": 70.9,
+     "share_closed": 41.5
+    },
+    "shop": {
+     "n": 28686,
+     "share_active": 70.3,
+     "share_active_incl_moves": 80.3,
+     "share_closed": 29.7
+    },
+    "home": {
+     "n": 49016,
+     "share_active": 58.0,
+     "share_active_incl_moves": 72.8,
+     "share_closed": 42.0
+    },
+    "place_unknown": {
+     "n": 35995,
+     "share_active": 49.9,
+     "share_active_incl_moves": 60.7,
+     "share_closed": 50.1
+    },
+    "employer": {
+     "n": 12088,
+     "share_active": 79.5,
+     "share_active_incl_moves": 86.2,
+     "share_closed": 20.5
+    },
+    "non_employer": {
+     "n": 101609,
+     "share_active": 56.0,
+     "share_active_incl_moves": 69.0,
+     "share_closed": 44.0
+    },
+    "sole_trader": {
+     "n": 94940,
+     "share_active": 54.9,
+     "share_active_incl_moves": 68.4,
+     "share_closed": 45.1
+    },
+    "company": {
+     "n": 18757,
+     "share_active": 76.7,
+     "share_active_incl_moves": 83.2,
+     "share_closed": 23.3
+    },
+    "founder_male_sole_trader": {
+     "n": 1123,
+     "share_active": 51.3,
+     "share_active_incl_moves": 60.2,
+     "share_closed": 48.7
+    },
+    "founder_female_sole_trader": {
+     "n": 76890,
+     "share_active": 55.5,
+     "share_active_incl_moves": 69.0,
+     "share_closed": 44.5
+    },
+    "segment": {
+     "other_named": {
+      "n": 41953,
+      "share_active": 63.4,
+      "share_active_incl_moves": 76.1,
+      "share_closed": 36.6
+     },
+     "other_unnamed": {
+      "n": 53444,
+      "share_active": 54.7,
+      "share_active_incl_moves": 66.6,
+      "share_closed": 45.3
+     },
+     "barber_leakage": {
+      "n": 162,
+      "share_active": 62.3,
+      "share_active_incl_moves": 70.4,
+      "share_closed": 37.7
+     },
+     "aesthetic_medical": {
+      "n": 109,
+      "share_active": 67.0,
+      "share_active_incl_moves": 74.3,
+      "share_closed": 33.0
+     },
+     "nails": {
+      "n": 12683,
+      "share_active": 56.0,
+      "share_active_incl_moves": 69.0,
+      "share_closed": 44.0
+     },
+     "hair_removal_laser": {
+      "n": 344,
+      "share_active": 74.7,
+      "share_active_incl_moves": 82.8,
+      "share_closed": 25.3
+     },
+     "spa_massage": {
+      "n": 3077,
+      "share_active": 64.6,
+      "share_active_incl_moves": 76.0,
+      "share_closed": 35.4
+     },
+     "makeup": {
+      "n": 645,
+      "share_active": 58.4,
+      "share_active_incl_moves": 74.7,
+      "share_closed": 41.6
+     },
+     "lashes_brows": {
+      "n": 1271,
+      "share_active": 63.5,
+      "share_active_incl_moves": 77.5,
+      "share_closed": 36.5
+     },
+     "tanning": {
+      "n": 9,
+      "share_active": 66.7,
+      "share_active_incl_moves": 66.7,
+      "share_closed": 33.3
+     }
+    },
+    "by_cohort_all": {
+     "2012": {
+      "n": 12614,
+      "share_active": 46.0,
+      "share_active_incl_moves": 57.7,
+      "share_closed": 54.0
+     },
+     "2013": {
+      "n": 11364,
+      "share_active": 46.7,
+      "share_active_incl_moves": 58.7,
+      "share_closed": 53.3
+     },
+     "2014": {
+      "n": 9835,
+      "share_active": 52.1,
+      "share_active_incl_moves": 63.9,
+      "share_closed": 47.9
+     },
+     "2015": {
+      "n": 8260,
+      "share_active": 56.7,
+      "share_active_incl_moves": 69.5,
+      "share_closed": 43.3
+     },
+     "2016": {
+      "n": 8242,
+      "share_active": 59.2,
+      "share_active_incl_moves": 72.4,
+      "share_closed": 40.8
+     },
+     "2017": {
+      "n": 8789,
+      "share_active": 62.9,
+      "share_active_incl_moves": 75.9,
+      "share_closed": 37.1
+     },
+     "2018": {
+      "n": 10025,
+      "share_active": 63.7,
+      "share_active_incl_moves": 77.7,
+      "share_closed": 36.3
+     },
+     "2019": {
+      "n": 13516,
+      "share_active": 62.9,
+      "share_active_incl_moves": 76.0,
+      "share_closed": 37.1
+     },
+     "2020": {
+      "n": 13816,
+      "share_active": 67.2,
+      "share_active_incl_moves": 79.9,
+      "share_closed": 32.8
+     },
+     "2021": {
+      "n": 17236,
+      "share_active": 64.0,
+      "share_active_incl_moves": 74.5,
+      "share_closed": 36.0
+     }
+    },
+    "by_cohort_shop": {
+     "2012": {
+      "n": 2609,
+      "share_active": 74.2,
+      "share_active_incl_moves": 80.6,
+      "share_closed": 25.8
+     },
+     "2013": {
+      "n": 2006,
+      "share_active": 68.4,
+      "share_active_incl_moves": 76.9,
+      "share_closed": 31.6
+     },
+     "2014": {
+      "n": 1688,
+      "share_active": 69.2,
+      "share_active_incl_moves": 77.7,
+      "share_closed": 30.8
+     },
+     "2015": {
+      "n": 2505,
+      "share_active": 68.5,
+      "share_active_incl_moves": 77.5,
+      "share_closed": 31.5
+     },
+     "2016": {
+      "n": 2634,
+      "share_active": 71.1,
+      "share_active_incl_moves": 79.7,
+      "share_closed": 28.9
+     },
+     "2017": {
+      "n": 2912,
+      "share_active": 71.0,
+      "share_active_incl_moves": 80.8,
+      "share_closed": 29.0
+     },
+     "2018": {
+      "n": 3071,
+      "share_active": 73.0,
+      "share_active_incl_moves": 83.2,
+      "share_closed": 27.0
+     },
+     "2019": {
+      "n": 3791,
+      "share_active": 70.4,
+      "share_active_incl_moves": 82.1,
+      "share_closed": 29.6
+     },
+     "2020": {
+      "n": 3366,
+      "share_active": 70.2,
+      "share_active_incl_moves": 82.5,
+      "share_closed": 29.8
+     },
+     "2021": {
+      "n": 4104,
+      "share_active": 67.4,
+      "share_active_incl_moves": 79.0,
+      "share_closed": 32.6
+     }
+    },
+    "by_cohort_home": {
+     "2012": {
+      "n": 3572,
+      "share_active": 56.8,
+      "share_active_incl_moves": 69.0,
+      "share_closed": 43.2
+     },
+     "2013": {
+      "n": 3317,
+      "share_active": 45.3,
+      "share_active_incl_moves": 59.8,
+      "share_closed": 54.7
+     },
+     "2014": {
+      "n": 2349,
+      "share_active": 51.3,
+      "share_active_incl_moves": 66.8,
+      "share_closed": 48.7
+     },
+     "2015": {
+      "n": 3342,
+      "share_active": 51.9,
+      "share_active_incl_moves": 69.9,
+      "share_closed": 48.1
+     },
+     "2016": {
+      "n": 3575,
+      "share_active": 51.6,
+      "share_active_incl_moves": 70.3,
+      "share_closed": 48.4
+     },
+     "2017": {
+      "n": 4061,
+      "share_active": 57.2,
+      "share_active_incl_moves": 73.6,
+      "share_closed": 42.8
+     },
+     "2018": {
+      "n": 4854,
+      "share_active": 57.7,
+      "share_active_incl_moves": 76.1,
+      "share_closed": 42.3
+     },
+     "2019": {
+      "n": 7002,
+      "share_active": 59.8,
+      "share_active_incl_moves": 74.9,
+      "share_closed": 40.2
+     },
+     "2020": {
+      "n": 7305,
+      "share_active": 65.2,
+      "share_active_incl_moves": 79.2,
+      "share_closed": 34.8
+     },
+     "2021": {
+      "n": 9639,
+      "share_active": 62.4,
+      "share_active_incl_moves": 73.5,
+      "share_closed": 37.6
+     }
+    },
+    "_eligible_n": 113697
+   },
+   "5y": {
+    "all": {
+     "n": 102362,
+     "share_active": 43.1,
+     "share_active_incl_moves": 59.6,
+     "share_closed": 56.9
+    },
+    "shop": {
+     "n": 25919,
+     "share_active": 56.5,
+     "share_active_incl_moves": 70.2,
+     "share_closed": 43.5
+    },
+    "home": {
+     "n": 42638,
+     "share_active": 40.5,
+     "share_active_incl_moves": 60.9,
+     "share_closed": 59.5
+    },
+    "place_unknown": {
+     "n": 33805,
+     "share_active": 36.2,
+     "share_active_incl_moves": 49.8,
+     "share_closed": 63.8
+    },
+    "employer": {
+     "n": 11109,
+     "share_active": 67.3,
+     "share_active_incl_moves": 77.5,
+     "share_closed": 32.7
+    },
+    "non_employer": {
+     "n": 91253,
+     "share_active": 40.2,
+     "share_active_incl_moves": 57.4,
+     "share_closed": 59.8
+    },
+    "sole_trader": {
+     "n": 85233,
+     "share_active": 39.0,
+     "share_active_incl_moves": 57.0,
+     "share_closed": 61.0
+    },
+    "company": {
+     "n": 17129,
+     "share_active": 63.8,
+     "share_active_incl_moves": 72.7,
+     "share_closed": 36.2
+    },
+    "founder_male_sole_trader": {
+     "n": 1039,
+     "share_active": 38.0,
+     "share_active_incl_moves": 48.8,
+     "share_closed": 62.0
+    },
+    "founder_female_sole_trader": {
+     "n": 69559,
+     "share_active": 40.0,
+     "share_active_incl_moves": 58.0,
+     "share_closed": 60.0
+    },
+    "segment": {
+     "other_named": {
+      "n": 37690,
+      "share_active": 48.4,
+      "share_active_incl_moves": 65.6,
+      "share_closed": 51.6
+     },
+     "other_unnamed": {
+      "n": 48531,
+      "share_active": 39.0,
+      "share_active_incl_moves": 54.7,
+      "share_closed": 61.0
+     },
+     "barber_leakage": {
+      "n": 144,
+      "share_active": 45.1,
+      "share_active_incl_moves": 55.6,
+      "share_closed": 54.9
+     },
+     "aesthetic_medical": {
+      "n": 101,
+      "share_active": 49.5,
+      "share_active_incl_moves": 62.4,
+      "share_closed": 50.5
+     },
+     "nails": {
+      "n": 11062,
+      "share_active": 40.5,
+      "share_active_incl_moves": 58.0,
+      "share_closed": 59.5
+     },
+     "hair_removal_laser": {
+      "n": 315,
+      "share_active": 61.9,
+      "share_active_incl_moves": 72.7,
+      "share_closed": 38.1
+     },
+     "spa_massage": {
+      "n": 2892,
+      "share_active": 50.7,
+      "share_active_incl_moves": 66.3,
+      "share_closed": 49.3
+     },
+     "makeup": {
+      "n": 586,
+      "share_active": 43.5,
+      "share_active_incl_moves": 65.9,
+      "share_closed": 56.5
+     },
+     "lashes_brows": {
+      "n": 1034,
+      "share_active": 44.6,
+      "share_active_incl_moves": 63.0,
+      "share_closed": 55.4
+     },
+     "tanning": {
+      "n": 7,
+      "share_active": 42.9,
+      "share_active_incl_moves": 71.4,
+      "share_closed": 57.1
+     }
+    },
+    "by_cohort_all": {
+     "2012": {
+      "n": 12614,
+      "share_active": 33.3,
+      "share_active_incl_moves": 48.2,
+      "share_closed": 66.7
+     },
+     "2013": {
+      "n": 11364,
+      "share_active": 35.5,
+      "share_active_incl_moves": 50.8,
+      "share_closed": 64.5
+     },
+     "2014": {
+      "n": 9835,
+      "share_active": 40.2,
+      "share_active_incl_moves": 55.7,
+      "share_closed": 59.8
+     },
+     "2015": {
+      "n": 8260,
+      "share_active": 44.4,
+      "share_active_incl_moves": 61.9,
+      "share_closed": 55.6
+     },
+     "2016": {
+      "n": 8242,
+      "share_active": 46.7,
+      "share_active_incl_moves": 64.3,
+      "share_closed": 53.3
+     },
+     "2017": {
+      "n": 8789,
+      "share_active": 47.3,
+      "share_active_incl_moves": 65.0,
+      "share_closed": 52.7
+     },
+     "2018": {
+      "n": 10025,
+      "share_active": 49.9,
+      "share_active_incl_moves": 68.3,
+      "share_closed": 50.1
+     },
+     "2019": {
+      "n": 13516,
+      "share_active": 49.3,
+      "share_active_incl_moves": 66.4,
+      "share_closed": 50.7
+     },
+     "2020": {
+      "n": 13816,
+      "share_active": 44.0,
+      "share_active_incl_moves": 60.2,
+      "share_closed": 56.0
+     },
+     "2021": {
+      "n": 5901,
+      "share_active": 43.4,
+      "share_active_incl_moves": 58.0,
+      "share_closed": 56.6
+     }
+    },
+    "by_cohort_shop": {
+     "2012": {
+      "n": 2609,
+      "share_active": 60.4,
+      "share_active_incl_moves": 70.2,
+      "share_closed": 39.6
+     },
+     "2013": {
+      "n": 2006,
+      "share_active": 54.7,
+      "share_active_incl_moves": 67.7,
+      "share_closed": 45.3
+     },
+     "2014": {
+      "n": 1688,
+      "share_active": 56.5,
+      "share_active_incl_moves": 68.3,
+      "share_closed": 43.5
+     },
+     "2015": {
+      "n": 2505,
+      "share_active": 55.0,
+      "share_active_incl_moves": 68.3,
+      "share_closed": 45.0
+     },
+     "2016": {
+      "n": 2634,
+      "share_active": 58.6,
+      "share_active_incl_moves": 71.3,
+      "share_closed": 41.4
+     },
+     "2017": {
+      "n": 2912,
+      "share_active": 58.5,
+      "share_active_incl_moves": 72.3,
+      "share_closed": 41.5
+     },
+     "2018": {
+      "n": 3071,
+      "share_active": 60.2,
+      "share_active_incl_moves": 74.5,
+      "share_closed": 39.8
+     },
+     "2019": {
+      "n": 3791,
+      "share_active": 56.4,
+      "share_active_incl_moves": 71.9,
+      "share_closed": 43.6
+     },
+     "2020": {
+      "n": 3366,
+      "share_active": 51.3,
+      "share_active_incl_moves": 67.3,
+      "share_closed": 48.7
+     },
+     "2021": {
+      "n": 1337,
+      "share_active": 50.7,
+      "share_active_incl_moves": 66.3,
+      "share_closed": 49.3
+     }
+    },
+    "by_cohort_home": {
+     "2012": {
+      "n": 3572,
+      "share_active": 37.9,
+      "share_active_incl_moves": 56.1,
+      "share_closed": 62.1
+     },
+     "2013": {
+      "n": 3317,
+      "share_active": 32.3,
+      "share_active_incl_moves": 51.6,
+      "share_closed": 67.7
+     },
+     "2014": {
+      "n": 2349,
+      "share_active": 36.8,
+      "share_active_incl_moves": 58.7,
+      "share_closed": 63.2
+     },
+     "2015": {
+      "n": 3342,
+      "share_active": 38.6,
+      "share_active_incl_moves": 62.8,
+      "share_closed": 61.4
+     },
+     "2016": {
+      "n": 3575,
+      "share_active": 38.6,
+      "share_active_incl_moves": 62.4,
+      "share_closed": 61.4
+     },
+     "2017": {
+      "n": 4061,
+      "share_active": 40.2,
+      "share_active_incl_moves": 62.2,
+      "share_closed": 59.8
+     },
+     "2018": {
+      "n": 4854,
+      "share_active": 42.8,
+      "share_active_incl_moves": 66.5,
+      "share_closed": 57.2
+     },
+     "2019": {
+      "n": 7002,
+      "share_active": 46.2,
+      "share_active_incl_moves": 66.0,
+      "share_closed": 53.8
+     },
+     "2020": {
+      "n": 7305,
+      "share_active": 41.3,
+      "share_active_incl_moves": 59.2,
+      "share_closed": 58.7
+     },
+     "2021": {
+      "n": 3261,
+      "share_active": 41.2,
+      "share_active_incl_moves": 56.8,
+      "share_closed": 58.8
+     }
+    },
+    "_eligible_n": 102362
+   }
+  },
+  "96.02A": {
+   "3y": {
+    "all": {
+     "n": 93349,
+     "share_active": 72.7,
+     "share_active_incl_moves": 81.5,
+     "share_closed": 27.3
+    },
+    "shop": {
+     "n": 36018,
+     "share_active": 85.2,
+     "share_active_incl_moves": 89.4,
+     "share_closed": 14.8
+    },
+    "home": {
+     "n": 43326,
+     "share_active": 72.8,
+     "share_active_incl_moves": 83.1,
+     "share_closed": 27.2
+    },
+    "place_unknown": {
+     "n": 14005,
+     "share_active": 40.5,
+     "share_active_incl_moves": 56.2,
+     "share_closed": 59.5
+    },
+    "employer": {
+     "n": 27206,
+     "share_active": 85.4,
+     "share_active_incl_moves": 90.0,
+     "share_closed": 14.6
+    },
+    "non_employer": {
+     "n": 66143,
+     "share_active": 67.5,
+     "share_active_incl_moves": 78.0,
+     "share_closed": 32.5
+    },
+    "sole_trader": {
+     "n": 59060,
+     "share_active": 65.4,
+     "share_active_incl_moves": 76.7,
+     "share_closed": 34.6
+    },
+    "company": {
+     "n": 34289,
+     "share_active": 85.4,
+     "share_active_incl_moves": 89.7,
+     "share_closed": 14.6
+    },
+    "founder_male_sole_trader": {
+     "n": 6498,
+     "share_active": 64.2,
+     "share_active_incl_moves": 74.0,
+     "share_closed": 35.8
+    },
+    "founder_female_sole_trader": {
+     "n": 45345,
+     "share_active": 66.8,
+     "share_active_incl_moves": 78.4,
+     "share_closed": 33.2
+    },
+    "segment": {
+     "other_unnamed": {
+      "n": 39209,
+      "share_active": 69.5,
+      "share_active_incl_moves": 78.1,
+      "share_closed": 30.5
+     },
+     "other_named": {
+      "n": 29143,
+      "share_active": 76.0,
+      "share_active_incl_moves": 84.6,
+      "share_closed": 24.0
+     },
+     "barber_leakage": {
+      "n": 24361,
+      "share_active": 74.3,
+      "share_active_incl_moves": 83.3,
+      "share_closed": 25.7
+     },
+     "spa_massage": {
+      "n": 322,
+      "share_active": 71.1,
+      "share_active_incl_moves": 83.2,
+      "share_closed": 28.9
+     },
+     "lashes_brows": {
+      "n": 43,
+      "share_active": 72.1,
+      "share_active_incl_moves": 79.1,
+      "share_closed": 27.9
+     },
+     "hair_removal_laser": {
+      "n": 10,
+      "share_active": 100.0,
+      "share_active_incl_moves": 100.0,
+      "share_closed": 0.0
+     },
+     "nails": {
+      "n": 200,
+      "share_active": 56.5,
+      "share_active_incl_moves": 68.0,
+      "share_closed": 43.5
+     },
+     "tanning": {
+      "n": 3,
+      "share_active": 66.7,
+      "share_active_incl_moves": 66.7,
+      "share_closed": 33.3
+     },
+     "makeup": {
+      "n": 58,
+      "share_active": 74.1,
+      "share_active_incl_moves": 82.8,
+      "share_closed": 25.9
+     }
+    },
+    "by_cohort_all": {
+     "2012": {
+      "n": 10316,
+      "share_active": 67.5,
+      "share_active_incl_moves": 76.6,
+      "share_closed": 32.5
+     },
+     "2013": {
+      "n": 9972,
+      "share_active": 67.2,
+      "share_active_incl_moves": 76.6,
+      "share_closed": 32.8
+     },
+     "2014": {
+      "n": 9569,
+      "share_active": 68.4,
+      "share_active_incl_moves": 77.8,
+      "share_closed": 31.6
+     },
+     "2015": {
+      "n": 8840,
+      "share_active": 70.8,
+      "share_active_incl_moves": 80.2,
+      "share_closed": 29.2
+     },
+     "2016": {
+      "n": 8732,
+      "share_active": 73.3,
+      "share_active_incl_moves": 82.4,
+      "share_closed": 26.7
+     },
+     "2017": {
+      "n": 8648,
+      "share_active": 75.7,
+      "share_active_incl_moves": 84.4,
+      "share_closed": 24.3
+     },
+     "2018": {
+      "n": 8873,
+      "share_active": 76.1,
+      "share_active_incl_moves": 84.9,
+      "share_closed": 23.9
+     },
+     "2019": {
+      "n": 9699,
+      "share_active": 76.3,
+      "share_active_incl_moves": 84.9,
+      "share_closed": 23.7
+     },
+     "2020": {
+      "n": 9126,
+      "share_active": 77.7,
+      "share_active_incl_moves": 85.5,
+      "share_closed": 22.3
+     },
+     "2021": {
+      "n": 9574,
+      "share_active": 75.6,
+      "share_active_incl_moves": 82.9,
+      "share_closed": 24.4
+     }
+    },
+    "by_cohort_shop": {
+     "2012": {
+      "n": 3731,
+      "share_active": 86.9,
+      "share_active_incl_moves": 89.9,
+      "share_closed": 13.1
+     },
+     "2013": {
+      "n": 3129,
+      "share_active": 87.0,
+      "share_active_incl_moves": 90.3,
+      "share_closed": 13.0
+     },
+     "2014": {
+      "n": 2899,
+      "share_active": 87.0,
+      "share_active_incl_moves": 90.1,
+      "share_closed": 13.0
+     },
+     "2015": {
+      "n": 3514,
+      "share_active": 84.1,
+      "share_active_incl_moves": 87.8,
+      "share_closed": 15.9
+     },
+     "2016": {
+      "n": 3701,
+      "share_active": 84.3,
+      "share_active_incl_moves": 88.9,
+      "share_closed": 15.7
+     },
+     "2017": {
+      "n": 3733,
+      "share_active": 84.1,
+      "share_active_incl_moves": 88.0,
+      "share_closed": 15.9
+     },
+     "2018": {
+      "n": 3760,
+      "share_active": 85.7,
+      "share_active_incl_moves": 90.6,
+      "share_closed": 14.3
+     },
+     "2019": {
+      "n": 3976,
+      "share_active": 85.3,
+      "share_active_incl_moves": 90.6,
+      "share_closed": 14.7
+     },
+     "2020": {
+      "n": 3816,
+      "share_active": 84.9,
+      "share_active_incl_moves": 89.7,
+      "share_closed": 15.1
+     },
+     "2021": {
+      "n": 3759,
+      "share_active": 82.9,
+      "share_active_incl_moves": 87.9,
+      "share_closed": 17.1
+     }
+    },
+    "by_cohort_home": {
+     "2012": {
+      "n": 3971,
+      "share_active": 76.7,
+      "share_active_incl_moves": 85.1,
+      "share_closed": 23.3
+     },
+     "2013": {
+      "n": 3857,
+      "share_active": 70.9,
+      "share_active_incl_moves": 80.9,
+      "share_closed": 29.1
+     },
+     "2014": {
+      "n": 3510,
+      "share_active": 75.1,
+      "share_active_incl_moves": 84.2,
+      "share_closed": 24.9
+     },
+     "2015": {
+      "n": 4166,
+      "share_active": 66.6,
+      "share_active_incl_moves": 80.1,
+      "share_closed": 33.4
+     },
+     "2016": {
+      "n": 4138,
+      "share_active": 68.5,
+      "share_active_incl_moves": 80.7,
+      "share_closed": 31.5
+     },
+     "2017": {
+      "n": 4279,
+      "share_active": 71.7,
+      "share_active_incl_moves": 83.8,
+      "share_closed": 28.3
+     },
+     "2018": {
+      "n": 4466,
+      "share_active": 72.5,
+      "share_active_incl_moves": 83.9,
+      "share_closed": 27.5
+     },
+     "2019": {
+      "n": 5016,
+      "share_active": 74.0,
+      "share_active_incl_moves": 84.1,
+      "share_closed": 26.0
+     },
+     "2020": {
+      "n": 4671,
+      "share_active": 75.9,
+      "share_active_incl_moves": 84.9,
+      "share_closed": 24.1
+     },
+     "2021": {
+      "n": 5252,
+      "share_active": 75.4,
+      "share_active_incl_moves": 83.0,
+      "share_closed": 24.6
+     }
+    },
+    "_eligible_n": 93349
+   },
+   "5y": {
+    "all": {
+     "n": 87356,
+     "share_active": 60.5,
+     "share_active_incl_moves": 72.7,
+     "share_closed": 39.5
+    },
+    "shop": {
+     "n": 33579,
+     "share_active": 74.7,
+     "share_active_incl_moves": 81.1,
+     "share_closed": 25.3
+    },
+    "home": {
+     "n": 40098,
+     "share_active": 61.2,
+     "share_active_incl_moves": 75.6,
+     "share_closed": 38.8
+    },
+    "place_unknown": {
+     "n": 13679,
+     "share_active": 23.3,
+     "share_active_incl_moves": 43.4,
+     "share_closed": 76.7
+    },
+    "employer": {
+     "n": 25271,
+     "share_active": 76.4,
+     "share_active_incl_moves": 83.5,
+     "share_closed": 23.6
+    },
+    "non_employer": {
+     "n": 62085,
+     "share_active": 54.0,
+     "share_active_incl_moves": 68.3,
+     "share_closed": 46.0
+    },
+    "sole_trader": {
+     "n": 55566,
+     "share_active": 51.7,
+     "share_active_incl_moves": 67.3,
+     "share_closed": 48.3
+    },
+    "company": {
+     "n": 31790,
+     "share_active": 75.9,
+     "share_active_incl_moves": 82.1,
+     "share_closed": 24.1
+    },
+    "founder_male_sole_trader": {
+     "n": 6123,
+     "share_active": 50.7,
+     "share_active_incl_moves": 63.9,
+     "share_closed": 49.3
+    },
+    "founder_female_sole_trader": {
+     "n": 42904,
+     "share_active": 53.4,
+     "share_active_incl_moves": 69.3,
+     "share_closed": 46.6
+    },
+    "segment": {
+     "other_unnamed": {
+      "n": 36599,
+      "share_active": 56.8,
+      "share_active_incl_moves": 68.7,
+      "share_closed": 43.2
+     },
+     "other_named": {
+      "n": 27192,
+      "share_active": 64.0,
+      "share_active_incl_moves": 76.1,
+      "share_closed": 36.0
+     },
+     "barber_leakage": {
+      "n": 22969,
+      "share_active": 62.2,
+      "share_active_incl_moves": 75.0,
+      "share_closed": 37.8
+     },
+     "spa_massage": {
+      "n": 310,
+      "share_active": 57.4,
+      "share_active_incl_moves": 75.5,
+      "share_closed": 42.6
+     },
+     "lashes_brows": {
+      "n": 38,
+      "share_active": 60.5,
+      "share_active_incl_moves": 71.1,
+      "share_closed": 39.5
+     },
+     "hair_removal_laser": {
+      "n": 8,
+      "share_active": 62.5,
+      "share_active_incl_moves": 100.0,
+      "share_closed": 37.5
+     },
+     "nails": {
+      "n": 186,
+      "share_active": 43.5,
+      "share_active_incl_moves": 58.6,
+      "share_closed": 56.5
+     },
+     "tanning": {
+      "n": 3,
+      "share_active": 66.7,
+      "share_active_incl_moves": 66.7,
+      "share_closed": 33.3
+     },
+     "makeup": {
+      "n": 51,
+      "share_active": 51.0,
+      "share_active_incl_moves": 62.7,
+      "share_closed": 49.0
+     }
+    },
+    "by_cohort_all": {
+     "2012": {
+      "n": 10316,
+      "share_active": 56.1,
+      "share_active_incl_moves": 68.2,
+      "share_closed": 43.9
+     },
+     "2013": {
+      "n": 9972,
+      "share_active": 56.3,
+      "share_active_incl_moves": 69.1,
+      "share_closed": 43.7
+     },
+     "2014": {
+      "n": 9569,
+      "share_active": 57.4,
+      "share_active_incl_moves": 70.1,
+      "share_closed": 42.6
+     },
+     "2015": {
+      "n": 8840,
+      "share_active": 59.8,
+      "share_active_incl_moves": 72.8,
+      "share_closed": 40.2
+     },
+     "2016": {
+      "n": 8732,
+      "share_active": 62.6,
+      "share_active_incl_moves": 75.3,
+      "share_closed": 37.4
+     },
+     "2017": {
+      "n": 8648,
+      "share_active": 63.2,
+      "share_active_incl_moves": 75.8,
+      "share_closed": 36.8
+     },
+     "2018": {
+      "n": 8873,
+      "share_active": 65.6,
+      "share_active_incl_moves": 77.5,
+      "share_closed": 34.4
+     },
+     "2019": {
+      "n": 9699,
+      "share_active": 64.4,
+      "share_active_incl_moves": 76.1,
+      "share_closed": 35.6
+     },
+     "2020": {
+      "n": 9126,
+      "share_active": 60.6,
+      "share_active_incl_moves": 71.4,
+      "share_closed": 39.4
+     },
+     "2021": {
+      "n": 3581,
+      "share_active": 58.8,
+      "share_active_incl_moves": 70.4,
+      "share_closed": 41.2
+     }
+    },
+    "by_cohort_shop": {
+     "2012": {
+      "n": 3731,
+      "share_active": 75.3,
+      "share_active_incl_moves": 80.6,
+      "share_closed": 24.7
+     },
+     "2013": {
+      "n": 3129,
+      "share_active": 78.4,
+      "share_active_incl_moves": 83.5,
+      "share_closed": 21.6
+     },
+     "2014": {
+      "n": 2899,
+      "share_active": 78.8,
+      "share_active_incl_moves": 83.6,
+      "share_closed": 21.2
+     },
+     "2015": {
+      "n": 3514,
+      "share_active": 73.3,
+      "share_active_incl_moves": 79.3,
+      "share_closed": 26.7
+     },
+     "2016": {
+      "n": 3701,
+      "share_active": 75.3,
+      "share_active_incl_moves": 82.1,
+      "share_closed": 24.7
+     },
+     "2017": {
+      "n": 3733,
+      "share_active": 74.2,
+      "share_active_incl_moves": 80.9,
+      "share_closed": 25.8
+     },
+     "2018": {
+      "n": 3760,
+      "share_active": 75.7,
+      "share_active_incl_moves": 83.3,
+      "share_closed": 24.3
+     },
+     "2019": {
+      "n": 3976,
+      "share_active": 74.3,
+      "share_active_incl_moves": 81.8,
+      "share_closed": 25.7
+     },
+     "2020": {
+      "n": 3816,
+      "share_active": 71.3,
+      "share_active_incl_moves": 78.7,
+      "share_closed": 28.7
+     },
+     "2021": {
+      "n": 1320,
+      "share_active": 66.1,
+      "share_active_incl_moves": 73.8,
+      "share_closed": 33.9
+     }
+    },
+    "by_cohort_home": {
+     "2012": {
+      "n": 3971,
+      "share_active": 64.4,
+      "share_active_incl_moves": 77.2,
+      "share_closed": 35.6
+     },
+     "2013": {
+      "n": 3857,
+      "share_active": 60.9,
+      "share_active_incl_moves": 74.9,
+      "share_closed": 39.1
+     },
+     "2014": {
+      "n": 3510,
+      "share_active": 66.5,
+      "share_active_incl_moves": 79.1,
+      "share_closed": 33.5
+     },
+     "2015": {
+      "n": 4166,
+      "share_active": 57.0,
+      "share_active_incl_moves": 74.9,
+      "share_closed": 43.0
+     },
+     "2016": {
+      "n": 4138,
+      "share_active": 58.0,
+      "share_active_incl_moves": 74.7,
+      "share_closed": 42.0
+     },
+     "2017": {
+      "n": 4279,
+      "share_active": 59.0,
+      "share_active_incl_moves": 75.5,
+      "share_closed": 41.0
+     },
+     "2018": {
+      "n": 4466,
+      "share_active": 63.1,
+      "share_active_incl_moves": 77.5,
+      "share_closed": 36.9
+     },
+     "2019": {
+      "n": 5016,
+      "share_active": 63.4,
+      "share_active_incl_moves": 77.0,
+      "share_closed": 36.6
+     },
+     "2020": {
+      "n": 4671,
+      "share_active": 59.6,
+      "share_active_incl_moves": 71.5,
+      "share_closed": 40.4
+     },
+     "2021": {
+      "n": 2024,
+      "share_active": 60.9,
+      "share_active_incl_moves": 73.1,
+      "share_closed": 39.1
+     }
+    },
+    "_eligible_n": 87356
+   }
+  }
+ }
+}
