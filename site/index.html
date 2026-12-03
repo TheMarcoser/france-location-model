@@ -69,9 +69,34 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:7px 8px;b
 .cty .cb{padding:0 18px 18px}.cgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}@media(max-width:760px){.cgrid{grid-template-columns:1fr}}
 .cty h4{margin:14px 0 6px;font-size:14px;color:#cdab4f;text-transform:uppercase;letter-spacing:.04em}.cty p,.cty li{font-size:15px;line-height:1.55;color:#e6e0d2}.cty ul{padding-left:18px;margin:0}.cty a{color:#cdab4f}
 .cty .fit{background:#26282e;border-radius:8px;padding:10px 12px}.kvT td{font-size:13.5px;padding:6px 4px}.kvT td:first-child{color:#a39d90}
+
+.more{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px 20px}.more>summary{cursor:pointer;padding:14px 0;color:var(--mute);font-size:16px}.more[open]>summary{color:var(--ink)}
+html{scroll-behavior:smooth}body{font-size:17px;line-height:1.65}
+section[id],header[id],footer[id]{scroll-margin-top:64px}
+.band{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}.band p{max-width:72ch}
+h2{font-size:clamp(28px,3.4vw,42px);line-height:1.15;letter-spacing:-.015em;margin:0 0 18px;max-width:28ch}
+h3{font-size:20px;letter-spacing:-.005em}
+.kick{display:inline-block;color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px;padding:4px 10px;border:1px solid rgba(205,171,79,.35);border-radius:999px}
+.part{padding:clamp(70px,9vw,120px) max(5vw,16px) clamp(40px,5vw,70px);background:radial-gradient(1200px 300px at 10% 0%,rgba(205,171,79,.10),transparent 60%),var(--bg);border-top:1px solid var(--line)}
+.pnum{color:var(--gold);font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.ptitle{font-size:clamp(40px,6vw,72px);font-weight:600;letter-spacing:-.03em;line-height:1;margin:10px 0 16px;color:var(--ink)}
+.psub{font-size:19px;color:var(--mute);max-width:60ch;margin:0}
+.topnav{position:sticky;top:0;z-index:50;background:rgba(21,22,26,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;gap:22px;height:52px;padding:0 max(5vw,16px);max-width:1240px;margin:0 auto}.topnav .brand{font-weight:600;color:#f3ecdc;text-decoration:none;font-size:18px;white-space:nowrap}.topnav .brand span{color:#e2cfa3}
+.topnav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.topnav .links::-webkit-scrollbar{display:none}
+.topnav .links a{color:var(--mute);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px;white-space:nowrap}.topnav .links a:hover,.topnav .links a.on{color:var(--ink);background:var(--bg3)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--gold);width:0}
+table{border-collapse:collapse}tbody tr:hover td{background:rgba(255,255,255,.025)}th{font-weight:500;color:var(--mute);font-size:13px;letter-spacing:.02em}
+.note{border-left:3px solid var(--gold);border-radius:10px;padding:18px 20px}
+.cards>*{transition:transform .15s ease,border-color .15s ease}.cards>*:hover{transform:translateY(-2px)}
+.cty{transition:border-color .15s}.cty:hover{border-color:#4a4434}.cty[open]{border-color:#4a4434}
+@media(max-width:700px){body{font-size:16px}.navin{gap:12px}}
+.flk{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 8px}@media(max-width:700px){.flk{grid-template-columns:1fr}}.flc{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px 20px}.fln{display:flex;gap:28px;flex-wrap:wrap}.fln b{display:block;font-size:34px;font-weight:600;line-height:1.1;color:var(--ink)}.fln b.g{color:var(--gold)}.fln span{font-size:13px;color:var(--mute)}.grid2 h2{font-size:clamp(24px,2.5vw,32px);max-width:none}
+.topnav .links{min-width:0;flex:1}.topnav .links a{flex:0 0 auto}
 </style></head><body>
 <div class="brand"><a class="wm" href="https://100horizon.com"><b>100</b><span>horizon</span></a><small>Market brief · Barbershops and hair salons · France · December 2026</small></div>
-<header class="band"><div class="wrap">
+<nav class="topnav" aria-label="Sections"><div class="navin"><div class="links"><a href="#summary">Summary</a><a href="#top10">Top 10</a><a href="#sim">Simulator</a><a href="#flows">Openings</a><a href="#ranking">Ranking</a><a href="#market">Market</a><a href="#method">Method</a><a href="#sources">Sources</a></div></div><div class="prog" id="prog"></div></nav>
+<header class="band" id="top"><div class="wrap">
 <h1>France has <em>95,049</em> hair salons. Where can a new barbershop still work?</h1>
 <p class="lead">One salon for every 719 residents on average. Older towns have far more salons, half of all hairdressing businesses have no shop, and men's salons are the fastest-growing segment by far: 22 times more openings in 2025 than in 2012. Once you account for who lives where, how long salons survive and how many barbers are already there, a handful of towns stand out.</p>
 <div class="kpis" id="kpis"></div>
@@ -93,8 +118,13 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:7px 8px;b
 <p class="small mute" style="margin-top:10px">Mainland France and Corsica, 2025. A village with one salon and a few hundred residents shows a high rate; the département view is steadier. Overseas départements are in the rankings below.</p>
 </div></section>
 
+
+<section id="summary" class="band"><div class="wrap"><div class="kick">The short version</div><h2>Six things the data says that you wouldn't guess</h2>
+<div class="cards" id="surp"></div></div></section>
+
+<section class="part" id="p1"><div class="wrap"><div class="pnum">Part 1</div><div class="ptitle">Where to open</div><p class="psub">The ten best large cities, a simulator for any town of 5,000+, and the full ranking.</p></div></section>
 <section class="band" id="top10"><div class="wrap">
-<h2>The 10 best of France's 99 largest cities to open a barbershop</h2>
+<div class="kick">01 · Top 10 cities</div><h2>The 10 best of France's 99 largest cities to open a barbershop</h2>
 <p style="max-width:860px">We scored the 99 largest cities on room left (salons per resident compared with what the model expects), how long new salons last, spending power, young customers, growth and recent openings. To avoid depending on our own weights, we re-ran the ranking 3,000 times with random weights. The range shows where each city lands 8 times out of 10. Full method and table <a href="#ranking" style="color:#cdab4f">further down</a>.</p>
 <p class="small mute" style="margin:-4px 0 14px">Click a city to open or close its profile. Local projects and figures were researched on 2 December 2026; each links to its source.</p><div id="t10" style="margin-top:8px"></div>
 <div class="grid2" style="gap:36px;align-items:start;margin-top:40px">
@@ -111,15 +141,75 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:7px 8px;b
 <div><div class="fig" style="min-height:420px"><svg id="accS" role="img" aria-label="Predicted against actual salons per 10,000 residents, 99 largest cities"></svg></div>
 <p class="small mute">Each dot is a city: salons per 10,000 residents, predicted (across) vs actual (up). On the line = exactly as predicted. Below the line = fewer salons than predicted (possible room). Gold = top 10. Hover for names.</p></div></div>
 </div></section>
-<section class="band alt" id="drivers"><div class="wrap grid2">
-<div><h2>Age, not money, decides how many salons a town has</h2>
-<p>We tested five things against salon density in France's 99 largest cities. The share of residents aged 65 and over explains more than half of the differences on its own (across all 2,198 towns of 5,000+ it explains 20%, see the full model below). Each extra point of over-65s goes with about 0.75 more salons per 10,000 residents. Together the five factors explain <span id="r2"></span> of the differences, but that score is measured on the same 99 cities used to fit the model, so it flatters it. The full model below is tested properly.</p>
-<div class="scroll"><table id="drvT"></table></div>
-<p class="small mute">Strength is how sure the model is of the effect (t statistic): above 2 is clear, below 1 is noise. Each effect holds the other four constant.</p></div>
-<div><div class="fig" style="min-height:380px"><svg id="ages" role="img" aria-label="Share of residents aged 65 and over against salons per 10,000 residents, 99 largest cities"></svg></div><p class="small mute">99 largest cities, 2025 salon counts, 2023 age structure. Gold: more salons than the national rate.</p></div>
+<section class="band alt" id="sim"><div class="wrap">
+<div class="kick">02 · Simulator</div><h2>Simulator: how many salons should this town have?</h2>
+<p style="max-width:860px">Pick a town of 5,000+ residents. The model gives the number of salons a town like it usually has, next to the real number. Then move the sliders to see what changes the answer: a younger town, more cafés, a new district. It's the same model as above, with each town's own data loaded.</p>
+<div class="simtop"><label class="small mute">Model<select id="sB"></select></label>
+<label class="small mute" style="flex:1;min-width:220px">Town<div class="search" style="position:relative"><input id="sQ" type="search" placeholder="Type a town, e.g. Poitiers, Paris 11e…" autocomplete="off"><div class="res" id="sRes"></div></div></label>
+<button id="sReset" class="btnS">Reset to real values</button></div>
+<div class="grid2" style="gap:36px;align-items:start;margin-top:22px">
+<div id="sOut"></div>
+<div><h3 style="margin-top:0">What if…</h3><p class="small mute" style="margin:-6px 0 14px">Only variables with real evidence have a slider. Income, poverty, rents, flats and new arrivals showed no effect, so moving them would change nothing.</p><div id="sSl"></div></div></div>
+<p class="small mute" style="margin-top:22px">How to read it: "expected" is what towns with the same profile have on average, after testing on towns the model never saw. The range is where 8 in 10 similar towns fall. A town above its range is crowded; below it, there may be room, but the model can't see the street, rents or competitors' quality. The sliders change one thing and keep the rest of the town as it is. That's a what-if, not a forecast: real towns rarely change one thing alone.</p>
 </div></section>
+<section class="band" id="ranking"><div class="wrap">
+<div class="kick">03 · Full ranking</div><h2>Where a new barbershop has the best odds: the ranking</h2>
+<p>We scored France's 99 largest cities on six things an investor would look at, using two independent sources for openings and closures: the business register over five years, and Étude Locale over the last 12 months. Each factor is turned into a score relative to the other cities, then weighted.</p>
+<div class="scroll"><table id="methT"></table></div>
+<p>Rates from a town with only 30 salons are noisy, so each one is pulled toward the national or predicted value, more strongly when the town is small. Income counts on a log scale, so very rich towns don't win on income alone. Population growth is measured on today's boundaries, so merged towns like Évry-Courcouronnes aren't inflated. Weights are a judgement call, so we re-ran the ranking with 3,000 random sets of weights. The order below is each town's average position across all of them, with the range it lands in 8 times out of 10.</p>
+<div class="cards" id="top5" style="margin-top:28px"></div>
+<div class="note" style="margin-top:28px;color:#e2cfa3">Six towns stay in the top 12 in every version of the data and method we ran (1-year flows only, 5-year only, both, and both with each version of the full model): <b id="cons"></b>. If you want a shortlist that doesn't depend on our choices, start there. They are marked ● in the table.</div><h3 style="margin-top:36px">Full table: top 20 and bottom 5</h3>
+<div class="scroll"><table id="rankT"></table></div>
+<p class="small mute" style="margin-top:10px">Expected vs actual: salons per 10,000 residents the full model expects from the town's people, housing, jobs, surroundings and high street, against the real figure. Shops opened / closed: shop salons in the business register, May 2021 – May 2026. Closed, 12 months: share of salons closed to Nov 2026 (Étude Locale). Men's salons: active businesses with a men's name. Income: 2023 median standard of living.</p>
+<div class="note" style="margin-top:18px">What this ranking is not: a recommendation to sign a lease. It cannot see rents, the street, competitors' prices or the share of men aged 15–44, and the salon counts mix barbers with every other hair salon. It says where the odds look better before that work starts.</div>
+</div></section>
+<section class="part" id="market"><div class="wrap"><div class="pnum">Part 2</div><div class="ptitle">How the market moves</div><p class="psub">Openings and closures, crowded and under-served areas, what salons sell for.</p></div></section>
+
+<section class="band alt" id="flows"><div class="wrap">
+<div class="kick">04 · Openings and closures</div><h2>Openings and closures: the last 5 years and the last 12 months</h2>
+<p>From the national business register (SIRENE, snapshot of 1 May 2026): every hairdressing business ever registered, with its opening date and, if it closed, its closing date. <span id="f5"></span></p>
+<div class="flk"><div class="flc"><div class="kick" style="margin:0 0 10px">Last 5 years</div><div class="fln"><div><b id="o5"></b><span>opened</span></div><div><b id="c5"></b><span>closed</span></div><div><b id="n5" class="g"></b><span>net</span></div></div><p class="small mute" id="r5"></p></div>
+<div class="flc"><div class="kick" style="margin:0 0 10px">Last 12 months</div><div class="fln"><div><b id="o1"></b><span>opened</span></div><div><b id="c1"></b><span>closed</span></div><div><b id="n1" class="g"></b><span>net</span></div></div><p class="small mute" id="r1"></p></div></div>
+<div class="grid2">
+<div><h3>Openings and closures per year, all hairdressing</h3><div class="fig" style="min-height:300px"><svg id="yrs" role="img" aria-label="Openings and closures of hairdressing businesses per year, 2012 to 2025"></svg></div><p class="small mute">Calendar years. 2024–25: some businesses were reclassified between salon and home hairdressing when the new 2025 activity codes were assigned, so the salon/home split is less reliable for those years than the totals.</p></div>
+<div><h3>Openings of men's salons per year</h3><div class="fig" style="min-height:300px"><svg id="men" role="img" aria-label="Openings and closures of men's salons per year"></svg></div><p class="small mute">Businesses whose name says barber, barbier, homme, men, gentleman and similar. Real numbers are higher: many barbers don't put it in their name.</p></div>
+</div>
+<div class="grid2" style="margin-top:36px">
+<div><h3>Still open five years later</h3><p class="small">Share of businesses opened between May 2019 and April 2021 that are still active in May 2026.</p><div id="surv"></div></div>
+<div><h3>Men's or women's salons: what the data can tell</h3>
+<p class="small">No official field records a salon's clientele: INSEE's hairdressing code covers men and women alike, and beard trimming sits in the same code. So we read the business names. Of the 113,610 active hairdressing businesses, <b>6,591</b> have a men's name (5,032 of them shops), <b>351</b> say "femme" or similar and <b>410</b> say "mixte". The rest, about 94%, don't say. In practice that means men's salons label themselves and almost everyone else is a women's or mixed salon by default, so "men's salons" here is a reliable lower bound and "women's salons" can't be measured this way.</p>
+<p class="small mute">The register's new 2025 activity codes do split hairdressing, but into shop salons (96.21G) and home or mobile hairdressing (96.21H), not by gender.</p></div>
+</div></div></section>
+
+<section id="south" class="band"><div class="wrap grid2">
+<div><div class="kick">05 · Crowded areas</div><h2>The south coast is the most crowded market</h2><p>The densest départements are all in the south: Var, Alpes-Maritimes and Vaucluse each have more than 19 salons per 10,000 residents, 40% above the national rate. At the other end sit the inner Paris suburbs, Guyane and Mayotte.</p><div id="deps"></div></div>
+<div><h2>Paris has twice the salons per person of its inner suburbs</h2><p>Paris: 16.9 per 10,000. Hauts-de-Seine: 8.5. Seine-Saint-Denis: 8.4. Val-de-Marne: 9.5. The inner suburbs are young: 12–16% of residents are over 65, against 18% in Paris. Age explains most of this gap, so a low rate there is expected, not proof of unmet demand.</p>
+<h3 style="margin-top:22px">Richer areas don't have more salons</h3><p class="small">Across 96 mainland départements, 2023 median income and salon density are weakly <em>negatively</em> linked (correlation <span id="rI"></span>), and the pattern holds outside the Paris region (<span id="rN"></span>). Once age is accounted for, the link mostly disappears: richer départements are simply younger.</p>
+<div class="fig" style="min-height:300px"><svg id="scs" role="img" aria-label="Median income against salons per 10,000 residents, by département"></svg></div></div>
+</div></section>
+
+<section id="expact" class="band alt"><div class="wrap">
+<div class="kick">06 · Cities vs expectations</div><h2>Big cities with fewer, and more, salons than their population predicts</h2><p>Raw counts mislead: a young town naturally has fewer salons. These lists compare each city with what the full model predicts from its people, housing, jobs, surroundings and high street. A shortfall is not automatically an opening: across the 99 cities, it does not predict more openings or fewer closures.</p>
+<div class="grid2" style="gap:28px"><div><h3>Fewer than expected</h3><div class="scroll"><table id="lowT"></table></div></div><div><h3>More than expected</h3><div class="scroll"><table id="hiT"></table></div></div></div>
+</div></section>
+
+<section id="s-churn" class="band"><div class="wrap grid2">
+<div><div class="kick">07 · Last 12 months, city by city</div><h2>The market still grows, but 1 in 13 big-city salons closed last year</h2><p id="churnP"></p><div id="churn"></div></div>
+<div><h2>Villages are empty, mid-size cities are slightly thin</h2><p>54% of communes have no salon, but they hold only 8.7% of the population. From 1,000 residents up, density sits near 15 per 10,000, then dips in cities of 20,000–100,000.</p><div class="scroll"><table id="sz"></table></div></div>
+</div></section>
+
+<section id="resale" class="band alt"><div class="wrap grid2">
+<div><div class="kick">08 · Buying a salon</div><h2>A salon is one of the cheapest businesses to buy</h2><p>Median price paid for an existing business, mainland France, Nov 2021 – Nov 2026. Only beauty salons are cheaper. 53% of salon sales went for under €50,000.</p><div id="trades"></div></div>
+<div><h2>Resale prices double from one département to another</h2><p>Median salon sale price, départements with at least 40 sales.</p><div class="grid2" style="gap:20px"><div><h3>Highest</h3><div id="fhi"></div></div><div><h3>Lowest</h3><div id="flo"></div></div></div><p class="small mute" id="fnote"></p></div>
+</div></section>
+
+<section id="s-web" class="band"><div class="wrap grid2">
+<div><div class="kick">09 · Online presence and long-term growth</div><h2>A third of Paris hairdressers have no link on Google Maps</h2><p>Of 1,671 Paris hairdresser listings checked in October 2026, 48.7% link to a website, 18.4% only to a booking platform or social page, and 32.9% to nothing. Plumbers and restaurants are above 80% with a website. Being easy to find and book is still a way to stand out.</p><div id="web"></div></div>
+<div><h2>The wider trade has grown for 25 years</h2><p>URSSAF figures for "other personal services" (hairdressing, beauty and similar), France. Hairdressing alone is not split out in this series.</p><div class="fig" style="min-height:260px"><svg id="urs" role="img" aria-label="Establishments and salaried jobs, 1998 to 2025, indexed"></svg></div><p class="small mute" id="urN"></p></div>
+</div></section>
+<section class="part" id="method"><div class="wrap"><div class="pnum">Part 3</div><div class="ptitle">How we know</div><p class="psub">The model behind the numbers, how well it predicts, and its limits. For readers who want to check our work.</p></div></section>
 <section class="band" id="model"><div class="wrap">
-<h2>What explains where salons are: a model of every town in France</h2>
+<div class="kick">10 · The model</div><h2>What explains where salons are: a model of every town in France</h2>
 <div class="note" style="max-width:900px;margin:0 0 26px"><b style="color:#cdab4f">In one minute.</b> The model guesses how many hairdressers per resident a town should have, given who lives there and what the town is like. Its score, R², is the share of the differences between towns that it accounts for. 0% would mean it does no better than guessing the national average for every town; 100% would mean it gets every town exactly right. We always score it on towns it has not seen (each département is hidden in turn, the model is fitted on the others, then it predicts the hidden one), so the score can't flatter itself.
 <div class="scroll" style="margin-top:14px"><table><thead><tr><th></th><th>Old model</th><th>New model</th></tr></thead><tbody>
 <tr><td>Places used</td><td>99 largest cities</td><td>All 34,770 communes and arrondissements; scored on the 2,198 towns of 5,000+</td></tr>
@@ -153,8 +243,15 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:7px 8px;b
 <div><h3>Men's salons follow jobs and the high street</h3><p>We ran the same model on the roughly 4,800 shop salons in mainland France whose name marks them as men's. They cluster where people work: a typical difference in jobs per resident goes with 27% more men's salons, and the high street matters even more than for salons overall. They are more common in towns with more blue-collar workers (+18%) and in flats, and less common where households have no car. Once these are known, the immigrant share has no clear link with men's salons. Being in a town of commuters and workers is what counts.</p></div></div>
 <p class="small mute" style="margin-top:24px">What stays unexplained (about half): the street and premises a salon picks, the owner's skill and reputation, prices, and hairdressers working from home, who are counted in INSEE's salon numbers but follow a different logic. Sources: INSEE BPE 2025, census 2023 and 2022 (Iris), Filosofi 2023, URSSAF 2025, SIRENE May 2026, rents 2023 (Ministère du Logement). Linear model on log salons per resident for towns of 5,000+, robust standard errors; Poisson model on all places as a check.</p>
 </div></section>
+<section class="band alt" id="drivers"><div class="wrap grid2">
+<div><div class="kick">11 · Age and the city model</div><h2>Age, not money, decides how many salons a town has</h2>
+<p>We tested five things against salon density in France's 99 largest cities. The share of residents aged 65 and over explains more than half of the differences on its own (across all 2,198 towns of 5,000+ it explains 20%, see the full model below). Each extra point of over-65s goes with about 0.75 more salons per 10,000 residents. Together the five factors explain <span id="r2"></span> of the differences, but that score is measured on the same 99 cities used to fit the model, so it flatters it. The full model below is tested properly.</p>
+<div class="scroll"><table id="drvT"></table></div>
+<p class="small mute">Strength is how sure the model is of the effect (t statistic): above 2 is clear, below 1 is noise. Each effect holds the other four constant.</p></div>
+<div><div class="fig" style="min-height:380px"><svg id="ages" role="img" aria-label="Share of residents aged 65 and over against salons per 10,000 residents, 99 largest cities"></svg></div><p class="small mute">99 largest cities, 2025 salon counts, 2023 age structure. Gold: more salons than the national rate.</p></div>
+</div></section>
 <section class="band" id="review"><div class="wrap">
-<h2>Is this the best approach? An econometric review</h2>
+<div class="kick">12 · Econometric review</div><h2>Is this the best approach? An econometric review</h2>
 <p style="max-width:860px">A model is only as good as the checks it survives. Here is what we tested, what holds, what doesn't, and what would work better.</p>
 <div class="grid2" style="gap:36px;align-items:start">
 <div><h3>Other methods, same data</h3><div class="scroll"><table id="rvCmp"></table></div>
@@ -180,88 +277,20 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:7px 8px;b
 <li><b>Add what public data lacks.</b> Commercial rents per street, prices, online reviews and booking data. These would explain much of the rest, but have to be bought or collected.</li></ol>
 <p class="small mute">What we would not do: more machine learning on the same town-level data (it already scores worse), or more variables at town level (they already started fitting noise).</p>
 </div></section>
-<section class="band alt" id="sim"><div class="wrap">
-<h2>Simulator: how many salons should this town have?</h2>
-<p style="max-width:860px">Pick a town of 5,000+ residents. The model gives the number of salons a town like it usually has, next to the real number. Then move the sliders to see what changes the answer: a younger town, more cafés, a new district. It's the same model as above, with each town's own data loaded.</p>
-<div class="simtop"><label class="small mute">Model<select id="sB"></select></label>
-<label class="small mute" style="flex:1;min-width:220px">Town<div class="search" style="position:relative"><input id="sQ" type="search" placeholder="Type a town, e.g. Poitiers, Paris 11e…" autocomplete="off"><div class="res" id="sRes"></div></div></label>
-<button id="sReset" class="btnS">Reset to real values</button></div>
-<div class="grid2" style="gap:36px;align-items:start;margin-top:22px">
-<div id="sOut"></div>
-<div><h3 style="margin-top:0">What if…</h3><p class="small mute" style="margin:-6px 0 14px">Only variables with real evidence have a slider. Income, poverty, rents, flats and new arrivals showed no effect, so moving them would change nothing.</p><div id="sSl"></div></div></div>
-<p class="small mute" style="margin-top:22px">How to read it: "expected" is what towns with the same profile have on average, after testing on towns the model never saw. The range is where 8 in 10 similar towns fall. A town above its range is crowded; below it, there may be room, but the model can't see the street, rents or competitors' quality. The sliders change one thing and keep the rest of the town as it is. That's a what-if, not a forecast: real towns rarely change one thing alone.</p>
-</div></section>
 
-<section class="band"><div class="wrap"><h2>Six things the data says that you wouldn't guess</h2>
-<div class="cards" id="surp"></div></div></section>
-
-
-<section class="band alt" id="flows"><div class="wrap">
-<h2>Five years of openings and closures</h2>
-<p>From the national business register (SIRENE, snapshot of 1 May 2026): every hairdressing business ever registered, with its opening date and, if it closed, its closing date. Over the five years to May 2026, <span id="f5"></span></p>
-<div class="grid2">
-<div><h3>Openings and closures per year, all hairdressing</h3><div class="fig" style="min-height:300px"><svg id="yrs" role="img" aria-label="Openings and closures of hairdressing businesses per year, 2012 to 2025"></svg></div><p class="small mute">Calendar years. 2024–25: some businesses were reclassified between salon and home hairdressing when the new 2025 activity codes were assigned, so the salon/home split is less reliable for those years than the totals.</p></div>
-<div><h3>Openings of men's salons per year</h3><div class="fig" style="min-height:300px"><svg id="men" role="img" aria-label="Openings and closures of men's salons per year"></svg></div><p class="small mute">Businesses whose name says barber, barbier, homme, men, gentleman and similar. Real numbers are higher: many barbers don't put it in their name.</p></div>
-</div>
-<div class="grid2" style="margin-top:36px">
-<div><h3>Still open five years later</h3><p class="small">Share of businesses opened between May 2019 and April 2021 that are still active in May 2026.</p><div id="surv"></div></div>
-<div><h3>Men's or women's salons: what the data can tell</h3>
-<p class="small">No official field records a salon's clientele: INSEE's hairdressing code covers men and women alike, and beard trimming sits in the same code. So we read the business names. Of the 113,610 active hairdressing businesses, <b>6,591</b> have a men's name (5,032 of them shops), <b>351</b> say "femme" or similar and <b>410</b> say "mixte". The rest, about 94%, don't say. In practice that means men's salons label themselves and almost everyone else is a women's or mixed salon by default, so "men's salons" here is a reliable lower bound and "women's salons" can't be measured this way.</p>
-<p class="small mute">The register's new 2025 activity codes do split hairdressing, but into shop salons (96.21G) and home or mobile hairdressing (96.21H), not by gender.</p></div>
-</div></div></section>
-<section class="band" id="ranking"><div class="wrap">
-<h2>Where a new barbershop has the best odds: the ranking</h2>
-<p>We scored France's 99 largest cities on six things an investor would look at, using two independent sources for openings and closures: the business register over five years, and Étude Locale over the last 12 months. Each factor is turned into a score relative to the other cities, then weighted.</p>
-<div class="scroll"><table id="methT"></table></div>
-<p>Rates from a town with only 30 salons are noisy, so each one is pulled toward the national or predicted value, more strongly when the town is small. Income counts on a log scale, so very rich towns don't win on income alone. Population growth is measured on today's boundaries, so merged towns like Évry-Courcouronnes aren't inflated. Weights are a judgement call, so we re-ran the ranking with 3,000 random sets of weights. The order below is each town's average position across all of them, with the range it lands in 8 times out of 10.</p>
-<div class="cards" id="top5" style="margin-top:28px"></div>
-<div class="note" style="margin-top:28px;color:#e2cfa3">Six towns stay in the top 12 in every version of the data and method we ran (1-year flows only, 5-year only, both, and both with each version of the full model): <b id="cons"></b>. If you want a shortlist that doesn't depend on our choices, start there. They are marked ● in the table.</div><h3 style="margin-top:36px">Full table: top 20 and bottom 5</h3>
-<div class="scroll"><table id="rankT"></table></div>
-<p class="small mute" style="margin-top:10px">Expected vs actual: salons per 10,000 residents the full model expects from the town's people, housing, jobs, surroundings and high street, against the real figure. Shops opened / closed: shop salons in the business register, May 2021 – May 2026. Closed, 12 months: share of salons closed to Nov 2026 (Étude Locale). Men's salons: active businesses with a men's name. Income: 2023 median standard of living.</p>
-<div class="note" style="margin-top:18px">What this ranking is not: a recommendation to sign a lease. It cannot see rents, the street, competitors' prices or the share of men aged 15–44, and the salon counts mix barbers with every other hair salon. It says where the odds look better before that work starts.</div>
-</div></section>
-
-<section class="band"><div class="wrap grid2">
-<div><h2>The south coast is the most crowded market</h2><p>The densest départements are all in the south: Var, Alpes-Maritimes and Vaucluse each have more than 19 salons per 10,000 residents, 40% above the national rate. At the other end sit the inner Paris suburbs, Guyane and Mayotte.</p><div id="deps"></div></div>
-<div><h2>Paris has twice the salons per person of its inner suburbs</h2><p>Paris: 16.9 per 10,000. Hauts-de-Seine: 8.5. Seine-Saint-Denis: 8.4. Val-de-Marne: 9.5. The inner suburbs are young: 12–16% of residents are over 65, against 18% in Paris. Age explains most of this gap, so a low rate there is expected, not proof of unmet demand.</p>
-<h3 style="margin-top:22px">Richer areas don't have more salons</h3><p class="small">Across 96 mainland départements, 2023 median income and salon density are weakly <em>negatively</em> linked (correlation <span id="rI"></span>), and the pattern holds outside the Paris region (<span id="rN"></span>). Once age is accounted for, the link mostly disappears: richer départements are simply younger.</p>
-<div class="fig" style="min-height:300px"><svg id="scs" role="img" aria-label="Median income against salons per 10,000 residents, by département"></svg></div></div>
-</div></section>
-
-<section class="band alt"><div class="wrap">
-<h2>Big cities with fewer, and more, salons than their population predicts</h2><p>Raw counts mislead: a young town naturally has fewer salons. These lists compare each city with what the full model predicts from its people, housing, jobs, surroundings and high street. A shortfall is not automatically an opening: across the 99 cities, it does not predict more openings or fewer closures.</p>
-<div class="grid2" style="gap:28px"><div><h3>Fewer than expected</h3><div class="scroll"><table id="lowT"></table></div></div><div><h3>More than expected</h3><div class="scroll"><table id="hiT"></table></div></div></div>
-</div></section>
-
-<section class="band alt"><div class="wrap grid2">
-<div><h2>The market still grows, but 1 in 13 big-city salons closed last year</h2><p id="churnP"></p><div id="churn"></div></div>
-<div><h2>Villages are empty, mid-size cities are slightly thin</h2><p>54% of communes have no salon, but they hold only 8.7% of the population. From 1,000 residents up, density sits near 15 per 10,000, then dips in cities of 20,000–100,000.</p><div class="scroll"><table id="sz"></table></div></div>
-</div></section>
-
-<section class="band"><div class="wrap grid2">
-<div><h2>A salon is one of the cheapest businesses to buy</h2><p>Median price paid for an existing business, mainland France, Nov 2021 – Nov 2026. Only beauty salons are cheaper. 53% of salon sales went for under €50,000.</p><div id="trades"></div></div>
-<div><h2>Resale prices double from one département to another</h2><p>Median salon sale price, départements with at least 40 sales.</p><div class="grid2" style="gap:20px"><div><h3>Highest</h3><div id="fhi"></div></div><div><h3>Lowest</h3><div id="flo"></div></div></div><p class="small mute" id="fnote"></p></div>
-</div></section>
-
-<section class="band alt"><div class="wrap grid2">
-<div><h2>A third of Paris hairdressers have no link on Google Maps</h2><p>Of 1,671 Paris hairdresser listings checked in October 2026, 48.7% link to a website, 18.4% only to a booking platform or social page, and 32.9% to nothing. Plumbers and restaurants are above 80% with a website. Being easy to find and book is still a way to stand out.</p><div id="web"></div></div>
-<div><h2>The wider trade has grown for 25 years</h2><p>URSSAF figures for "other personal services" (hairdressing, beauty and similar), France. Hairdressing alone is not split out in this series.</p><div class="fig" style="min-height:260px"><svg id="urs" role="img" aria-label="Establishments and salaried jobs, 1998 to 2025, indexed"></svg></div><p class="small mute" id="urN"></p></div>
-</div></section>
-
-<section class="band"><div class="wrap"><h2>Two cities up close</h2><div class="cards" id="spots"></div></div></section>
-
-<section class="band"><div class="wrap"><h2>What we could not test, and why</h2>
+<section id="limits" class="band alt"><div class="wrap"><div class="kick">13 · Limits</div><h2>What we could not test, and why</h2>
 <ul>
 <li><b>Origin and nationality.</b> Barbershop demand is strong in some communities, so the share of immigrant residents would likely matter. INSEE publishes it for 2023, but only as file downloads we could not reach here.</li>
 <li><b>Income by age and men aged 15–44.</b> The core barbershop customer. Also only available as INSEE downloads; we used the share aged 15–39, both sexes, instead.</li>
 <li><b>Barbers on their own.</b> Official counts lump them in with all hair salons. We identify men's salons by name in the business register, which misses barbers that don't say so in their name.</li>
 <li><b>Rent and footfall.</b> Not in any open dataset at street level. Advertised commercial rents in Levallois-Perret, for example, run from roughly €250 to €450 per m² a year.</li>
 </ul></div></section>
-<section class="band alt"><div class="wrap"><h2>What the national numbers can't tell you</h2>
+<section class="band" id="minor"><div class="wrap"><details class="more"><summary>Minor findings: Caen and Poitiers up close (click to open)</summary>
+<div><h2>Two cities up close</h2><div class="cards" id="spots"></div></div></details></div></section>
+<section id="cta" class="band"><div class="wrap"><div class="kick">Next step</div><h2>What the national numbers can't tell you</h2>
 <p>Density maps show where to look, not where to sign. Whether a street can carry another barbershop depends on footfall, rent, the age and habits of the neighbourhood, who the nearby competitors are and what they charge. That is what a 100horizon feasibility report covers, for one address, in 72 hours.</p>
 <a class="cta" href="https://100horizon.com">Test your location at 100horizon.com</a></div></section>
-
-<footer class="band"><div class="wrap"><h2>Sources and checks</h2>
+<footer class="band" id="sources"><div class="wrap"><h2>Sources and checks</h2>
 <ul class="small">
 <li><b>Salon counts:</b> INSEE, "Artisans, commerces et professions libérales de santé par commune : nombre et densité (2025)", type A501 Coiffure, data.gouv.fr. Barbers are included and cannot be separated from hairdressers. All 16,074 communes with at least one salon.</li>
 <li><b>Population:</b> INSEE populations légales, via the official commune reference (Découpage administratif 2025). <b>Income and poverty:</b> median standard of living and poverty rate 2023 by département (INSEE, via the Tableau de bord des mobilités durables, published Nov 2026; Guadeloupe, Martinique, Guyane and Mayotte missing).</li>
@@ -364,7 +393,9 @@ function statics(){const t=D.tot;const AV=t.r;
 
 
  const SN=D.sirene,YR=D.yearly;
- $('f5').textContent=fmt(SN.open5)+' hairdressing businesses opened and '+fmt(SN.close5)+' closed, a net gain of '+fmt(SN.open5-SN.close5)+' (+'+Math.round((SN.open5-SN.close5)/SN.active2021*100)+'% on May 2021). Counting shop salons only: '+fmt(SN.shops_open5)+' opened, '+fmt(SN.shops_close5)+' closed. In the last 12 months: '+fmt(SN.open1)+' opened, '+fmt(SN.close1)+' closed.';
+ $('o5').textContent=fmt(SN.open5);$('c5').textContent=fmt(SN.close5);$('n5').textContent='+'+fmt(SN.open5-SN.close5);$('o1').textContent=fmt(SN.open1);$('c1').textContent=fmt(SN.close1);$('n1').textContent='+'+fmt(SN.open1-SN.close1);
+ $('r5').textContent='About '+fmt(Math.round(SN.open5/5))+' openings and '+fmt(Math.round(SN.close5/5))+' closures a year on average. For every 10 closures, '+f1(SN.open5/SN.close5*10)+' openings.';$('r1').textContent='June 2025 to May 2026. For every 10 closures, '+f1(SN.open1/SN.close1*10)+' openings. The last months are slightly undercounted: closures reach the register late.';
+ $('f5').textContent='Counting shop salons only, over the same five years: '+fmt(SN.shops_open5)+' opened and '+fmt(SN.shops_close5)+' closed.';
  const lineChart=(svg,series,ymax,labels)=>{const W=svg.clientWidth,H=svg.clientHeight,L=48,B=26,R=70,Tp=12;const x0=YR[0].y,x1=YR[YR.length-1].y;const X=y=>L+(y-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-v/ymax*(H-B-Tp);let g='';
   const step=ymax>5000?5000:500;for(let v=0;v<=ymax;v+=step)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#2f3138"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="#a7a296">'+fmt(v)+'</text>';
   for(const y of [x0,2016,2020,x1])g+='<text x="'+X(y)+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" fill="#a7a296">'+y+'</text>';
@@ -508,4 +539,5 @@ const nm=rows.map(r=>[norm(r[0]),r]);$('sQ').oninput=e=>{const q=norm(e.target.v
  $('sRes').querySelectorAll('button').forEach(b=>b.onclick=()=>{setTown(rows[+b.dataset.i]);$('sRes').innerHTML='';$('sRes').style.display='none'})};
 setTown(town);
 }catch(e){document.getElementById('sOut').textContent='Could not load the simulator: '+e.message}})();
-</script></body></html>
+</script><script>(()=>{const pr=document.getElementById('prog'),ls=[...document.querySelectorAll('.topnav .links a')],ts=ls.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{const h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';let k=-1;ts.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<120)k=i});ls.forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true})})();</script></body></html>
