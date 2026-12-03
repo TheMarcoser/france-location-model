@@ -12,17 +12,17 @@ segl={'nails':'Nail bars','spa_massage':'Spa and massage','lashes_brows':'Lashes
 segs=[{'s':l,'n':g[k]['active'],'s3':B['3y']['segment'].get(k,{}).get('share_active')} for k,l in segl.items()]
 lab={'hs_shops':'Small shops per resident','lfood':'Cafés and restaurants per resident','sh014':'Children under 15','sh1524':'Aged 15–24','sh65':'Aged 65+','sh80':'Aged 80+','sh_imm':'Immigrant share',
  'sh_nocar':'Households without a car','sh_sec':'Second homes','ljpr':'Jobs per resident','ltour':'Tourist accommodation','ld_pole50k':'Distance to a city of 50k+','is_top10':'Biggest town within 10 km',
- 'cadres_10':'Managers within 10 km','lpop':'Town population','physiotherapists':'Physiotherapists per resident','women 20-64 (1-male share)':'Women among adults 20–64','hypermarket present':'Hypermarket in town',
+ 'cadres_10':'Managers within 10 km','lpop':'Town population','physiotherapists':'Physiotherapists per resident','women share of adults 20-64':'Women among adults 20–64','fewer men 20-64 (old proxy)':'Share of residents not men aged 20–64 (old proxy)','hypermarket present':'Hypermarket in town',
  'clothes shops':'Clothes shops per resident','commute by public transport':'Commute by public transport','dermatologists':'Dermatologists per resident','part-time share of local jobs':'Part-time share of local jobs'}
-newv={'physiotherapists','women 20-64 (1-male share)','hypermarket present','clothes shops','commute by public transport','dermatologists','part-time share of local jobs'}
+newv={'physiotherapists','women share of adults 20-64','hypermarket present','clothes shops','commute by public transport','dermatologists','part-time share of local jobs'}
 eff=[{'v':lab[k],'e':e,'t':t,'new':k in newv} for k,(e,t) in v1['sirene']['effects_full'].items()]
 eff.sort(key=lambda z:-abs(z['e']))
-cl={'physiotherapists':'Physiotherapists per resident','women 20-64 (1-male share)':'Women among adults 20–64','hypermarket present':'Hypermarket in town','clothes shops':'Clothes shops per resident',
+cl={'physiotherapists':'Physiotherapists per resident','women share of adults 20-64':'Women among adults 20–64','fewer men 20-64 (old proxy)':'Share of residents not men aged 20–64 (old proxy)','hypermarket present':'Hypermarket in town','clothes shops':'Clothes shops per resident',
  'commute by public transport':'Commute by public transport','dermatologists':'Dermatologists per resident','part-time share of local jobs':'Part-time share of local jobs','flats':'Flats share','cadres':'Managers share',
  'women share of local jobs':'Women share of local jobs','gyms':'Gyms per resident','perfume shops':'Perfume and cosmetics shops','income (median)':'Median income','daytime population ratio (log)':'Daytime population ratio',
  'in-commuters per resident (log)':'In-commuters per resident','commute on foot':'Commute on foot','jewellers':'Jewellers per resident','women at home':'Women at home','women employed (of non-retired 15+)':'Women in work'}
 src={'physiotherapists':'BPE 2025','dermatologists':'BPE 2025','hypermarket present':'BPE 2025','clothes shops':'BPE 2025','gyms':'BPE 2025','perfume shops':'BPE 2025','jewellers':'BPE 2025',
- 'income (median)':'Filosofi 2023','flats':'Census 2023','cadres':'Census 2023','women 20-64 (1-male share)':'Census 2023'}
+ 'income (median)':'Filosofi 2023','flats':'Census 2023','cadres':'Census 2023','women share of adults 20-64':'Census 2023','fewer men 20-64 (old proxy)':'Census 2023'}
 bp={r['var']:r for r in v1['bpe']['candidates']}
 cand=[{'v':cl[r['var']],'src':src.get(r['var'],'Census 2023 (new)'),'g':r['gain_pts'],'gb':bp[r['var']]['gain_pts'],'e':r['effect_iqr_pct'],'t':r['t'],'keep':r['var'] in v1['sirene']['kept']} for r in v1['sirene']['candidates']]
 r2=[{'k':'Town population only','s':v0['pop only']['r2_oos']},{'k':'Hairdresser model, unchanged','s':v1['sirene']['r2_base_slim'],'b':v1['bpe']['r2_base_slim']},

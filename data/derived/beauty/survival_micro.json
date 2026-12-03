@@ -1,0 +1,97 @@
+{
+ "n_train": 27056,
+ "n_test": 44568,
+ "surv3_train": 0.621,
+ "surv3_test": 0.648,
+ "business type only": {
+  "auc_logit": 0.562,
+  "auc_boosting": 0.575
+ },
+ "+ town features": {
+  "auc_logit": 0.56,
+  "auc_boosting": 0.566
+ },
+ "+ micro-location": {
+  "auc_logit": 0.56,
+  "auc_boosting": 0.566
+ },
+ "logit_coefs_per_sd": {
+  "shop": 0.142,
+  "home": -0.054,
+  "sole": -0.358,
+  "named": 0.09,
+  "nails": -0.058,
+  "noxy": -0.181,
+  "sh014": 0.232,
+  "sh1524": 0.092,
+  "sh65": 0.257,
+  "sh80": -0.04,
+  "sh_imm": -0.07,
+  "sh_nocar": -0.209,
+  "sh_sec": -0.009,
+  "ljpr": 0.04,
+  "ltour": -0.013,
+  "ld_pole50k": 0.046,
+  "is_top10": -0.01,
+  "cadres_10": 0.019,
+  "lpop": 0.194,
+  "physio": -0.009,
+  "women": -0.052,
+  "hyper": -0.039,
+  "clothes": -0.03,
+  "transit": 0.301,
+  "derm": -0.052,
+  "parttime": -0.002,
+  "ld_b2019": 0.431,
+  "ret2019": -0.016,
+  "food2019": -0.055,
+  "town_gap": 0.138,
+  "small_town": -0.027,
+  "b300_l": 0.011,
+  "b1k_l": 0.005,
+  "h300_l": 0.105
+ },
+ "test_surv_by_pred_decile": [
+  0.602,
+  0.6,
+  0.614,
+  0.618,
+  0.639,
+  0.628,
+  0.645,
+  0.633,
+  0.677,
+  0.82
+ ],
+ "micro-location only": {
+  "auc_logit": 0.557,
+  "auc_boosting": 0.556
+ },
+ "surv3_by_beauty_within_300m": [
+  [
+   "0",
+   "0.654",
+   "22353"
+  ],
+  [
+   "1-2",
+   "0.657",
+   "14290"
+  ],
+  [
+   "3-5",
+   "0.685",
+   "6011"
+  ],
+  [
+   "6-10",
+   "0.714",
+   "3302"
+  ],
+  [
+   "11+",
+   "0.76",
+   "3073"
+  ]
+ ]
+}

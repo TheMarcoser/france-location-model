@@ -7,13 +7,19 @@
   "r2_base_slim": 0.297,
   "candidates": [
    {
+    "var": "women share of adults 20-64",
+    "gain_pts": 1.8,
+    "effect_iqr_pct": 7.9,
+    "t": 7.9
+   },
+   {
     "var": "physiotherapists",
     "gain_pts": 1.7,
     "effect_iqr_pct": 11.0,
     "t": 7.0
    },
    {
-    "var": "women 20-64 (1-male share)",
+    "var": "fewer men 20-64 (old proxy)",
     "gain_pts": 1.2,
     "effect_iqr_pct": 17.4,
     "t": 6.9
@@ -122,8 +128,8 @@
    }
   ],
   "kept": [
+   "women share of adults 20-64",
    "physiotherapists",
-   "women 20-64 (1-male share)",
    "hypermarket present",
    "clothes shops",
    "dermatologists",
@@ -131,93 +137,93 @@
    "part-time share of local jobs",
    "income (median)"
   ],
-  "r2_full": 0.359,
-  "r2_in_full": 0.389,
-  "r2_full_plus_hair_density": 0.398,
+  "r2_full": 0.364,
+  "r2_in_full": 0.395,
+  "r2_full_plus_hair_density": 0.403,
   "effects_full": {
    "hs_shops": [
-    32.4,
-    14.9
+    32.0,
+    14.7
    ],
    "lfood": [
-    9.5,
+    9.4,
     3.8
    ],
    "sh014": [
-    -30.1,
-    -10.0
+    -20.9,
+    -9.5
    ],
    "sh1524": [
-    -11.1,
-    -10.5
+    -8.5,
+    -8.6
    ],
    "sh65": [
-    -44.9,
-    -10.1
+    -31.9,
+    -9.6
    ],
    "sh80": [
-    9.6,
+    9.4,
     2.9
    ],
    "sh_imm": [
-    2.5,
-    1.2
+    2.3,
+    1.1
    ],
    "sh_nocar": [
-    -8.0,
-    -4.7
+    -8.4,
+    -5.0
    ],
    "sh_sec": [
-    0.5,
-    1.2
+    0.4,
+    1.1
    ],
    "ljpr": [
-    -10.8,
-    -7.0
+    -10.6,
+    -6.9
    ],
    "ltour": [
-    -4.9,
-    -3.3
-   ],
-   "ld_pole50k": [
-    -4.9,
-    -2.6
-   ],
-   "is_top10": [
-    -7.3,
+    -4.7,
     -3.1
    ],
+   "ld_pole50k": [
+    -4.7,
+    -2.5
+   ],
+   "is_top10": [
+    -6.4,
+    -2.8
+   ],
    "cadres_10": [
-    -15.2,
-    -8.0
+    -15.5,
+    -8.2
    ],
    "lpop": [
-    5.7,
-    3.9
+    5.1,
+    3.5
+   ],
+   "women share of adults 20-64": [
+    7.1,
+    7.4
    ],
    "physiotherapists": [
-    10.5,
-    6.7
-   ],
-   "women 20-64 (1-male share)": [
-    15.6,
-    6.3
+    10.2,
+    6.6
    ],
    "hypermarket present": [
-    -6.4,
-    -3.4
+    -6.2,
+    -3.3
    ],
    "clothes shops": [
     -7.5,
-    -4.0
+    -4.1
    ],
    "dermatologists": [
-    0.8,
-    1.4
+    0.7,
+    1.3
    ],
    "commute by public transport": [
-    -7.8,
-    -4.6
+    -8.0,
+    -4.7
    ],
    "part-time share of local jobs": [
     -7.2,
@@ -225,7 +231,7 @@
    ],
    "income (median)": [
     7.3,
-    4.2
+    4.3
    ]
   }
  },
@@ -235,13 +241,19 @@
   "r2_base_slim": 0.31,
   "candidates": [
    {
+    "var": "women share of adults 20-64",
+    "gain_pts": 2.2,
+    "effect_iqr_pct": 7.7,
+    "t": 8.8
+   },
+   {
     "var": "physiotherapists",
     "gain_pts": 2.0,
     "effect_iqr_pct": 10.9,
     "t": 8.1
    },
    {
-    "var": "women 20-64 (1-male share)",
+    "var": "fewer men 20-64 (old proxy)",
     "gain_pts": 1.5,
     "effect_iqr_pct": 17.2,
     "t": 7.7
@@ -350,104 +362,104 @@
    }
   ],
   "kept": [
+   "women share of adults 20-64",
    "physiotherapists",
-   "women 20-64 (1-male share)",
    "hypermarket present",
    "clothes shops",
    "commute by public transport",
    "dermatologists",
    "part-time share of local jobs"
   ],
-  "r2_full": 0.379,
-  "r2_in_full": 0.414,
-  "r2_full_plus_hair_density": 0.424,
+  "r2_full": 0.385,
+  "r2_in_full": 0.42,
+  "r2_full_plus_hair_density": 0.429,
   "effects_full": {
    "hs_shops": [
-    32.7,
-    15.9
+    32.3,
+    15.8
    ],
    "lfood": [
-    10.5,
+    10.4,
     5.0
    ],
    "sh014": [
-    -32.2,
-    -12.4
+    -22.6,
+    -12.5
    ],
    "sh1524": [
-    -13.1,
-    -13.5
+    -10.4,
+    -11.5
    ],
    "sh65": [
-    -46.8,
-    -11.8
+    -33.4,
+    -11.3
    ],
    "sh80": [
-    6.6,
+    6.3,
     2.2
    ],
    "sh_imm": [
-    5.6,
-    3.5
+    5.4,
+    3.4
    ],
    "sh_nocar": [
-    -10.8,
-    -8.4
+    -11.2,
+    -8.8
    ],
    "sh_sec": [
     0.8,
-    2.2
+    2.1
    ],
    "ljpr": [
-    -11.5,
-    -8.8
+    -11.3,
+    -8.6
    ],
    "ltour": [
-    -6.1,
-    -4.4
+    -5.8,
+    -4.3
    ],
    "ld_pole50k": [
-    -6.2,
-    -3.7
+    -6.0,
+    -3.6
    ],
    "is_top10": [
-    -8.3,
-    -4.0
+    -7.5,
+    -3.6
    ],
    "cadres_10": [
-    -11.6,
-    -7.9
+    -11.8,
+    -8.0
    ],
    "lpop": [
-    7.8,
-    5.9
+    7.1,
+    5.4
+   ],
+   "women share of adults 20-64": [
+    7.2,
+    8.4
    ],
    "physiotherapists": [
-    9.2,
-    6.7
-   ],
-   "women 20-64 (1-male share)": [
-    16.5,
-    7.4
+    9.0,
+    6.6
    ],
    "hypermarket present": [
-    -7.7,
-    -4.7
+    -7.5,
+    -4.6
    ],
    "clothes shops": [
-    -6.6,
+    -6.7,
     -3.9
    ],
    "commute by public transport": [
-    -7.5,
-    -5.2
+    -7.6,
+    -5.3
    ],
    "dermatologists": [
-    1.3,
-    2.7
+    1.2,
+    2.5
    ],
    "part-time share of local jobs": [
-    -6.5,
+    -6.4,
     -5.4
    ]
   }

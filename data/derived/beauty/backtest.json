@@ -1,0 +1,72 @@
+{
+ "density_model_2019_r2_lodo": 0.347,
+ "density_model_2026_r2_lodo": 0.426,
+ "outcomes": {
+  "open_rate": {
+   "n": 2198,
+   "spearman_gap": -0.267,
+   "spearman_neg_density": -0.482,
+   "r2: naive: low density (national mean reversion)": 0.194,
+   "r2: naive + momentum 2016-19": 0.201,
+   "r2: + model gap": 0.224,
+   "r2: + all town covariates directly": 0.274,
+   "r2: + past local survival": 0.279,
+   "deciles_gap_low_to_high": [
+    -0.191,
+    -0.236,
+    -0.274,
+    -0.22,
+    -0.334,
+    -0.409,
+    -0.425,
+    -0.527,
+    -0.551,
+    -0.625
+   ]
+  },
+  "surv3": {
+   "n": 1554,
+   "spearman_gap": -0.032,
+   "spearman_neg_density": 0.002,
+   "r2: naive: low density (national mean reversion)": -0.005,
+   "r2: naive + momentum 2016-19": -0.005,
+   "r2: + model gap": -0.005,
+   "r2: + all town covariates directly": 0.018,
+   "r2: + past local survival": 0.018,
+   "deciles_gap_low_to_high": [
+    0.681,
+    0.643,
+    0.652,
+    0.629,
+    0.632,
+    0.624,
+    0.641,
+    0.626,
+    0.648,
+    0.638
+   ]
+  },
+  "growth": {
+   "n": 2198,
+   "spearman_gap": 0.433,
+   "spearman_neg_density": 0.427,
+   "r2: naive: low density (national mean reversion)": 0.212,
+   "r2: naive + momentum 2016-19": 0.234,
+   "r2: + model gap": 0.261,
+   "r2: + all town covariates directly": 0.313,
+   "r2: + past local survival": 0.316,
+   "deciles_gap_low_to_high": [
+    0.265,
+    0.326,
+    0.374,
+    0.415,
+    0.431,
+    0.456,
+    0.483,
+    0.521,
+    0.6,
+    0.826
+   ]
+  }
+ }
+}
