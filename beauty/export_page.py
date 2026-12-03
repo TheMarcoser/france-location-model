@@ -32,3 +32,28 @@ os.makedirs(f'{R}/site_beauty',exist_ok=True); json.dump(out,open(f'{R}/site_bea
 print(json.dumps(out,ensure_ascii=False)[:600])
 
 t=open(f'{R}/site_beauty/template.html').read(); open(f'{R}/site_beauty/index.html','w').write(t.replace('__DATA__',json.dumps(out,ensure_ascii=False)))
+
+# ---- v2 additions: validation, ranking, shortlist ----
+bt=json.load(open(f'{d}/backtest.json')); rb=json.load(open(f'{d}/robust.json')); sm_=json.load(open(f'{d}/survival_micro.json')); meta=json.load(open(f'{d}/rank_meta.json'))
+val=[{'k':'2016 → 2019','sub':'towns of 5,000+','q':rb['2016->2019 towns 5000+']['full: actual growth by predicted quintile %']},
+     {'k':'2019 → 2023','sub':'towns of 5,000+','q':rb['2019->2023 towns 5000+']['full: actual growth by predicted quintile %']},
+     {'k':'2019 → 2023','sub':'the 99 largest cities','q':meta['backtest_99_quintiles']},
+     {'k':'2019 → 2026','sub':'towns of 20,000+','q':rb['2019->2026 towns 20000+']['full: actual growth by predicted quintile %']}]
+g=bt['outcomes']['growth']
+base=[{'k':'Low density only (catch-up to the national average)','v':g['r2: naive: low density (national mean reversion)']},{'k':'+ recent momentum','v':g['r2: naive + momentum 2016-19']},
+      {'k':'+ model room (expected minus actual)','v':g['r2: + model gap']},{'k':'Full forecast (all town variables)','v':g['r2: + all town covariates directly']}]
+micro={'auc':{k:sm_[k]['auc_logit'] for k in ['business type only','+ town features','+ micro-location']},'auc_gb':{k:sm_[k]['auc_boosting'] for k in ['business type only','+ town features','+ micro-location']},
+       'town_deciles':bt['outcomes']['surv3']['deciles_gap_low_to_high'],'dose':sm_['surv3_by_beauty_within_300m'],'n_test':sm_['n_test'],'n_train':sm_['n_train']}
+import pandas as pd
+U=pd.read_json(f'{d}/rank_units.json',dtype={'unit':str})
+units=U.head(30)[['rank','ville','dep','pop','b26','per10k','forecast_pct','best','worst','wmed','g2326']].round(1).to_dict('records')
+arr={}
+for city,p in [('Paris','751'),('Lyon','6938'),('Marseille','132')]:
+    a=U[U.unit.str.startswith(p)&(U.unit.str.len()==5)].sort_values('rank').head(4)
+    arr[city]=a[['ville','rank','forecast_pct','per10k','wmed']].round(1).to_dict('records')
+S=pd.read_json(f'{d}/shortlist.json')
+short=S[['final','tier','ville','dep','rank','worst','forecast_pct','per10k','b26','wmed','c_stable','c_income','c_catalyst','field_note','watch','surv']].round(1).to_dict('records')
+out.update({'val':val,'base':base,'micro':micro,'units':units,'arr':arr,'short':short,'n_units':int(len(U))})
+t=open(f'{R}/site_beauty/template.html').read(); open(f'{R}/site_beauty/index.html','w').write(t.replace('__DATA__',json.dumps(out,ensure_ascii=False)))
+json.dump(out,open(f'{R}/site_beauty/data.json','w'),ensure_ascii=False)
+print('v2 ok',len(short),len(units))

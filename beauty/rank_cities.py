@@ -55,6 +55,6 @@ print(G[show].head(30).to_string(index=False)); print(G[show].tail(8).to_string(
 G.reset_index().to_json(f'{R}/data/derived/beauty/rank_cities.json',orient='records',force_ascii=False)
 json.dump({'backtest_99_spearman':round(sp,3),'backtest_99_quintiles':qa,'variants':list(P)},open(f'{R}/data/derived/beauty/rank_meta.json','w'),indent=1)
 # arrondissements of Paris, Lyon, Marseille
-A=t[t.com.str.match(r'^(751|6938|132)\d\d$')].copy(); A['fg']=np.expm1(A[['f_'+k for k in P]].mean(1))*100
+A=t[t.com.str.match(r'^(751\d\d|6938\d|132\d\d)$')].copy(); A['fg']=np.expm1(A[['f_'+k for k in P]].mean(1))*100
 A[['com','pop','b_2026','fg']].assign(per10k=lambda x:x.b_2026/x['pop']*1e4).sort_values('fg',ascending=False).to_csv(f'{R}/data/derived/beauty/rank_arrondissements.csv',index=False)
 print(A.sort_values('fg',ascending=False)[['com','pop','b_2026','fg']].head(10).to_string())

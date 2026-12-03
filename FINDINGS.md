@@ -90,3 +90,10 @@ Report (artifact): https://claude.ai/artifact/Hvp9qTJqDPfdT6e8NbStHM. Source in 
 - Kept: physiotherapists per resident (+), women among adults 20–64 (+), hypermarket in town (−), clothes shops (−), public-transport commuting (−), dermatologists (+), part-time job share (−).
 - Rejected: women's employment, daytime population, in-commuters, gyms, perfume shops, jewellers, income (SIRENE target).
 - Candidate sources and gaps: `data/collected/beauty/VARIABLES.md`. Census 2023 ménages and diplômes downloads stalled; not yet tested.
+
+### Beauty: real test and city ranking (Dec 2026)
+- Backtest (fit on 1 Jan 2019, leave-one-département-out): forecast growth of the beauty stock 2019→23, top vs bottom fifth of towns +110% vs +31% (Spearman 0.52); 2016→19 +37% vs 0%; 99 cities +80% vs +46%. Beats naive catch-up (R² 21%) with 31%.
+- Survival is not predictable from location: business-level AUC 0.56 (type only) and no gain from town or 300 m features (train 2016–18, test 2019–21). Town survival rates do not persist (99 cities, Spearman 0.06). More beauty competitors within 300 m go with higher survival (65% → 76%).
+- Ranking of 141 markets (96 cities + 45 PLM arrondissements) by the mean of 5 validated forecast variants: `data/derived/beauty/rank_units.json`. Shortlist with 3 checks (stable, income ≥ €20k, catalyst 2026–28): `data/derived/beauty/shortlist.json`.
+- Recommended: Champigny-sur-Marne, Lyon 7e, Saint-Nazaire, Aulnay-sous-Bois, Créteil. Field notes: `data/collected/beauty/candidates/`.
+- Fix: the "women 20–64" variable is now the true census share of women among adults 20–64 (was 1 − men 20–64 share of all residents).
