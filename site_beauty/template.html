@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beauty Salons France</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a feasibility brief for 100horizon clients, newspaper graphics-desk standard
+   IDEA the house report style of the hairdresser study, carried to a second trade
+   PICTURE openings vs closures 2010–2025 as a large line chart, hair openings as a quiet reference
+   COLOUR 100horizon: ink #15161a ground, gold #cdab4f lead, champagne #e2cfa3 support, cream #f3ecdc text; light theme on cream
+   TYPE DM Sans throughout, weights 400/500/700
+   LAYOUT title + 4 key figures across the top, chart full width beneath; sections below in two columns, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f7f2e6,#15161a);--panel:light-dark(#fffdf7,#1d1e23);--ink:light-dark(#15161a,#f3ecdc);--mute:light-dark(#5d5848,#b9b19c);--gold:light-dark(#9a7a22,#cdab4f);--cham:light-dark(#b9a06a,#e2cfa3);--rule:light-dark(#ddd3bb,#2e2f35);--neg:light-dark(#8a4b3c,#d58f7c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:22ch}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 12px;max-width:68ch}
+.lede{color:var(--mute);font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:22px 0}
+.kpi{background:var(--bg);padding:14px 16px}
+.kpi b{display:block;font-size:clamp(26px,3vw,34px);font-weight:700;color:var(--gold);line-height:1.1;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "DM Sans",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.leg{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mute);margin-top:6px}
+.leg i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.alt{background:var(--panel);border-block:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.row{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 4.2em;align-items:center;gap:10px;font-size:14px;padding:3px 0}
+.track{position:relative;height:16px}
+.track .z{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--rule)}
+.bar{position:absolute;top:2px;height:12px;border-radius:2px}
+.val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{font-size:12px;color:var(--gold);border:1px solid var(--gold);border-radius:3px;padding:0 4px;margin-left:6px;white-space:nowrap}
+.ok{color:var(--gold);font-weight:500}.no{color:var(--mute)}
+.r2{display:grid;grid-template-columns:minmax(10em,16em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.r2 .track{height:22px;background:color-mix(in srgb,var(--rule) 45%,transparent)}
+.r2 .bar{top:0;height:22px;left:0;background:var(--gold)}
+.r2 .bar.b{background:var(--cham);height:8px;top:14px}
+ul{padding-left:20px;margin:0 0 12px}li{margin:4px 0;max-width:70ch}
+.small{font-size:14px;color:var(--mute)}
+a{color:var(--gold)}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(7em,10em) minmax(0,1fr) 3.8em}.r2{grid-template-columns:minmax(7em,10em) minmax(0,1fr) 3.2em}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Beauty salon openings have more than doubled since 2017, and they close faster than hair salons</h1>
+<p class="lede">Beauty institutes, nail bars and estheticians in France (activity code 96.02B). Market, survival and a first location model, built on the hairdresser study and tested out of sample, one group of départements held out at a time.</p>
+<div class="kpis" id="kpis"></div>
+<div class="fig" id="flowfig" role="img" aria-label="Openings and closures of beauty businesses per year, 2010 to 2025"><svg id="flow"></svg></div>
+<div class="leg"><span><i style="background:var(--gold)"></i>Beauty openings</span><span><i style="background:var(--neg)"></i>Beauty closures</span><span><i style="background:var(--cham);opacity:.6"></i>Hairdresser openings, for comparison</span></div>
+<p class="small" style="margin-top:8px">Source: SIRENE establishment stock, 1 May 2026. Closures are registered late, so 2025 closures are incomplete.</p>
+</div></header>
+
+<section class="band alt"><div class="wrap grid2">
+<div>
+<h2>Fewer than 6 in 10 new beauty businesses last 3 years</h2>
+<p>Hair salons from the same cohorts last noticeably longer. The gap holds for every type of business, and it is widest for sole traders, who make up 84% of beauty openings.</p>
+<div class="scroll"><table id="surv"><thead><tr><th>Opened 2012–2021</th><th class="n">Beauty, 3 yrs</th><th class="n">Hair, 3 yrs</th><th class="n">Beauty, 5 yrs</th><th class="n">Hair, 5 yrs</th></tr></thead><tbody></tbody></table></div>
+<p class="small" style="margin-top:8px">Share still open. A closure followed within 90 days by a new site of the same company counts as a closure here; counted as survival, beauty's 3-year rate rises to 71%. "With a shop" and "home or mobile" use the craft-register code, available for 44% of businesses. The employer flag is the current one, not the one at opening.</p>
+</div>
+<div>
+<h2>Nail bars drive the growth and close the most</h2>
+<p>Segments come from business signs. 53% of beauty businesses have no sign, so these are lower bounds.</p>
+<div id="segs"></div>
+<p class="small" style="margin-top:10px">Bars: active businesses, May 2026. Right: share of those opened 2012–2021 still open 3 years later. Largest chains by sign: Body Minute (277 sites), Esthetic Center (99), Qipao (96), Un Temps Pour Soi (64), Dépil Tech (50). In total, 569 signs have 5+ sites, covering about 6,100 sites (5% of the market).</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+<div>
+<h2>The hairdresser model explains 31% of beauty density; seven new variables take it to 38%</h2>
+<p>Towns of 5,000+ (<span id="ntowns"></span>). The target is beauty businesses per resident. Scores are the share of town-to-town differences predicted for départements the model did not see.</p>
+<div id="r2"></div>
+<div class="leg"><span><i style="background:var(--gold);height:8px"></i>SIRENE count, incl. home-based</span><span><i style="background:var(--cham);height:8px"></i>Official equipment count (BPE 2025)</span></div>
+<p style="margin-top:14px">For comparison, the same protocol explains 51% for hairdressers. Beauty is harder to place: more home-based work, more churn, and demand that follows shops and services more than population.</p>
+<p>The two counts agree closely (correlation <span id="corr"></span> across towns), so the findings do not depend on which source is used.</p>
+</div>
+<div>
+<h2>What goes with more beauty salons per resident</h2>
+<p class="small">Change in beauty businesses per resident from a typical low town to a typical high town on each factor (25th to 75th percentile), with all factors held together. New variables are tagged.</p>
+<div id="eff"></div>
+<p class="small" style="margin-top:8px">Age shares are relative to adults aged 25–64. Associations, not causes: the high street, for instance, is where salons and other shops choose to be.</p>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Variables tested for beauty: what helped and what did not</h2>
+<p>Each candidate was added to the hairdresser model one at a time, and kept if it raised out-of-sample accuracy by at least 0.3 points on the SIRENE count. Several obvious ideas failed: women's employment, daytime population and gyms add nothing once the high street is in the model.</p>
+<div class="scroll"><table id="cand"><thead><tr><th>Variable</th><th>Source</th><th class="n">Gain, SIRENE</th><th class="n">Gain, BPE</th><th class="n">Effect</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+<p class="small" style="margin-top:8px">Median income also helps the BPE count slightly (+0.3) but not the SIRENE count. Gain: percentage points of out-of-sample R² over the base model. Effect: 25th→75th percentile change in beauty businesses per resident.</p>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+<div>
+<h2>Still missing, best first</h2>
+<ul>
+<li><b>Shopping centres.</b> Nail-bar franchises open almost only in malls, and there is no national open register. A hand-built list or a mapping extract is needed.</li>
+<li><b>Street level within 200 m:</b> competing salons, shops, transit stops and commercial property prices (DVF). These matter more than town averages.</li>
+<li><b>Iris and 200 m grid income.</b> Income only shows up weakly at town level and may matter within towns.</li>
+<li><b>Chain presence within 5 km</b> and local churn of beauty businesses, from SIRENE.</li>
+<li><b>Real failures vs sales</b> from legal announcements (BODACC), so that a sold salon is not counted as a failure.</li>
+<li><b>Priority neighbourhoods (QPV)</b> and micro-entrepreneur density, both open data.</li>
+</ul>
+<h2>Next step</h2>
+<p>Run the survival model planned for hair salons on beauty: will a new salon at this address still be open in 3 years? Because churn in beauty is high, that question matters more here than salon density.</p>
+</div>
+<div>
+<h2>Sources and vintages</h2>
+<ul class="small">
+<li>SIRENE establishments and legal units, stock of 1 May 2026: 96.02B and 96.02A, openings, closures, signs, employer flag.</li>
+<li>INSEE BPE 2025, code A507 "Institut de beauté-onglerie", plus 14 related equipment types.</li>
+<li>INSEE census 2023: age, sex, social class, housing, women's activity, place of work, commuting mode.</li>
+<li>INSEE Filosofi 2023 (median income, poverty), URSSAF 2025 jobs, rents 2023, tourist accommodation.</li>
+<li>Paris, Lyon and Marseille are modelled by arrondissement and never added to their city totals.</li>
+</ul>
+<h2>Limits</h2>
+<ul class="small">
+<li>62% of beauty businesses cannot be classed as shop or home-based, and a third have no coordinates.</li>
+<li>Segments and chains come from signs only. No personal names are used or published.</li>
+<li>Survival rates are descriptive, not yet adjusted for location or type.</li>
+<li>The model can't see prices, the premises, the founder's skill or reviews.</li>
+</ul>
+</div>
+</div></section>
+
+<script>
+{
+const D=__DATA__;
+const fmt=n=>n==null?'–':Math.round(n).toLocaleString('en-GB');
+const pct=n=>n==null?'–':n.toFixed(1)+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const last=D.flows[D.flows.length-1], f17=D.flows.find(r=>r.y===2017);
+const all=D.surv[0];
+document.getElementById('kpis').innerHTML=[
+ [fmt(D.last12.active_on_censor_date),'active beauty businesses (SIRENE, May 2026)'],
+ [fmt(D.bpe_total),'beauty places in the official count (BPE 2025)'],
+ [fmt(last.o),'openings in 2025, vs '+fmt(f17.o)+' in 2017'],
+ [all.b3.toFixed(0)+'%','still open after 3 years (hair: '+all.a3.toFixed(0)+'%)']
+].map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+document.getElementById('ntowns').textContent=D.n_towns.toLocaleString('en-GB')+' towns and arrondissements';
+document.getElementById('corr').textContent=D.corr.toFixed(2);
+document.querySelector('#surv tbody').innerHTML=D.surv.map(r=>`<tr><td>${esc(r.g)}</td><td class="n"><b>${pct(r.b3)}</b></td><td class="n">${pct(r.a3)}</td><td class="n"><b>${pct(r.b5)}</b></td><td class="n">${pct(r.a5)}</td></tr>`).join('');
+const smax=Math.max(...D.segs.map(s=>s.n));
+document.getElementById('segs').innerHTML=D.segs.map(s=>`<div class="row" style="grid-template-columns:minmax(8em,12em) minmax(0,1fr) 4.6em 3.6em"><span>${esc(s.s)}</span><div class="track"><div class="bar" style="left:0;width:${(100*s.n/smax).toFixed(1)}%;background:var(--gold)"></div></div><span class="val">${fmt(s.n)}</span><span class="val" style="color:var(--mute)">${s.s3==null?'–':s.s3.toFixed(0)+'%'}</span></div>`).join('');
+document.getElementById('r2').innerHTML=D.r2.map(r=>`<div class="r2"><span>${esc(r.k)}</span><div class="track"><div class="bar" style="width:${Math.max(0,r.s*100/0.6).toFixed(1)}%"></div>${r.b!=null?`<div class="bar b" style="width:${(r.b*100/0.6).toFixed(1)}%"></div>`:''}</div><span class="val"><b>${Math.max(0,r.s*100).toFixed(0)}%</b></span></div>`).join('');
+const emax=Math.max(...D.eff.map(e=>Math.abs(e.e)));
+document.getElementById('eff').innerHTML=D.eff.map(e=>{const w=50*Math.abs(e.e)/emax,l=e.e<0?50-w:50;return `<div class="row"><span>${esc(e.v)}${e.new?'<span class="tag">new</span>':''}</span><div class="track"><div class="z"></div><div class="bar" style="left:${l.toFixed(1)}%;width:${w.toFixed(1)}%;background:${e.e<0?'var(--neg)':'var(--gold)'}"></div></div><span class="val">${e.e>0?'+':''}${e.e.toFixed(0)}%</span></div>`}).join('');
+document.querySelector('#cand tbody').innerHTML=D.cand.map(c=>`<tr><td>${esc(c.v)}</td><td>${esc(c.src)}</td><td class="n">${c.g>0?'+':''}${c.g.toFixed(1)}</td><td class="n">${c.gb>0?'+':''}${c.gb.toFixed(1)}</td><td class="n">${c.e>0?'+':''}${c.e.toFixed(0)}%</td><td class="${c.keep?'ok':'no'}">${c.keep?'Kept':'Not kept'}</td></tr>`).join('');
+const s=document.getElementById('flow');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,m={l:52,r:W<520?14:70,t:16,b:30};
+ const F=D.flows,x0=F[0].y,x1=F[F.length-1].y,ym=25000;
+ const X=y=>m.l+(y-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-v/ym*(H-m.t-m.b);
+ let g='';for(let v=0;v<=ym;v+=5000)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v?(v/1000)+'k':'0'}</text>`;
+ F.forEach((r,i)=>{if(W>=520||i%3===0)g+=`<text x="${X(r.y)}" y="${H-8}" text-anchor="middle">${r.y}</text>`});
+ const path=k=>F.map((r,i)=>(i?'L':'M')+X(r.y).toFixed(1)+' '+Y(r[k]).toFixed(1)).join('');
+ const area='M'+X(x0)+' '+Y(0)+F.map(r=>'L'+X(r.y).toFixed(1)+' '+Y(r.o).toFixed(1)).join('')+'L'+X(x1)+' '+Y(0)+'Z';
+ g+=`<path d="${area}" fill="var(--gold)" opacity=".13"/><path d="${path('h')}" fill="none" stroke="var(--cham)" stroke-width="2" stroke-dasharray="5 4" opacity=".7"/><path d="${path('c')}" fill="none" stroke="var(--neg)" stroke-width="2.5"/><path d="${path('o')}" fill="none" stroke="var(--gold)" stroke-width="3.5"/>`;
+ const L=F[F.length-1];g+=`<circle cx="${X(L.y)}" cy="${Y(L.o)}" r="5" fill="var(--gold)"/>`;
+ if(W>=520)g+=`<text x="${X(L.y)+8}" y="${Y(L.o)+4}" style="fill:var(--ink);font-weight:700">${(L.o/1000).toFixed(1)}k</text>`;
+ const f=F.find(r=>r.y===2017);g+=`<text x="${X(2017)}" y="${Y(f.o)+22}" text-anchor="middle">${(f.o/1000).toFixed(1)}k in 2017</text>`;
+ s.innerHTML=g};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>

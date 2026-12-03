@@ -81,3 +81,12 @@ Live report (artifact): https://claude.ai/artifact/Q8nxpQ6ESsBHkaD59tXBxw. Its s
 - A gap between expected and actual salons does not predict later openings or survival (|r| ≤ 0.2).
 - BPE counts include home hairdressers.
 - Shop counts and salons both follow footfall, so the high-street effect is predictive, not causal.
+
+## Beauty salons (NAF 96.02B), Dec 2026: first pass
+Report (artifact): https://claude.ai/artifact/Hvp9qTJqDPfdT6e8NbStHM. Source in `site_beauty/`, code in `beauty/`, data in `data/derived/beauty/`, `data/raw/beauty/`, `data/raw/insee_beauty/`.
+- 113,972 active (SIRENE May 2026); 85,613 in BPE 2025 (A507 institut de beauté-onglerie).
+- Openings 8,789 (2017) → 23,455 (2025). 3-year survival 58.5% (hair 72.7%), 5-year 43.1% (hair 60.5%). Nail bars 56% at 3 years.
+- Model (towns 5k+, out of sample by département): hair model unchanged 31%; + 7 new variables 38%; + hairdresser density 42%. Hair itself: 51%.
+- Kept: physiotherapists per resident (+), women among adults 20–64 (+), hypermarket in town (−), clothes shops (−), public-transport commuting (−), dermatologists (+), part-time job share (−).
+- Rejected: women's employment, daytime population, in-commuters, gyms, perfume shops, jewellers, income (SIRENE target).
+- Candidate sources and gaps: `data/collected/beauty/VARIABLES.md`. Census 2023 ménages and diplômes downloads stalled; not yet tested.
