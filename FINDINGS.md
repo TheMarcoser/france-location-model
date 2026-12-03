@@ -77,6 +77,13 @@ Live report (artifact): https://claude.ai/artifact/Q8nxpQ6ESsBHkaD59tXBxw. Its s
 - Top 12 in all four versions: Clamart, Cergy, Rennes, Rueil-Malmaison, Noisy-le-Grand, Pessac.
 - Bottom: Grenoble, Aubervilliers, Montauban, Vénissieux, Roubaix.
 
+## Ranking with arrondissements (rank_arr.py, current, Dec 3 2026)
+- 141 places: the 96 largest cities, plus the 45 arrondissements of Paris, Lyon and Marseille in place of those three cities.
+- 12-month flows now come from SIRENE for every place; Étude Locale has no arrondissement data. Students are median-filled for arrondissements.
+- Accuracy, out of sample: R² 83%, median miss ±10%, 75% within ±20%; arrondissements alone ±13%.
+- Top 10: Toulouse, Cergy, Rennes, Villeurbanne, Paris 15e, Clamart, Noisy-le-Grand, Pessac, Villejuif, Rueil-Malmaison. Then Paris 13e and Paris 12e.
+- Toulouse has no arrondissements; splitting it needs IRIS-level data (see TASK_survival.md, open question).
+
 ## Caveats
 - A gap between expected and actual salons does not predict later openings or survival (|r| ≤ 0.2).
 - BPE counts include home hairdressers.
