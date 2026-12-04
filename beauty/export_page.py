@@ -53,7 +53,7 @@ for city,p in [('Paris','751'),('Lyon','6938'),('Marseille','132')]:
     arr[city]=a[['ville','rank','forecast_pct','per10k','wmed']].round(1).to_dict('records')
 S=pd.read_json(f'{d}/shortlist.json')
 short=S[['final','tier','ville','dep','rank','worst','forecast_pct','per10k','b26','wmed','c_stable','c_income','c_catalyst','field_note','watch','surv']].round(1).to_dict('records')
-out.update({'val':val,'base':base,'micro':micro,'units':units,'arr':arr,'short':short,'n_units':int(len(U))})
+out.update({'val':val,'base':base,'micro':micro,'units':units,'arr':arr,'short':short,'n_units':int(len(U)),'allrank':dict(zip(U.ville,U['rank'].astype(int)))})
 t=open(f'{R}/site_beauty/template.html').read(); open(f'{R}/site_beauty/index.html','w').write(t.replace('__DATA__',json.dumps(out,ensure_ascii=False)))
 json.dump(out,open(f'{R}/site_beauty/data.json','w'),ensure_ascii=False)
 print('v2 ok',len(short),len(units))
