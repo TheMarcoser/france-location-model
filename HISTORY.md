@@ -46,7 +46,7 @@ Everything below happened while building the report (Nov–Dec 2026). Read it be
 - Fonts: DM Sans. Colours: #15161a background, #cdab4f gold, #f3ecdc cream, #e2cfa3 champagne.
 
 ## Driving schools (NAF 85.53Z), Dec 2026
-- New pipeline in `driving/` (see `data/raw/driving/README.md` for the run order). Site in `site_driving/` (static: index.html + lab.json; not yet on Vercel).
+- New pipeline in `driving/` (see `data/raw/driving/README.md` for the run order). Site in `site_driving/` (static: index.html + lab.json; deployed on Vercel at driving-schools-france.vercel.app).
 - Targets: SIRENE all / companies / sole traders, BPE 2025 A304, official register of approved schools (with first-attempt candidates and pass rates).
 - Model tournament (`model_tournament.csv`): 9 models × 5 variable sets × 5 targets, leave-one-département-out. Density is weakly predictable in small towns (integer counts), ~50% in towns of 50k+ and at city level. Blend OLS+GB / random forest win for density; ridge wins for growth.
 - Ranking uses the growth forecast of all establishments; markets with <10 establishments are not ranked (backtest rho rises from 0.58 to 0.62–0.67 without them).
