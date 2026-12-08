@@ -1,0 +1,269 @@
+{
+  "n_cohort": 92288,
+  "censor_date": "2025-11-01",
+  "zero_day_dropped": 1039,
+  "exit_type_counts": {
+    "0_censored_alive": 43478,
+    "1_clean_closure": 29866,
+    "2_move": 14383,
+    "3_same_address_handover": 4561
+  },
+  "by_year": [
+    {
+      "open_year": 2012,
+      "n": 10157,
+      "surv3_strict": 0.6857,
+      "surv3_econ": 0.7981,
+      "share_company": 0.3144,
+      "share_salon_rm": 0.4081,
+      "share_home_rm": 0.2855,
+      "share_men": 0.006,
+      "share_reprise": 0.123
+    },
+    {
+      "open_year": 2013,
+      "n": 9817,
+      "surv3_strict": 0.683,
+      "surv3_econ": 0.7957,
+      "share_company": 0.3192,
+      "share_salon_rm": 0.3002,
+      "share_home_rm": 0.2683,
+      "share_men": 0.0077,
+      "share_reprise": 0.1095
+    },
+    {
+      "open_year": 2014,
+      "n": 9431,
+      "surv3_strict": 0.6953,
+      "surv3_econ": 0.8078,
+      "share_company": 0.3241,
+      "share_salon_rm": 0.2656,
+      "share_home_rm": 0.2273,
+      "share_men": 0.0108,
+      "share_reprise": 0.0983
+    },
+    {
+      "open_year": 2015,
+      "n": 8728,
+      "surv3_strict": 0.7178,
+      "surv3_econ": 0.8296,
+      "share_company": 0.3598,
+      "share_salon_rm": 0.4221,
+      "share_home_rm": 0.367,
+      "share_men": 0.0141,
+      "share_reprise": 0.1079
+    },
+    {
+      "open_year": 2016,
+      "n": 8644,
+      "surv3_strict": 0.7404,
+      "surv3_econ": 0.8489,
+      "share_company": 0.3919,
+      "share_salon_rm": 0.4447,
+      "share_home_rm": 0.3725,
+      "share_men": 0.0243,
+      "share_reprise": 0.1064
+    },
+    {
+      "open_year": 2017,
+      "n": 8573,
+      "surv3_strict": 0.764,
+      "surv3_econ": 0.8681,
+      "share_company": 0.4076,
+      "share_salon_rm": 0.4633,
+      "share_home_rm": 0.3939,
+      "share_men": 0.0335,
+      "share_reprise": 0.105
+    },
+    {
+      "open_year": 2018,
+      "n": 8784,
+      "surv3_strict": 0.7699,
+      "surv3_econ": 0.871,
+      "share_company": 0.3991,
+      "share_salon_rm": 0.4501,
+      "share_home_rm": 0.3946,
+      "share_men": 0.0497,
+      "share_reprise": 0.0915
+    },
+    {
+      "open_year": 2019,
+      "n": 9614,
+      "surv3_strict": 0.7711,
+      "surv3_econ": 0.8681,
+      "share_company": 0.3876,
+      "share_salon_rm": 0.4229,
+      "share_home_rm": 0.4143,
+      "share_men": 0.0653,
+      "share_reprise": 0.0825
+    },
+    {
+      "open_year": 2020,
+      "n": 9043,
+      "surv3_strict": 0.783,
+      "surv3_econ": 0.8755,
+      "share_company": 0.3929,
+      "share_salon_rm": 0.4076,
+      "share_home_rm": 0.414,
+      "share_men": 0.0755,
+      "share_reprise": 0.0755
+    },
+    {
+      "open_year": 2021,
+      "n": 9497,
+      "surv3_strict": 0.7621,
+      "surv3_econ": 0.8512,
+      "share_company": 0.3972,
+      "share_salon_rm": 0.4112,
+      "share_home_rm": 0.4233,
+      "share_men": 0.0788,
+      "share_reprise": 0.0638
+    }
+  ],
+  "by_legal_and_place": [
+    {
+      "is_company": 0,
+      "place_rm": "home",
+      "n": 32129,
+      "has_coords": 0.7243,
+      "surv3_strict": 0.6471,
+      "surv3_econ": 0.7846,
+      "surv5_strict": 0.4926,
+      "surv5_econ": 0.6877,
+      "share_move": 0.2209,
+      "share_handover": 0.0033
+    },
+    {
+      "is_company": 0,
+      "place_rm": "salon",
+      "n": 12716,
+      "has_coords": 0.7886,
+      "surv3_strict": 0.8157,
+      "surv3_econ": 0.904,
+      "surv5_strict": 0.7024,
+      "surv5_econ": 0.8486,
+      "share_move": 0.1293,
+      "share_handover": 0.1136
+    },
+    {
+      "is_company": 0,
+      "place_rm": "unknown",
+      "n": 13480,
+      "has_coords": 0.7339,
+      "surv3_strict": 0.5552,
+      "surv3_econ": 0.6861,
+      "surv5_strict": 0.4248,
+      "surv5_econ": 0.5972,
+      "share_move": 0.1897,
+      "share_handover": 0.0297
+    },
+    {
+      "is_company": 1,
+      "place_rm": "home",
+      "n": 562,
+      "has_coords": 0.6993,
+      "surv3_strict": 0.6868,
+      "surv3_econ": 0.8381,
+      "surv5_strict": 0.5539,
+      "surv5_econ": 0.7608,
+      "share_move": 0.2064,
+      "share_handover": 0.0445
+    },
+    {
+      "is_company": 1,
+      "place_rm": "salon",
+      "n": 23992,
+      "has_coords": 0.7847,
+      "surv3_strict": 0.8835,
+      "surv3_econ": 0.942,
+      "surv5_strict": 0.7924,
+      "surv5_econ": 0.89,
+      "share_move": 0.0836,
+      "share_handover": 0.0755
+    },
+    {
+      "is_company": 1,
+      "place_rm": "unknown",
+      "n": 9409,
+      "has_coords": 0.7625,
+      "surv3_strict": 0.8189,
+      "surv3_econ": 0.9067,
+      "surv5_strict": 0.7286,
+      "surv5_econ": 0.854,
+      "share_move": 0.1025,
+      "share_handover": 0.082
+    }
+  ],
+  "geocoding_bias_check": [
+    {
+      "is_company": 0,
+      "event_any": 0,
+      "n": 22797,
+      "has_coords": 0.7729,
+      "has_enseigne": 0.3565,
+      "is_emp_stock": 0.1436,
+      "has_naf25": 0.9997
+    },
+    {
+      "is_company": 0,
+      "event_any": 1,
+      "n": 35528,
+      "has_coords": 0.7197,
+      "has_enseigne": 0.3591,
+      "is_emp_stock": 0.0822,
+      "has_naf25": 0.0359
+    },
+    {
+      "is_company": 1,
+      "event_any": 0,
+      "n": 20681,
+      "has_coords": 0.8989,
+      "has_enseigne": 0.4003,
+      "is_emp_stock": 0.6684,
+      "has_naf25": 0.9995
+    },
+    {
+      "is_company": 1,
+      "event_any": 1,
+      "n": 13282,
+      "has_coords": 0.5875,
+      "has_enseigne": 0.3724,
+      "is_emp_stock": 0.5237,
+      "has_naf25": 0.0346
+    }
+  ],
+  "reprise_comparison": [
+    {
+      "is_company": 0,
+      "is_reprise": 0,
+      "n": 54284,
+      "surv3_strict": 0.6493,
+      "surv3_econ": 0.7777,
+      "surv5_strict": 0.5055
+    },
+    {
+      "is_company": 0,
+      "is_reprise": 1,
+      "n": 4041,
+      "surv3_strict": 0.8426,
+      "surv3_econ": 0.9245,
+      "surv5_strict": 0.7281
+    },
+    {
+      "is_company": 1,
+      "is_reprise": 0,
+      "n": 29105,
+      "surv3_strict": 0.862,
+      "surv3_econ": 0.929,
+      "surv5_strict": 0.772
+    },
+    {
+      "is_company": 1,
+      "is_reprise": 1,
+      "n": 4858,
+      "surv3_strict": 0.8646,
+      "surv3_econ": 0.9393,
+      "surv5_strict": 0.7645
+    }
+  ]
+}

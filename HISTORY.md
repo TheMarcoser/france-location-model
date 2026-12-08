@@ -52,3 +52,25 @@ Everything below happened while building the report (Nov–Dec 2026). Read it be
 - Ranking uses the growth forecast of all establishments; markets with <10 establishments are not ranked (backtest rho rises from 0.58 to 0.62–0.67 without them).
 - Candidates per school uses the median school (one very large school inflated the Paris 13e mean).
 - Pierrefitte-sur-Seine merged into Saint-Denis on 1 Jan 2025: mapped 93059 -> 93066. The beauty panel does not remap it (14 driving / few beauty businesses; minor).
+
+## v2 Mathematical & Econometric Overhaul (Dec 8, 2026)
+- **Three SIRENE survival leakage traps caught and fixed**:
+  1. `activitePrincipaleNAF25Etablissement` (`96.21G`/`96.21H`) is populated for 99.98% of active establishments vs 5.98% of closed ones, causing +9.1 pp upward survivorship bias in legacy `place == 'home'` survival and 99.9% mortality in `unknown`. Fixed by using strictly time-of-registration Craft Register codes (`9602AA`/`9602AB`) + founding legal form (`categorieJuridiqueUniteLegale`).
+  2. Stock `caractereEmployeurEtablissement` is end-of-life status (0.607 fake solo AUC). Excluded from predictors.
+  3. BAN geocoding (`has_coords`) was refreshed unevenly in 2024–25 (89.9% active vs 58.8% closed companies; 0.594 fake solo AUC). Excluded from predictors; street models evaluated within geocoded sample + exact Prentice–Pyke prior offset + full 92,288 unfiltered robustness audit.
+- **Competing risks + BODACC verification (`survival/`)**: decomposed 48,810 exits into clean closures (61.2%), relocations/moves (29.5%), and same-address handovers (9.3%); verified via date-aligned DILA BODACC API on 992 RCS company salons (46.4% verified business sales on handovers vs 12.8% on clean closures; 4.0% liquidations on moves vs 26.8% on clean closures).
+- **Address-level point-in-time survival engine (`survival/build_cohort.py`, `build_features.py`, `train_models.py`, `score_address.py`)**: exact point-in-time 100 m–1 km competition and 200 m high-street footfall across all 43.3M SIRENE rows (30.4M pairs); full-rank separation-free commune-clustered Logit, Cox PH, Discrete-Time Competing-Risks MNLogit, and LightGBM validated strictly out-of-time (2012–2018 → 2019–2021).
+- **Density model v2 (`pipeline/model_v2.py`)**: fixed nested age VIF (17.14 → 7.56 via `sh65_79`), exposed 62% held-out target leakage & +25% simultaneity bias in legacy `diag.py` OLS spatial lag, added exact ML SEM/SAR/SLX/SDEM, Conley 30/50 km HAC SEs, REML random intercepts, Dubrule exact Universal Kriging (WF5 R² 0.552), exact ML NB2 dispersion ($\hat{\alpha}=0.0104$ vs hardcoded 0.05), Duan smearing audit, splines, and urban/suburban/rural Chow tests.
+- **Bresnahan–Reiss v2 (`pipeline/br_v2.py`)**: removed endogenous `lret`, estimated exact BR(1991) nonlinear profit MLE with free spatial decay weights ($\lambda_1=0.146, \lambda_2=0$), 450-rep i.i.d. + dep-clustered bootstrap CIs, dedicated men's barbershop thresholds (~7,477 residents / ~1,899 adult men), and non-isolated suburban thresholds (~1,200/salon, $\lambda_1=0$).
+- **Evidence-based ranking v2 (`analysis/rank_v2.py`)**: consistent physical-shop NB2 basis, clean competing-risks survival, DerSimonian–Laird Empirical Bayes shrinkage, strict pre-2019 historical backtest, fixed Lyon arrondissement naming bug (`69381`–`69389` → `Lyon 1er`–`9e`), and 31 sub-city postal sectors for Toulouse + 7 other largest non-PLM cities.
+
+
+## Review of the v2 overhaul (Dec 8, 2026, merged into claude/dreamy-hamilton-a7fm50)
+- v2 was pushed to `main` from a base without the beauty and driving studies. It is merged here; `main` still lacks beauty/driving.
+- Re-run and reproduced exactly: rank_v2 backtest, model_v2 (bpe LODO 0.504 -> Kriging 0.538, WF5 0.552), survival train_models (salons: location 0.594/0.599, firm 0.666, full 0.681/0.695).
+- Verified: the NAF25 field is filled for 100% of open 96.02A establishments vs 5.1% of closed ones.
+- Look-ahead in the "strict pre-2019" backtest: the score uses `g` (growth 2019-22) and NB2 headroom fitted on May 2026 counts. Removing both leaves the survival result unchanged (+5.1 pp, rho 0.22).
+- The v2 ranking is not better than v1 on survival (+5.3 vs +5.75 pp). It has no growth signal (rho 0.02 vs 0.31 for pre-2019 net growth alone). Past survival alone (+5.45 pp) carries all of v2's survival edge.
+- The hair site now shows the v1 top 10 (e.g. Noisy-le-Grand #7) next to v2 text saying Noisy drops to #110. Decide on one ranking before the hair site is redeployed.
+- The has-coordinates leak also affected our other studies. Driving survival: competitors' apparent gain (0.614 -> 0.635) was the flag; honest gain +0.001. Beauty: location-only AUC 0.557 -> 0.521. Both now evaluate on geocoded units only.
+- v2 needs lightgbm and lifelines, which are missing from requirements.txt. lifelines needs autograd-gamma, which fails to build from source on Python 3.13; copy its pure-Python package onto PYTHONPATH.

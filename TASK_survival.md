@@ -78,3 +78,9 @@ Re-run the same validation and report the gain from each new source separately.
 - Client-facing text never names specific AI providers.
 - Say what the model can't see: the founder's skill, prices, the premises, reviews.
 - Commit after each step with a clear message. Store large outputs as parquet under 100 MB per file.
+
+## Side task: split Toulouse (and other big cities) into neighbourhoods
+Toulouse has no arrondissements. Options:
+- (a) IRIS level, using the INSEE BPE geolocated file (equipment with IRIS codes), census and Filosofi by IRIS, and IRIS contours. About 2,000 residents per IRIS: too noisy for salon counts alone, so group IRIS into larger areas.
+- (b) The city's 6 sectors / 20 quartiers, if an official IRIS→quartier table can be found.
+Then add those areas to rank_arr.py like the Paris, Lyon and Marseille arrondissements.
