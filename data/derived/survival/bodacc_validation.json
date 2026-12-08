@@ -1,0 +1,54 @@
+{
+  "n_sirens_queried": 992,
+  "by_exit_type": [
+    {
+      "exit_type": 0,
+      "n": 250,
+      "pct_exit_collective": 17.6,
+      "pct_exit_liquidation": 16.0,
+      "pct_exit_vente": 7.6,
+      "pct_exit_radiation": 10.8,
+      "pct_entry_vente": 35.2,
+      "n_exit_prices": 19,
+      "median_exit_price_eur": 45000.0,
+      "label": "0_censored_alive"
+    },
+    {
+      "exit_type": 1,
+      "n": 250,
+      "pct_exit_collective": 27.6,
+      "pct_exit_liquidation": 26.8,
+      "pct_exit_vente": 12.8,
+      "pct_exit_radiation": 47.6,
+      "pct_entry_vente": 26.0,
+      "n_exit_prices": 30,
+      "median_exit_price_eur": 39000.0,
+      "label": "1_clean_closure"
+    },
+    {
+      "exit_type": 2,
+      "n": 250,
+      "pct_exit_collective": 5.2,
+      "pct_exit_liquidation": 4.0,
+      "pct_exit_vente": 14.8,
+      "pct_exit_radiation": 5.2,
+      "pct_entry_vente": 25.6,
+      "n_exit_prices": 36,
+      "median_exit_price_eur": 52750.0,
+      "label": "2_move"
+    },
+    {
+      "exit_type": 3,
+      "n": 250,
+      "pct_exit_collective": 10.0,
+      "pct_exit_liquidation": 10.0,
+      "pct_exit_vente": 46.4,
+      "pct_exit_radiation": 40.8,
+      "pct_entry_vente": 35.6,
+      "n_exit_prices": 113,
+      "median_exit_price_eur": 40000.0,
+      "label": "3_same_address_handover"
+    }
+  ],
+  "note": "Stratified random sample of incorporated physical salons (is_company=1, place_rm=salon). Matched on SIREN in official DILA BODACC annonces-commerciales."
+}
