@@ -231,7 +231,7 @@ nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);
 <section class="band alt" id="survival"><div class="wrap grid2">
 <div>
 <h2>Location barely tells you whether one school survives</h2>
-<p>We tried to predict each new driving school's 3-year survival: trained on openings from 2013–2018, tested on <span id="nsv"></span> from 2019–2022. Being a company rather than a sole trader matters most. The town adds nothing. Nearby competitors add a little.</p>
+<p>We tried to predict each new driving school's 3-year survival: trained on openings from 2013–2018, tested on <span id="nsv"></span> from 2019–2022. Being a company rather than a sole trader is the only signal. Neither the town nor nearby competitors add anything. Only geocoded openings are used, because missing coordinates in SIRENE go with closure and would fake a location signal.</p>
 <div class="scroll"><table id="auc"><thead><tr><th>Model</th><th class="n">AUC, regression</th><th class="n">AUC, boosted trees</th></tr></thead><tbody></tbody></table></div>
 <p class="small" style="margin-top:8px">AUC: 0.5 is a coin toss, 1.0 is perfect.</p>
 </div>

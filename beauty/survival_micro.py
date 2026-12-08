@@ -41,13 +41,14 @@ bt=pd.read_parquet(f'{R}/data/derived/beauty/backtest_towns.parquet').set_index(
 coh['small_town']=coh.town_gap.isna().astype(int); coh['town_gap']=coh.town_gap.fillna(0)
 for k in ['b300','b1k','h300']: coh[k+'_l']=np.log1p(coh[k].fillna(0))
 coh['noxy']=(~coh.hasxy).astype(int)
-base=['shop','home','sole','named','nails','noxy']
+base=['shop','home','sole','named','nails']  # no geocoding flag: BAN coordinates were refreshed mostly for active units (survivor leakage)
 town=STATIC+['ld_b2019','ret2019','food2019','town_gap','small_town']
 micro=['b300_l','b1k_l','h300_l']
 coh[town]=coh[town].fillna(coh[town].median())
+coh=coh[coh.hasxy].copy()  # evaluate on geocoded salons only, so missing coordinates cannot act as a survival signal
 tr=coh[coh.year<=2018]; te=coh[coh.year>=2019]
 out={'n_train':len(tr),'n_test':len(te),'surv3_train':round(tr.s3.mean(),3),'surv3_test':round(te.s3.mean(),3)}
-for nm_,cols in [('business type only',base),('+ town features',base+town),('+ micro-location',base+town+micro),('micro-location only',micro+['noxy'])]:
+for nm_,cols in [('business type only',base),('+ town features',base+town),('+ micro-location',base+town+micro),('micro-location only',micro)]:
     lr=LogisticRegression(max_iter=3000,C=1.0); Xtr=(tr[cols]-tr[cols].mean())/tr[cols].std().replace(0,1); Xte=(te[cols]-tr[cols].mean())/tr[cols].std().replace(0,1)
     lr.fit(Xtr,tr.s3); a=roc_auc_score(te.s3,lr.predict_proba(Xte)[:,1])
     gb=HistGradientBoostingClassifier(max_iter=300,learning_rate=0.05,max_leaf_nodes=31).fit(tr[cols],tr.s3); g=roc_auc_score(te.s3,gb.predict_proba(te[cols])[:,1])
