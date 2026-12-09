@@ -37,9 +37,21 @@ for o,e,p,lab in [('2019','2023','2016','2019 → 2023'),('2019','2026','2016','
 out['val']=val
 out['surv']=sv
 # ranking
-Uj=pd.read_json(f'{DD}/rank_units.json',dtype={'com':str}); out['units']=Uj.to_dict('records'); out['n_units']=int(len(Uj))
+rb_all=json.load(open(f'{R}/data/derived/rank_bootstrap.json'))
+rb_rk=rb_all['driving_rank']; rb_sh=rb_all['driving_shortlist']
+Uj=pd.read_json(f'{DD}/rank_units.json',dtype={'com':str})
+Uj['b10']=Uj['com'].map(lambda c:rb_rk['by_id'][c]['boot_p10'])
+Uj['b90']=Uj['com'].map(lambda c:rb_rk['by_id'][c]['boot_p90'])
+out['units']=Uj.to_dict('records'); out['n_units']=int(len(Uj))
 out['small']=pd.read_json(f'{DD}/rank_small.json',dtype={'com':str}).to_dict('records')
-out['short']=pd.read_json(f'{DD}/shortlist.json',dtype={'com':str}).to_dict('records'); out['short_meta']=json.load(open(f'{DD}/shortlist_meta.json'))
+Sj=pd.read_json(f'{DD}/shortlist.json',dtype={'com':str})
+Sj['b10']=Sj['com'].map(lambda c:rb_sh['by_id'][c]['shortlist_boot_p10'])
+Sj['b90']=Sj['com'].map(lambda c:rb_sh['by_id'][c]['shortlist_boot_p90'])
+Sj['fb10']=Sj['com'].map(lambda c:rb_sh['by_id'][c]['forecast_boot_p10'])
+Sj['fb90']=Sj['com'].map(lambda c:rb_sh['by_id'][c]['forecast_boot_p90'])
+Sj['rec_pct']=Sj['com'].map(lambda c:rb_sh['by_id'][c]['recommended_3checks_pct'])
+out['short']=Sj.to_dict('records'); out['short_meta']=json.load(open(f'{DD}/shortlist_meta.json'))
+out['boot']={'n_boot':200,'rank_top10_in_top20':rb_rk['n_top10_stay_top20_in_80pct'],'short_top10_in_top20':rb_sh['n_top10_stay_top20_in_80pct']}
 arr={}
 for c,pat in [('Paris','^751'),('Lyon','^6938'),('Marseille','^132')]:
     a=Uj[Uj.com.str.match(pat)].sort_values('rank'); arr[c]=a[['name','rank','forecast_pct','per10k_all','reg','cps','pass1']].to_dict('records')

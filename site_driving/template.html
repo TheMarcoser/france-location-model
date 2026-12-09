@@ -120,7 +120,7 @@ nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);
 <p class="lede">Driving schools (activity code 85.53Z). We ranked <span id="nunits"></span> markets, the largest cities plus every arrondissement of Paris, Lyon and Marseille, by how fast their driving-school market is forecast to grow. Before trusting the forecast we fitted it on 2019 data and checked it against what happened next, and we ran a tournament of nine model types to find the best one. Then we checked each leading place against the official register of approved schools, which publishes every school's candidates and pass rate.</p>
 <div class="kpis" id="kpis"></div>
 <h2>Shortlist</h2>
-<p class="small">Order: checks passed, then forecast rank. <b>Stable</b>: in the top 40 under all five forecast variants. <b>Demand</b>: the town's median approved school presents more first-time car-test candidates than in the median ranked market (<span id="mcps"></span>). <b>Beatable</b>: the town's schools pass fewer candidates first time than in the median market (<span id="mpass"></span>); every school's pass rate is on the official map, so a better school can win customers. Demand and Beatable are business judgements, not model results.</p>
+<p class="small">Order: checks passed, then forecast rank. <b>Stable</b>: in the top 40 under all five forecast variants. <b>Demand</b>: the town's median approved school presents more first-time car-test candidates than in the median ranked market (<span id="mcps"></span>). <b>Beatable</b>: the town's schools pass fewer candidates first time than in the median market (<span id="mpass"></span>); every school's pass rate is on the official map, so a better school can win customers. Demand and Beatable are business judgements, not model results. When we re-fit the entire pipeline on 200 resamples of French départements, <span id="bRkStab"></span> of the raw forecast top 10 stay in the top 20 in 8 out of 10 resamples, while <span id="bShStab"></span> of the shortlist top 10 stay in the shortlist top 20 (binary cutoffs can shift borderline places).</p>
 <div id="short"></div>
 </div></header>
 <nav class="scroll" aria-label="Sections"><a href="#lab">Model lab</a><a href="#models">Model tournament</a><a href="#test">Does it work?</a><a href="#survival">Survival</a><a href="#ranking">Top 30</a><a href="#arr">Paris, Lyon, Marseille</a><a href="#market">Market</a><a href="#drivers">Drivers</a><a href="#sources">Sources</a></nav>
@@ -248,8 +248,8 @@ nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);
 
 <section class="band" id="ranking"><div class="wrap">
 <h2>Top 30 of <span class="nunits2"></span> markets by forecast growth</h2>
-<p class="small">Forecast: expected growth in driving-school establishments over the next 4 years, averaged over five variants. Range: best and worst rank across the variants. Approved: schools in the official register (model expectation in brackets). Median school: first-time car-test candidates of the town's median approved school.</p>
-<div class="scroll"><table id="units"><thead><tr><th class="n">#</th><th>Place</th><th class="n">Forecast</th><th class="n">Range</th><th class="n">Approved</th><th class="n hide-s">Per 10k</th><th class="n">Median school</th><th class="n">Pass rate</th><th class="n hide-s">2023–26</th></tr></thead><tbody></tbody></table></div>
+<p class="small">Forecast: expected growth in driving-school establishments over the next 4 years, averaged over five variants. <b>5 variants</b>: best and worst rank across those five model specifications on the full dataset. <b>80% range</b>: rank interval when the full model is re-fitted on 200 resamples of French départements. Approved: schools in the official register (model expectation in brackets). Median school: first-time car-test candidates of the town's median approved school.</p>
+<div class="scroll"><table id="units"><thead><tr><th class="n">#</th><th>Place</th><th class="n">Forecast</th><th class="n">5 variants</th><th class="n">80% range</th><th class="n">Approved</th><th class="n hide-s">Per 10k</th><th class="n">Median school</th><th class="n">Pass rate</th><th class="n hide-s">2023–26</th></tr></thead><tbody></tbody></table></div>
 <p class="small" style="margin-top:8px" id="smallL"></p>
 </div></section>
 
@@ -320,6 +320,7 @@ const S=D.short, rec=S.filter(s=>s.tier==='Recommended').map(s=>s.name);
 $('title').textContent='Where to open a driving school: '+(rec.length>2?rec.slice(0,-1).join(', ')+' and '+rec[rec.length-1]:rec.join(' and '))+' lead after a real-world test';
 $('nunits').textContent=D.n_units; document.querySelectorAll('.nunits2').forEach(e=>e.textContent=D.n_units);
 $('mcps').textContent=D.short_meta.median_cps+' candidates'; $('mpass').textContent=Math.round(D.short_meta.median_pass*100)+'%';
+$('bRkStab').textContent=D.boot.rank_top10_in_top20+' of 10'; $('bShStab').textContent=D.boot.short_top10_in_top20+' of 10';
 const v=D.val[1].q,F=D.facts,big=D.size[0]['50k+'];
 $('kpis').innerHTML=[['+'+v[4].toFixed(0)+'% vs +'+v[0].toFixed(0)+'%','actual growth 2019–26, top vs bottom fifth of the forecast'],
  [Math.round(big*100)+'%','of differences between towns of 50,000+ predicted out of sample'],
@@ -330,8 +331,9 @@ let h='<div class="sl h"><span>#</span><span>Place</span><span>Forecast growth, 
 S.forEach(s=>{if(s.tier!==last){h+=`<div class="tierrow">${esc(s.tier)}</div>`;last=s.tier}
  const c=(ok,l)=>`<span class="${ok?'y':'x'}">${l}</span>`;
  const note=`Median school ${fmt(s.cps)} candidates · first-time pass ${P0(s.pass1)} · ${s.reg} approved schools (model expects ${s.reg_exp.toFixed(0)}) · income €${fmt(s.wmed)}`;
- h+=`<div class="sl"><span class="no">${s.final}</span><span class="pl"><b>${esc(s.name)}</b><span>${esc(s.dep)} · forecast rank ${s.rank} of ${D.n_units}</span></span>
- <span><div class="gbar"><i style="width:${(100*s.forecast_pct/gmax).toFixed(1)}%"></i></div><div class="gv">+${s.forecast_pct.toFixed(0)}% · worst rank ${s.worst}</div></span>
+ const btxt=s.b90>30?`#${s.b10}–30+`:`#${s.b10}–${s.b90}`;
+ h+=`<div class="sl"><span class="no">${s.final}</span><span class="pl"><b>${esc(s.name)}</b><span>${esc(s.dep)} · forecast rank ${s.rank} of ${D.n_units} · 80% shortlist ${btxt}</span></span>
+ <span><div class="gbar"><i style="width:${(100*s.forecast_pct/gmax).toFixed(1)}%"></i></div><div class="gv">+${s.forecast_pct.toFixed(0)}% · worst variant ${s.worst}</div></span>
  <span class="ck ckc">${c(s.c_stable,'Stable')}${c(s.c_demand,'Demand')}${c(s.c_weak,'Beatable')}</span>
  <span class="note nt">${esc(note)}${s.watch?` <em>${esc(s.watch[0].toUpperCase()+s.watch.slice(1))}.</em>`:''}</span></div>`});
 $('short').innerHTML=h;
@@ -362,7 +364,7 @@ $('form').innerHTML=D.surv.form.map(([s,m,n])=>bar(s?'Sole traders':'Companies',
 $('dose').innerHTML=D.surv.dose.map(([b,m,n])=>bar(b+' within 1 km',m,n)).join('');
 // ranking
 const sg=x=>(x>0?'+':'')+x.toFixed(0)+'%';
-$('units').querySelector('tbody').innerHTML=D.units.slice(0,30).map(u=>`<tr><td class="n">${u.rank}</td><td>${esc(u.name)} <span class="small">${esc(u.dep)}</span></td><td class="n"><b>${sg(u.forecast_pct)}</b></td><td class="n">${u.best}–${u.worst}</td><td class="n">${u.reg} <span class="small">(${u.reg_exp.toFixed(0)})</span></td><td class="n hide-s">${u.per10k_all.toFixed(1)}</td><td class="n">${fmt(u.cps)}</td><td class="n">${P0(u.pass1)}</td><td class="n hide-s">${sg(u.g2326)}</td></tr>`).join('');
+$('units').querySelector('tbody').innerHTML=D.units.slice(0,30).map(u=>`<tr><td class="n">${u.rank}</td><td>${esc(u.name)} <span class="small">${esc(u.dep)}</span></td><td class="n"><b>${sg(u.forecast_pct)}</b></td><td class="n">${u.best}–${u.worst}</td><td class="n">${u.b10}–${u.b90}</td><td class="n">${u.reg} <span class="small">(${u.reg_exp.toFixed(0)})</span></td><td class="n hide-s">${u.per10k_all.toFixed(1)}</td><td class="n">${fmt(u.cps)}</td><td class="n">${P0(u.pass1)}</td><td class="n hide-s">${sg(u.g2326)}</td></tr>`).join('');
 $('smallL').textContent='Not ranked (fewer than 10 establishments): '+D.small.map(s=>s.name).join(', ')+'. At the bottom of the ranking: '+D.units.slice(-5).map(u=>u.name).join(', ')+'.';
 $('arrs').innerHTML=Object.entries(D.arr).map(([c,a])=>`<div><h3>${esc(c)}</h3><table><thead><tr><th>Arrondissement</th><th class="n">Rank</th><th class="n">Forecast</th><th class="n">Approved</th><th class="n">Pass</th></tr></thead><tbody>${a.map(x=>`<tr><td>${esc(x.name)}</td><td class="n">${x.rank}</td><td class="n">${sg(x.forecast_pct)}</td><td class="n">${x.reg}</td><td class="n">${P0(x.pass1)}</td></tr>`).join('')}</tbody></table></div>`).join('');
 const effs=(id,E)=>{const mx=Math.max(...E.map(e=>Math.abs(e.e)));$(id).innerHTML=E.map(e=>{const w=50*Math.abs(e.e)/mx,l=e.e<0?50-w:50;return `<div class="row"><span>${esc(e.v)}${e.new?'<span class="tag">new</span>':''}</span><div class="track"><div class="z"></div><div class="bar" style="left:${l.toFixed(1)}%;width:${w.toFixed(1)}%;background:${e.e<0?'var(--neg)':'var(--gold)'}"></div></div><span class="val">${e.e>0?'+':''}${e.e.toFixed(0)}%</span></div>`}).join('')};
