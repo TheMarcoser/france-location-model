@@ -136,8 +136,8 @@ python3 survival/score_address.py --demo
 python3 pipeline/model_v2.py
 python3 pipeline/br_v2.py
 python3 analysis/rank_arr_fix.py
+python3 analysis/backtest_hair_pre2019.py   # writes room_pit2019.parquet, read by rank_v2.py
 python3 analysis/rank_v2.py
-python3 analysis/backtest_hair_pre2019.py
 python3 analysis/update_site_v2.py
 # Note: analysis/edit_v2_plain.py patches pre-patch site/index.html (commit b7721f8) once:
 #   git show b7721f8:site/index.html > site/index.html && python3 analysis/edit_v2_plain.py

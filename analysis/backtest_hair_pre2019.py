@@ -211,6 +211,12 @@ def main() -> None:
     with open(OUT_JSON, "w") as f:
         json.dump(out, f, indent=2)
 
+    # Per-market strictly pre-2019 "room" (log expected/actual 2019 shop density), used by
+    # analysis/rank_v2.py so the page's ranking backtest no longer relies on the 2026-fitted model.
+    m141[["com", "room_pit2019_slow_demo", "room_pit2019_no_census23", "room_leaky_2026fit"]].to_parquet(
+        os.path.join(REPO, "data/derived/analysis/room_pit2019.parquet"), index=False
+    )
+
     print(f"Density LODO R2 (2,198 towns): 2019+slow_demo={r2_a}, 2019+no_census23={r2_b}, 2026_ref={r2_26}")
     print("\n=== STRICTLY PRE-2019 HAIR BACKTEST (141 markets, 2019->2024 net growth & 2019-21 econ survival) ===")
     for k, v in strategies.items():

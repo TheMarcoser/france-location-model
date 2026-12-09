@@ -255,7 +255,14 @@ def run_historical_backtest(
     bt["pre_close5_eb"], _, _ = eb_shrink_rate(bt["cl_pre"], bt["st14"].clip(lower=1))
     bt["pre_net5_eb"], _, _ = eb_shrink_rate(bt["op_pre"] - bt["cl_pre"], bt["st14"].clip(lower=1))
     bt["pre_hand_eb"], _, _ = eb_shrink_proportion(bt["k_hand_pre"], bt["n_ex_pre"])
-    bt["pre_gap_shops"] = (bt["nb_oos_shops"] - bt["st19"]) / bt["st19"].clip(lower=1) * 100.0
+    # "Room" strictly as of 2019: % more shops expected than the 1 Jan 2019 stock, from a LODO density
+    # model fitted on 2019 counts (analysis/backtest_hair_pre2019.py, run first). Income and age shares
+    # are 2023 figures (no older vintage in data/raw); they move slowly. ROOM_SPEC picks the variant.
+    rp = pd.read_parquet(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                      "data/derived/analysis/room_pit2019.parquet"))
+    rp["com"] = rp["com"].astype(str)
+    room = rp.set_index("com")[os.environ.get("ROOM_SPEC", "room_pit2019_slow_demo")]
+    bt["pre_gap_shops"] = (np.exp(bt.index.to_series().map(room)) - 1.0) * 100.0
     bt["pre_men_per10k_y"] = bt["men19"] / (bt["pop"] * bt["young"] / 100.0) * 1e4
 
     # Construct STRICTLY PRE-2019 Legacy-v1 score (25% room, 25% strict survival/close, 20% inc, 15% young, 10% g, 5% net)
@@ -283,7 +290,6 @@ def run_historical_backtest(
     head_pre = 0.6 * z_clip(bt["pre_gap_shops"], 1) + 0.4 * z_clip(bt["pre_men_per10k_y"], -1)
     bt["score_v2_pre"] = 0.50 * viab_pre + 0.35 * dem_pre + 0.15 * head_pre
     bt["score_room_only_pre"] = z_clip(bt["pre_gap_shops"], 1)
-    # Caveat: pre_gap_shops compares the 2019 stock with an expectation from a model fitted on May 2026 counts.
     bt["score_past_surv_only"] = viab_pre
     bt["score_past_net_only"] = z_clip(bt["pre_net5_eb"], 1)
 
