@@ -1,0 +1,31 @@
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [staging]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest
+      - name: Tests (leak detector, stock identities, folds, lab columns)
+        run: |
+          if [ -d tests ]; then pytest -q tests; else echo "no tests/ yet"; fi
+      - name: Page numbers match their source data
+        run: |
+          if [ -f tools/check_page_numbers.py ]; then python tools/check_page_numbers.py; else echo "check_page_numbers.py not written yet"; fi
+      - name: No file over 100 MB
+        run: |
+          big=$(find . -path ./.git -prune -o -type f -size +100M -print)
+          if [ -n "$big" ]; then echo "$big"; exit 1; fi
+      - name: No AI provider names in client-facing files
+        run: |
+          if grep -rniE "gemini|openai|chatgpt|anthropic|claude|antigravity|gpt-[0-9]" site/index.html site_beauty/index.html site_driving/index.html social/posts/legendes.md; then exit 1; fi

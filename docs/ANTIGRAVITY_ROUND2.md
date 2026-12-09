@@ -31,9 +31,11 @@ Your previous round was audited by re-running every script.
 
 ## 2. Hard rules
 
-1. **Branch.** Start from `origin/claude/dreamy-hamilton-a7fm50`, which is the current integrated state of all three studies. Create `review/round2` from it. Commit and push only to `review/round2`.
-   - Never push to `main` or to `claude/dreamy-hamilton-a7fm50`: they deploy the live sites.
-   - Run `git fetch` first and confirm that HEAD contains commit `9583090` or later.
+1. **Branches.** Start from `origin/claude/dreamy-hamilton-a7fm50`, which is the current integrated state of all three studies. Run `git fetch` first and confirm that HEAD contains commit `9583090` or later.
+   - Work and commit on `review/round2`.
+   - When a mission passes its gate, merge `review/round2` into `staging` and push `staging`. Vercel builds a preview link for each push; list those links.
+   - When all missions you completed have passed, open a pull request from `staging` into `main`. Use `gh api` or the GitHub web page, and put the summary of `ROUND2.md` and `CLIENT_CHANGES.md` in the description. The pull request must pass the `checks` workflow.
+   - **Never merge into `main` and never push to `main` or `claude/dreamy-hamilton-a7fm50`.** Those deploy the live sites. A person merges the pull request after an independent audit.
 2. **Rebuild sites only through scripts.** Never hand-edit `site*/index.html`, `data.json` or `lab.json`. If a page needs new text, write or extend an export/edit script.
 3. **Client-facing text:**
    - plain English
@@ -93,7 +95,7 @@ Fields to check explicitly:
 - `sexeUniteLegale` (unknown "U" is twice as common among closed units)
 - `activitePrincipaleRegistreMetiersEtablissement` (beauty uses it for shop vs home; is it fixed at registration or updated?)
 
-Add the detector as a pytest so it runs on every future study.
+Add the detector as a pytest under `tests/`, so the `checks` workflow runs it on every pull request.
 
 **Gate:** a table of every snapshot field × study × use, each with a verdict. Every real leak is fixed and propagated through Mission 3.
 
@@ -116,7 +118,7 @@ For every fix in Missions 1–2, and for anything else you change:
 
 Rewrite stale hand-written texts with correct numbers. Keep researched facts and their sources. Do not invent new local facts: if a new place enters a top 10, mark its profile as needing research rather than filling it with guesses.
 
-**Gate:** a script `tools/check_page_numbers.py` that extracts every number from each `data.json` and checks it against its derived source. It must pass for all three sites.
+**Gate:** a script `tools/check_page_numbers.py` (it exits non-zero on any mismatch; the `checks` workflow runs it) that extracts every number from each `data.json` and checks it against its derived source. It must pass for all three sites.
 
 ### Mission 4: finish the hair study properly
 - **Backtest "room":** it currently compares 2019 counts with a model fitted on May 2026 counts. Refit the density model on data knowable in 2019 (SIRENE stock at 1 Jan 2019; the census vintage closest to 2019 that INSEE publishes) and re-run the backtest. If you cannot get the older census, say so and test with only slow-moving variables.
@@ -191,6 +193,6 @@ Push `review/round2` and list:
 - the commits, one line each with the metric effect
 - the commands to reproduce each study from a clean clone
 
-Do not merge anything. The work will be re-run and audited before it goes live.
+Merge into `staging` only, and open the pull request `staging` → `main` without merging it. The work will be re-run and audited before it goes live.
 
 **If time is short:** do Missions 0–3 completely rather than all missions partly. A traced, propagated fix is worth more than five new models.
