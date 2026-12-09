@@ -56,14 +56,21 @@ micro={'auc':{k:sm_[k]['auc_logit'] for k in ['business type only','+ town featu
        'town_deciles':bt['outcomes']['surv3']['deciles_gap_low_to_high'],'dose':sm_['surv3_by_beauty_within_300m'],'n_test':sm_['n_test'],'n_train':sm_['n_train']}
 import pandas as pd
 U=pd.read_json(f'{d}/rank_units.json',dtype={'unit':str})
-units=U.head(30)[['rank','ville','dep','pop','b26','per10k','forecast_pct','best','worst','wmed','g2326']].round(1).to_dict('records')
+rb_boot=json.load(open(f'{R}/data/derived/rank_bootstrap.json'))['beauty']
+b_by_id=rb_boot['by_id']; b_by_nm=rb_boot['by_name']
+U['b10']=U['unit'].map(lambda x:b_by_id[x]['boot_p10'])
+U['b90']=U['unit'].map(lambda x:b_by_id[x]['boot_p90'])
+units=U.head(30)[['rank','ville','dep','pop','b26','per10k','forecast_pct','best','worst','b10','b90','wmed','g2326']].round(1).to_dict('records')
 arr={}
 for city,p in [('Paris','751'),('Lyon','6938'),('Marseille','132')]:
     a=U[U.unit.str.startswith(p)&(U.unit.str.len()==5)].sort_values('rank').head(4)
     arr[city]=a[['ville','rank','forecast_pct','per10k','wmed']].round(1).to_dict('records')
 S=pd.read_json(f'{d}/shortlist.json')
-short=S[['final','tier','ville','dep','rank','worst','forecast_pct','per10k','b26','wmed','c_stable','c_income','c_catalyst','field_note','watch','surv']].round(1).to_dict('records')
-out.update({'val':val,'base':base,'micro':micro,'units':units,'arr':arr,'short':short,'n_units':int(len(U)),'allrank':dict(zip(U.ville,U['rank'].astype(int)))})
+S['b10']=S['ville'].map(lambda x:b_by_nm[x]['boot_p10'])
+S['b90']=S['ville'].map(lambda x:b_by_nm[x]['boot_p90'])
+short=S[['final','tier','ville','dep','rank','worst','b10','b90','forecast_pct','per10k','b26','wmed','c_stable','c_income','c_catalyst','field_note','watch','surv']].round(1).to_dict('records')
+boot_meta={'n_boot':200,'top10_in_top20':rb_boot['n_top10_stay_top20_in_80pct'],'med_width_top30':rb_boot['median_80pct_width_top30']}
+out.update({'val':val,'base':base,'micro':micro,'units':units,'arr':arr,'short':short,'boot':boot_meta,'n_units':int(len(U)),'allrank':dict(zip(U.ville,U['rank'].astype(int)))})
 t=open(f'{R}/site_beauty/template.html').read(); open(f'{R}/site_beauty/index.html','w').write(t.replace('__DATA__',json.dumps(out,ensure_ascii=False)))
 json.dump(out,open(f'{R}/site_beauty/data.json','w'),ensure_ascii=False)
 print('v2 ok',len(short),len(units))

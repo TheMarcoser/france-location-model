@@ -312,6 +312,52 @@ def check_driving(ck: Checker) -> None:
     ck.eq("driving.lab.row_count", len(lab["rows"]), 2198)
 
 
+def check_bootstrap_intervals(ck: Checker) -> None:
+    bp = os.path.join(REPO, "data/derived/rank_bootstrap.json")
+    ck.ok("bootstrap.artifact_exists", os.path.exists(bp))
+    if not os.path.exists(bp):
+        return
+    rb = json.load(open(bp, encoding="utf-8"))
+
+    # Hair: site/data.json -> rank[*].boot_p10/boot_p90 + v2.rank_bootstrap
+    hair_page = json.load(open(os.path.join(REPO, "site/data.json"), encoding="utf-8"))
+    hb = rb["hair"]["by_id"]
+    ck.eq(
+        "hair.boot.top10_stay_top20",
+        hair_page["v2"]["rank_bootstrap"]["n_top10_stay_top20_in_80pct"],
+        rb["hair"]["n_top10_stay_top20_in_80pct"],
+    )
+    for i, r in enumerate(hair_page["rank"][:30]):
+        b = hb[str(r["c"])]
+        ck.eq(f"hair.rank[{i}].boot_p10", r["boot_p10"], b["boot_p10"])
+        ck.eq(f"hair.rank[{i}].boot_p90", r["boot_p90"], b["boot_p90"])
+        ck.ok(f"hair.rank[{i}].boot_ordered", r["boot_p10"] <= r["boot_p90"])
+
+    # Beauty: site_beauty/data.json -> units[*].b10/b90 + boot.top10_in_top20
+    beauty_page = json.load(open(os.path.join(REPO, "site_beauty/data.json"), encoding="utf-8"))
+    bb = rb["beauty"]["by_name"]
+    ck.eq("beauty.boot.top10_stay_top20", beauty_page["boot"]["top10_in_top20"], rb["beauty"]["n_top10_stay_top20_in_80pct"])
+    for i, u in enumerate(beauty_page["units"]):
+        b = bb[u["ville"]]
+        ck.eq(f"beauty.units[{i}].b10", u["b10"], b["boot_p10"])
+        ck.eq(f"beauty.units[{i}].b90", u["b90"], b["boot_p90"])
+
+    # Driving: site_driving/data.json -> units[*].b10/b90 + short[*].b10/b90 + boot
+    dr_page = json.load(open(os.path.join(REPO, "site_driving/data.json"), encoding="utf-8"))
+    dr_rk = rb["driving_rank"]["by_id"]
+    dr_sh = rb["driving_shortlist"]["by_id"]
+    ck.eq("driving.boot.rank_top10_stay_top20", dr_page["boot"]["rank_top10_in_top20"], rb["driving_rank"]["n_top10_stay_top20_in_80pct"])
+    ck.eq("driving.boot.short_top10_stay_top20", dr_page["boot"]["short_top10_in_top20"], rb["driving_shortlist"]["n_top10_stay_top20_in_80pct"])
+    for i, u in enumerate(dr_page["units"][:30]):
+        b = dr_rk[str(u["com"])]
+        ck.eq(f"driving.units[{i}].b10", u["b10"], b["boot_p10"])
+        ck.eq(f"driving.units[{i}].b90", u["b90"], b["boot_p90"])
+    for i, s in enumerate(dr_page["short"]):
+        b = dr_sh[str(s["com"])]
+        ck.eq(f"driving.short[{i}].b10", s["b10"], b["shortlist_boot_p10"])
+        ck.eq(f"driving.short[{i}].b90", s["b90"], b["shortlist_boot_p90"])
+
+
 def check_client_text_hygiene(ck: Checker) -> None:
     for rel in ("site/index.html", "site_beauty/index.html", "site_driving/index.html", "social/posts/legendes.md"):
         txt = open(os.path.join(REPO, rel), encoding="utf-8").read()
@@ -324,6 +370,7 @@ def main() -> int:
     check_hair(ck)
     check_beauty(ck)
     check_driving(ck)
+    check_bootstrap_intervals(ck)
     check_client_text_hygiene(ck)
 
     if ck.errors:
