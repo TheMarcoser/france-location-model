@@ -7,18 +7,13 @@
   },
   {
    "set": "+ town",
-   "auc_logit": 0.634,
-   "auc_gb": 0.622
+   "auc_logit": 0.643,
+   "auc_gb": 0.628
   },
   {
    "set": "+ town + competitors within 1 km",
-   "auc_logit": 0.635,
-   "auc_gb": 0.623
-  },
-  {
-   "set": "+ candidates per school (register)",
-   "auc_logit": 0.636,
-   "auc_gb": 0.626
+   "auc_logit": 0.642,
+   "auc_gb": 0.629
   }
  ],
  "dose": [

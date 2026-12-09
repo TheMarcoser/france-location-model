@@ -97,12 +97,12 @@ def load_etab():
     # assumed to be salon (xA? first letter 'A') vs home/mobile (second letter 'B').
     # 9602AA/9602AB are documented in HISTORY.md; 9602BA/9602BB are assumed to follow the same pattern.
     d["reg_code"] = reg.where(reg.str.startswith("9602"), "")
-    # place: beauty uses register code only (NAF25 96.22Y does not split shop/home);
-    # hair uses NAF25 96.21G/H first, then register 9602AA/AB, as in analysis/gender.py
+    # place: strictly Craft Register codes (fixed at registration) for BOTH beauty (9602BA/BB)
+    # and hair (9602AA/AB). Never use NAF25 (96.21G/H) for survival/flows: it is filled for 100%
+    # of open but only ~5.7% of closed establishments (massive survivorship leak).
     n25 = d.activitePrincipaleNAF25Etablissement.fillna("")
     hair_place = np.select(
-        [n25.eq("96.21G"), n25.eq("96.21H"), reg.eq("9602AA"), reg.eq("9602AB")],
-        ["shop", "home", "shop", "home"], "unknown")
+        [reg.eq("9602AA"), reg.eq("9602AB")], ["shop", "home"], "unknown")
     beauty_place = np.select(
         [reg.eq("9602BA"), reg.eq("9602BB")], ["shop", "home"], "unknown")
     d["place"] = np.where(d.naf == "96.02A", hair_place, beauty_place)

@@ -191,7 +191,7 @@ nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);
 <section class="band" id="survival"><div class="wrap grid2">
 <div>
 <h2>What location cannot tell you: whether one salon survives</h2>
-<p>We tried to predict each new beauty business's 3-year survival. The model was trained on <span id="ntr"></span> openings from 2016–2018 and tested on <span id="nte"></span> from 2019–2021. The type of business explains a little: sole traders close more, real shops less. Adding town or street-level location adds nothing.</p>
+<p>We tried to predict each new beauty business's 3-year survival. The model was trained on <span id="ntr"></span> openings from 2016–2018 and tested on <span id="nte"></span> from 2019–2021. The type of business explains a little: sole traders close more, real shops less. Adding town features adds very little, and street-level location adds nothing.</p>
 <div class="scroll"><table id="auc"><thead><tr><th>Model</th><th class="n">AUC, regression</th><th class="n">AUC, boosted trees</th></tr></thead><tbody></tbody></table></div>
 <p class="small" style="margin-top:8px">AUC: 0.5 is a coin toss, 1.0 is perfect. Town-level 3-year survival by model room, from the least to the most room: <span id="tdec"></span>. Flat.</p>
 </div>

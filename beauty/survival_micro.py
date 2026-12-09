@@ -21,9 +21,12 @@ coh=B[(B.cr>='2016-01-01')&(B.cr<'2022-01-01')].copy()
 coh['s3']=(coh.cl.isna()|(coh.cl>=coh.cr+pd.DateOffset(years=3))).astype(int); coh['year']=coh.cr.dt.year
 rm=coh.activitePrincipaleRegistreMetiersEtablissement.fillna('')
 coh['shop']=(rm=='9602BA').astype(int); coh['home']=(rm=='9602BB').astype(int)
-nm=(coh.enseigne1Etablissement.fillna('')+' '+coh.denominationUsuelleEtablissement.fillna('')).str.lower()
+e1=coh.enseigne1Etablissement.fillna('').astype(str).replace('[ND]','')
+d1=coh.denominationUsuelleEtablissement.fillna('').astype(str).replace('[ND]','')
+nm=(e1+' '+d1).str.lower()
 coh['named']=(nm.str.strip()!='').astype(int); coh['nails']=nm.str.contains('ongle|nail|manucure').astype(int)
-ul=pd.concat([pd.read_parquet(f,columns=['siren','categorieJuridiqueUniteLegale']) for f in sorted(glob.glob(f'{R}/data/raw/sirene/unites_legales/*.parquet'))])
+sirens=set(coh.siret.str[:9].unique())
+ul=pd.concat([u[u.siren.isin(sirens)] for u in (pd.read_parquet(f,columns=['siren','categorieJuridiqueUniteLegale']) for f in sorted(glob.glob(f'{R}/data/raw/sirene/unites_legales/*.parquet')))])
 ul=ul.drop_duplicates('siren').set_index('siren').categorieJuridiqueUniteLegale
 coh['sole']=(coh.siret.str[:9].map(ul)==1000).astype(int)
 # micro-location: competitors open at 1 Jan of the opening year (point in time)
@@ -35,23 +38,26 @@ for yr in range(2016,2022):
     m=(coh.year==yr)&coh.hasxy; P=coh.loc[m,['x','y']].values
     coh.loc[m,'b300']=near(B,yr,P,300); coh.loc[m,'b1k']=near(B,yr,P,1000); coh.loc[m,'h300']=near(H,yr,P,300)
 c,t=load(minpop=0)
-T=t.set_index('com')[STATIC+['ld_b2019','ret2019','food2019']]
-coh=coh.join(T,on='com'); coh['town_gap']=np.nan
-bt=pd.read_parquet(f'{R}/data/derived/beauty/backtest_towns.parquet').set_index('com'); coh['town_gap']=coh.com.map(bt.gap19)
-coh['small_town']=coh.town_gap.isna().astype(int); coh['town_gap']=coh.town_gap.fillna(0)
+# Point-in-time town stocks: 2016 stocks for 2016-18 train, 2019 stocks for 2019-21 test (no 2019 lookahead on 2016-18!)
+T=t.set_index('com')[STATIC+['ld_b2016','ret2016','food2016','ld_b2019','ret2019','food2019']]
+coh=coh.join(T,on='com')
+is_tr_yr=coh.year<=2018
+coh['ld_b_pit']=np.where(is_tr_yr,coh['ld_b2016'],coh['ld_b2019'])
+coh['ret_pit']=np.where(is_tr_yr,coh['ret2016'],coh['ret2019'])
+coh['food_pit']=np.where(is_tr_yr,coh['food2016'],coh['food2019'])
 for k in ['b300','b1k','h300']: coh[k+'_l']=np.log1p(coh[k].fillna(0))
-coh['noxy']=(~coh.hasxy).astype(int)
 base=['shop','home','sole','named','nails']  # no geocoding flag: BAN coordinates were refreshed mostly for active units (survivor leakage)
-town=STATIC+['ld_b2019','ret2019','food2019','town_gap','small_town']
+town=STATIC+['ld_b_pit','ret_pit','food_pit']
 micro=['b300_l','b1k_l','h300_l']
-coh[town]=coh[town].fillna(coh[town].median())
 coh=coh[coh.hasxy].copy()  # evaluate on geocoded salons only, so missing coordinates cannot act as a survival signal
-tr=coh[coh.year<=2018]; te=coh[coh.year>=2019]
+tr=coh[coh.year<=2018].copy(); te=coh[coh.year>=2019].copy()
+# Fit median imputation strictly on train (no train/test leakage)
+med=tr[town].median(); tr[town]=tr[town].fillna(med); te[town]=te[town].fillna(med)
 out={'n_train':len(tr),'n_test':len(te),'surv3_train':round(tr.s3.mean(),3),'surv3_test':round(te.s3.mean(),3)}
 for nm_,cols in [('business type only',base),('+ town features',base+town),('+ micro-location',base+town+micro),('micro-location only',micro)]:
     lr=LogisticRegression(max_iter=3000,C=1.0); Xtr=(tr[cols]-tr[cols].mean())/tr[cols].std().replace(0,1); Xte=(te[cols]-tr[cols].mean())/tr[cols].std().replace(0,1)
     lr.fit(Xtr,tr.s3); a=roc_auc_score(te.s3,lr.predict_proba(Xte)[:,1])
-    gb=HistGradientBoostingClassifier(max_iter=300,learning_rate=0.05,max_leaf_nodes=31).fit(tr[cols],tr.s3); g=roc_auc_score(te.s3,gb.predict_proba(te[cols])[:,1])
+    gb=HistGradientBoostingClassifier(max_iter=300,learning_rate=0.05,max_leaf_nodes=31,random_state=0).fit(tr[cols],tr.s3); g=roc_auc_score(te.s3,gb.predict_proba(te[cols])[:,1])
     out[nm_]={'auc_logit':round(a,3),'auc_boosting':round(g,3)}
     if nm_=='+ micro-location':
         out['logit_coefs_per_sd']=dict(zip(cols,[round(float(v),3) for v in lr.coef_[0]]))

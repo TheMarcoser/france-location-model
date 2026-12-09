@@ -15,21 +15,29 @@ k=u[(u.y>=2013)&(u.y<=2022)].copy()
 def comp(r,rad):
     if np.isnan(r.x): return np.nan
     i=tree.query_ball_point([r.x,r.yy],rad); h=g.iloc[i]; return int(((h.cr<r.cr)&(h.cl.isna()|(h.cl>=r.cr))).sum())
+k=k[k.x.notna()].copy()  # geocoded openings only: a has-coordinates flag leaks survival (BAN refresh favoured active units)
+# Exact point-in-time town stock at each opening date (replaces 2019 snapshot look-ahead on 2013-2018 train)
+by_com={c:g[['cr','cl']] for c,g in u.groupby('com')}
+def town_stock_pit(r):
+    h=by_com.get(r.com)
+    if h is None: return 0
+    return int(((h.cr<r.cr)&(h.cl.isna()|(h.cl>=r.cr))).sum())
+k['a_pit']=[town_stock_pit(r) for r in k.itertuples()]
 k['comp1k']=[comp(r,1000) for r in k.itertuples()]
-k['comp1k_c']=k.comp1k.fillna(k.comp1k.median())
 t=load(0).set_index('com')
 T=['lpop','sh1519','unemp','students15','sh_nocar','transit','lmed','sh_imm','ld_pole50k','lycees','stations']
-k=k.join(t[T+['pop','a_2019','cand','reg']],on='com',how='inner')
-k['ld_town']=np.log((k.a_2019+.5)/k['pop']*1000); k['cps']=np.log1p(k.cand/k.reg.clip(lower=1))
-k=k[k.x.notna()].copy()  # geocoded openings only: a has-coordinates flag leaks survival (BAN refresh favoured active units)
+k=k.join(t[T+['pop']],on='com',how='inner')
+k['ld_town']=np.log((k.a_pit+.5)/k['pop']*1000)
 tr=k.y<=2018; te=k.y>=2019
-S={'Type only (sole trader vs company)':['sole'],'+ town':['sole']+T+['ld_town'],'+ town + competitors within 1 km':['sole']+T+['ld_town','comp1k_c'],
-   '+ candidates per school (register)':['sole']+T+['ld_town','comp1k_c','cps']}
+# Excluded '+ candidates per school (register)': register_schools.parquet is a 2026 survivor snapshot (look-ahead leak).
+S={'Type only (sole trader vs company)':['sole'],'+ town':['sole']+T+['ld_town'],'+ town + competitors within 1 km':['sole']+T+['ld_town','comp1k']}
 res=[]
 for nm,cols in S.items():
-    X=k[cols].fillna(k[cols].median()); s=StandardScaler().fit(X[tr])
-    lg=LogisticRegression(max_iter=2000).fit(s.transform(X[tr]),k.s3[tr]); a1=roc_auc_score(k.s3[te],lg.predict_proba(s.transform(X[te]))[:,1])
-    gb=HistGradientBoostingClassifier(max_iter=200,learning_rate=0.05,max_leaf_nodes=15,random_state=0).fit(X[tr],k.s3[tr]); a2=roc_auc_score(k.s3[te],gb.predict_proba(X[te])[:,1])
+    Xtr=k.loc[tr,cols].copy(); Xte=k.loc[te,cols].copy()
+    med=Xtr.median(); Xtr=Xtr.fillna(med); Xte=Xte.fillna(med)
+    s=StandardScaler().fit(Xtr)
+    lg=LogisticRegression(max_iter=2000).fit(s.transform(Xtr),k.s3[tr]); a1=roc_auc_score(k.s3[te],lg.predict_proba(s.transform(Xte))[:,1])
+    gb=HistGradientBoostingClassifier(max_iter=200,learning_rate=0.05,max_leaf_nodes=15,random_state=0).fit(Xtr,k.s3[tr]); a2=roc_auc_score(k.s3[te],gb.predict_proba(Xte)[:,1])
     res.append({'set':nm,'auc_logit':round(a1,3),'auc_gb':round(a2,3)}); print(res[-1])
 k['cb']=pd.cut(k.comp1k,[-1,0,2,5,10,1e9],labels=['0','1–2','3–5','6–10','11+'])
 dose=k.groupby('cb').s3.agg(['mean','size']).reset_index().values.tolist()
