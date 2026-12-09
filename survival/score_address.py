@@ -20,7 +20,6 @@ import argparse
 import glob
 import json
 import os
-import pickle
 
 import numpy as np
 import pandas as pd
@@ -33,7 +32,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SURV_DIR = os.path.join(REPO, "data", "derived", "survival")
 MODEL_DIR = os.path.join(REPO, "data", "derived", "model")
 ETAB_DIR = os.path.join(REPO, "data", "raw", "sirene", "etablissements")
-ARTIFACT_PATH = os.path.join(SURV_DIR, "scorer_artifacts.pkl")
+PARAMS_PATH = os.path.join(SURV_DIR, "scorer_params.json")
+HS_PTS_PATH = os.path.join(SURV_DIR, "scorer_hs_points.parquet")
 
 # Core parsimonious, full-rank, leak-free feature set for production scoring
 SCORER_FIRM_COLS = [
@@ -55,11 +55,25 @@ SCORER_LOC_COLS = [
 ]
 
 
+def _load_96_arrays(snap_d: int) -> dict:
+    univ = pd.read_parquet(os.path.join(SURV_DIR, "universe_9602A.parquet"))
+    act_96 = univ[univ["has_coords"] & (univ["cre_d"] < snap_d) & (univ["clo_d"] > snap_d)].copy()
+    rec_96 = univ[univ["has_coords"] & ((univ["cre_d"] >= snap_d - 730) | (univ["closed_clean"] & (univ["clo_d"] >= snap_d - 730)))].copy()
+    return {
+        "act_96_xy": act_96[["x_m", "y_m"]].values.astype(np.float32),
+        "act_96_cre_d": act_96["cre_d"].values.astype(np.int64),
+        "act_96_is_men": (act_96["clientele"].values == "men"),
+        "rec_96_xy": rec_96[["x_m", "y_m"]].values.astype(np.float32),
+        "rec_96_cre_d": rec_96["cre_d"].values.astype(np.int64),
+        "rec_96_clo_d": rec_96["clo_d"].values.astype(np.int64),
+        "rec_96_closed": rec_96["closed_clean"].values.astype(bool),
+    }
+
+
 def fit_and_cache_artifacts() -> dict:
     """Fit full-sample (2012-2021) physical-salon Logit models with exact Prentice-Pyke
-    prior correction for geocoding selection, plus build May 2026 spatial lookup index."""
+    prior correction for geocoding selection, and save compact JSON + Parquet artifacts (no pickle)."""
     coh = pd.read_parquet(os.path.join(SURV_DIR, "cohort.parquet"))
-    # Physical salons: RM-classified salon (9602AA) OR incorporated company (SARL/SAS)
     phys_all = coh[(coh["place_rm"] == "salon") | (coh["is_company"] == 1)].copy()
     phys_all["is_sarl"] = (phys_all["legal_group"] == "sarl").astype(float)
     phys_all["is_sas_or_other"] = phys_all["legal_group"].isin(["sas", "other"]).astype(float)
@@ -70,8 +84,6 @@ def fit_and_cache_artifacts() -> dict:
     phys_all["comp_to_hs_ratio"] = phys_all["comp_to_hs_ratio"].clip(0.0, 2.0)
     phys_all["hist_fail3_rel"] = phys_all["hist_fail3_eb"] - phys_all.groupby("open_year")["hist_fail3_eb"].transform("mean")
 
-    # Compute exact Prentice-Pyke intercept offset for outcome-dependent geocoding selection:
-    # P(has_coords=1 | Y=1) vs P(has_coords=1 | Y=0)
     p_s_given_1 = float(phys_all.loc[phys_all["surv_3y_econ"] == 1, "has_coords"].mean())
     p_s_given_0 = float(phys_all.loc[phys_all["surv_3y_econ"] == 0, "has_coords"].mean())
     pp_offset_econ = float(np.log(p_s_given_1 / max(p_s_given_0, 1e-6)))
@@ -91,7 +103,6 @@ def fit_and_cache_artifacts() -> dict:
         medians[c] = m if np.isfinite(m) else 0.0
         geo[c] = geo[c].fillna(medians[c])
 
-    # Fit full model & location-only model on economic 3y survival
     X_full = sm.add_constant(geo[all_cols].astype(float), has_constant="add")
     f_econ = sm.Logit(geo["surv_3y_econ"].values, X_full).fit(disp=False, maxiter=200)
     f_strict = sm.Logit(geo["surv_3y_strict"].values, X_full).fit(disp=False, maxiter=200)
@@ -99,17 +110,16 @@ def fit_and_cache_artifacts() -> dict:
     X_loc = sm.add_constant(geo[SCORER_LOC_COLS].astype(float), has_constant="add")
     f_loc = sm.Logit(geo["surv_3y_econ"].values, X_loc).fit(disp=False, maxiter=200)
     loc_scores_ref = np.sort(np.asarray(X_loc.values @ f_loc.params.values))
+    # Compact 1,001-point empirical CDF quantile grid (reproduces exact percentile to ±0.05%)
+    loc_scores_grid = np.quantile(loc_scores_ref, np.linspace(0.0, 1.0, 1001)).tolist()
 
-    # Build May 2026 active 96.02A + high-street lookup cache (compact arrays)
     univ = pd.read_parquet(os.path.join(SURV_DIR, "universe_9602A.parquet"))
     snap = pd.Timestamp("2025-11-01")
     snap_d = int((snap - pd.Timestamp("1970-01-01")).days)
-    act_96 = univ[univ["has_coords"] & (univ["cre_d"] < snap_d) & (univ["clo_d"] > snap_d)].copy()
-    # Also recent 24m openings/closures for 96.02A
-    rec_96 = univ[univ["has_coords"] & ((univ["cre_d"] >= snap_d - 730) | (univ["closed_clean"] & (univ["clo_d"] >= snap_d - 730)))].copy()
 
-    # Load active retail (47.*), food (56.*), bakery (10.71C/D), beauty (96.02B) coordinates
+    # Save active high-street coordinates to compact parquet
     hs_pts = {}
+    hs_frames = []
     for key, pattern, filt_fn in [
         ("retail", "naf_47*.parquet", lambda a: a.str.startswith("47.")),
         ("pharma", "naf_47*.parquet", lambda a: a == "47.73Z"),
@@ -134,9 +144,11 @@ def fit_and_cache_artifacts() -> dict:
             ok = (x > 0) & (y > 0)
             xs.append(x[ok].astype(np.float32))
             ys.append(y[ok].astype(np.float32))
-        hs_pts[key] = np.column_stack([np.concatenate(xs), np.concatenate(ys)])
+        arr = np.column_stack([np.concatenate(xs), np.concatenate(ys)])
+        hs_pts[key] = arr
+        hs_frames.append(pd.DataFrame({"kind": key, "x_m": arr[:, 0], "y_m": arr[:, 1]}))
+    pd.concat(hs_frames, ignore_index=True).to_parquet(HS_PTS_PATH, index=False, compression="zstd")
 
-    # Commune-level latest historical failure rate & 3y stock growth (as of 2025-11-01)
     u_com = univ[~(univ["closed_clean"] & (univ["clo_d"] <= univ["cre_d"]))].copy()
     u_com["year"] = u_com["cre"].dt.year
     u_com["com"] = u_com["codeCommuneEtablissement"].astype(str)
@@ -144,57 +156,63 @@ def fit_and_cache_artifacts() -> dict:
     u_com["fail_3y"] = (u_com["closed_clean"] & (u_com["dur_y"] <= 3.0)).astype(int)
     sub_h = u_com[(u_com["year"] >= 2019) & (u_com["year"] <= 2022)].groupby("com")["fail_3y"].agg(["count", "sum"])
     p0_h = float(sub_h["sum"].sum() / max(sub_h["count"].sum(), 1))
-    hist_fail_rel_map = ((sub_h["sum"] + 120.0 * p0_h) / (sub_h["count"] + 120.0) - p0_h).to_dict()
+    hist_fail_rel_map = {str(k): round(float(v), 6) for k, v in ((sub_h["sum"] + 120.0 * p0_h) / (sub_h["count"] + 120.0) - p0_h).items()}
 
     d_now = snap_d
     d_3y = snap_d - int(3 * 365.25)
     st_now = u_com[(u_com["cre_d"] < d_now) & (u_com["clo_d"] > d_now)].groupby("com").size()
     st_3y = u_com[(u_com["cre_d"] < d_3y) & (u_com["clo_d"] > d_3y)].groupby("com").size()
     coms_u = st_now.index.union(st_3y.index)
-    hist_growth_map = ((st_now.reindex(coms_u).fillna(0) - st_3y.reindex(coms_u).fillna(0)) / (st_3y.reindex(coms_u).fillna(0) + 5.0)).to_dict()
+    hist_growth_map = {str(k): round(float(v), 6) for k, v in ((st_now.reindex(coms_u).fillna(0) - st_3y.reindex(coms_u).fillna(0)) / (st_3y.reindex(coms_u).fillna(0) + 5.0)).items()}
 
-    art = {
+    params_json = {
         "firm_cols": SCORER_FIRM_COLS,
         "loc_cols": SCORER_LOC_COLS,
         "all_cols": all_cols,
-        "params_econ": f_econ.params.to_dict(),
-        "params_strict": f_strict.params.to_dict(),
-        "params_loc": f_loc.params.to_dict(),
+        "params_econ": {k: float(v) for k, v in f_econ.params.to_dict().items()},
+        "params_strict": {k: float(v) for k, v in f_strict.params.to_dict().items()},
+        "params_loc": {k: float(v) for k, v in f_loc.params.to_dict().items()},
         "pp_offset_econ": pp_offset_econ,
         "pp_offset_strict": pp_offset_strict,
         "unfiltered_base_econ": float(phys_all["surv_3y_econ"].mean()),
         "unfiltered_base_strict": float(phys_all["surv_3y_strict"].mean()),
         "medians": medians,
         "med_age": med_age,
-        "loc_scores_ref": loc_scores_ref,
+        "loc_scores_ref": loc_scores_grid,
         "snap_d": snap_d,
-        "act_96_xy": act_96[["x_m", "y_m"]].values.astype(np.float32),
-        "act_96_cre_d": act_96["cre_d"].values.astype(np.int64),
-        "act_96_is_men": (act_96["clientele"].values == "men"),
-        "rec_96_xy": rec_96[["x_m", "y_m"]].values.astype(np.float32),
-        "rec_96_cre_d": rec_96["cre_d"].values.astype(np.int64),
-        "rec_96_clo_d": rec_96["clo_d"].values.astype(np.int64),
-        "rec_96_closed": rec_96["closed_clean"].values.astype(bool),
-        "hs_pts": hs_pts,
         "hist_fail_rel_map": hist_fail_rel_map,
         "hist_growth_map": hist_growth_map,
     }
-    with open(ARTIFACT_PATH, "wb") as f:
-        pickle.dump(art, f)
+    with open(PARAMS_PATH, "w", encoding="utf-8") as f:
+        json.dump(params_json, f, separators=(",", ":"))
     print(
-        f"Cached scorer artifacts to {ARTIFACT_PATH} ({os.path.getsize(ARTIFACT_PATH)/1e6:.1f} MB) | "
-        f"Prentice-Pyke offset econ={pp_offset_econ:.3f} (true base={art['unfiltered_base_econ']*100:.1f}%)"
+        f"Saved scorer artifacts (no pickle): {PARAMS_PATH} ({os.path.getsize(PARAMS_PATH)/1e3:.0f} KB), "
+        f"{HS_PTS_PATH} ({os.path.getsize(HS_PTS_PATH)/1e6:.1f} MB) | "
+        f"Prentice-Pyke offset econ={pp_offset_econ:.3f}"
     )
+    art = dict(params_json)
+    art["loc_scores_ref"] = np.asarray(params_json["loc_scores_ref"], dtype=float)
+    art["hs_pts"] = hs_pts
+    art.update(_load_96_arrays(snap_d))
+    return art
+
+
+def load_artifacts() -> dict:
+    with open(PARAMS_PATH, encoding="utf-8") as f:
+        art = json.load(f)
+    art["loc_scores_ref"] = np.asarray(art["loc_scores_ref"], dtype=float)
+    hs_df = pd.read_parquet(HS_PTS_PATH)
+    art["hs_pts"] = {k: grp[["x_m", "y_m"]].values.astype(np.float32) for k, grp in hs_df.groupby("kind")}
+    art.update(_load_96_arrays(art["snap_d"]))
     return art
 
 
 class AddressFeasibilityScorer:
     def __init__(self, rebuild: bool = False):
-        if rebuild or not os.path.exists(ARTIFACT_PATH):
+        if rebuild or not (os.path.exists(PARAMS_PATH) and os.path.exists(HS_PTS_PATH)):
             self.art = fit_and_cache_artifacts()
         else:
-            with open(ARTIFACT_PATH, "rb") as f:
-                self.art = pickle.load(f)
+            self.art = load_artifacts()
         self.t_wgs_to_l93 = Transformer.from_crs(4326, 2154, always_xy=True)
         self.tree_96 = cKDTree(self.art["act_96_xy"])
         self.tree_rec96 = cKDTree(self.art["rec_96_xy"])

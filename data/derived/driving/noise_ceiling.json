@@ -1,0 +1,32 @@
+{
+ "a_2026": {
+  "ceiling_towns": -0.071,
+  "ceiling_141": 0.712,
+  "sd_logdens_towns": 0.53,
+  "sd_logdens_141": 0.379
+ },
+ "c_2026": {
+  "ceiling_towns": -0.064,
+  "ceiling_141": 0.566,
+  "sd_logdens_towns": 0.622,
+  "sd_logdens_141": 0.407
+ },
+ "bpe": {
+  "ceiling_towns": -0.092,
+  "ceiling_141": 0.694,
+  "sd_logdens_towns": 0.581,
+  "sd_logdens_141": 0.459
+ },
+ "reg": {
+  "ceiling_towns": -0.228,
+  "ceiling_141": 0.421,
+  "sd_logdens_towns": 0.581,
+  "sd_logdens_141": 0.43
+ },
+ "cand": {
+  "ceiling_towns": -1.305,
+  "ceiling_141": 0.284,
+  "sd_logdens_towns": 1.736,
+  "sd_logdens_141": 0.75
+ }
+}

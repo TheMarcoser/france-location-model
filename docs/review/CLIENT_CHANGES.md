@@ -1,0 +1,94 @@
+# Client-Visible Changes Ledger (Round 2: Missions 0–3)
+
+**Date:** 2026-12-09  
+**Branch:** `review/round2` → `staging`  
+**Automated verification:** [`tools/check_page_numbers.py`](file:///home/antigravity/TheMarcoser/france-location-model/tools/check_page_numbers.py) (1,055 checks passing across all three sites)
+
+This document lists **every client-visible change** made across the three studies, organized by study, page section, and place, plus every hand-written text and social post audited for follow-through.
+
+---
+
+## 1. Beauty Salons (`site_beauty/index.html`, `site_beauty/data.json`, `site_beauty/lab.json`)
+
+### 1.1 Claims That Changed Meaning (High Client Impact)
+
+1. **Headline survival narrative reversed from "Fewer than 6 in 10 last 3 years" → "About 3 in 4 last 3 years — over 8 in 10 with a shop" (`#market`):**
+   - **Before:** Displayed raw SIRENE establishment-ID survival (`58.5%` at 3y / `43.1%` at 5y overall; `70.3%` / `56.5%` with a shop), counting residential moves of home-based estheticians (`28.9%` of closures) and same-address handovers (`4.1%` overall, `16.9%` of companies) as business failures.
+   - **After (BODACC-verified, `n = 794` RCS companies):** Economic survival excluding moves and same-address handovers (`56.5%` of company handovers backed by official court-published business sales, `4.9×` clean closures; moves have `4.0%` court liquidation vs `19.0%` for clean closures):
+     - **All new beauty businesses:** 3y `58.5% → 73.0%` (+14.5 pp); 5y `43.1% → 62.6%` (+19.5 pp).
+     - **With a shop (`9602BA`):** 3y `70.3% → 83.5%` (+13.2 pp); 5y `56.5% → 75.6%` (+19.1 pp).
+     - **Home or mobile (`9602BB`):** 3y `58.0% → 73.8%` (+15.8 pp); 5y `40.5% → 62.5%` (+22.0 pp).
+     - **Company:** 3y `76.7% → 87.6%` (+10.9 pp); 5y `63.8% → 79.7%` (+15.9 pp).
+     - **Sole trader:** 3y `54.9% → 70.1%` (+15.2 pp); 5y `39.0% → 59.1%` (+20.1 pp).
+   - **Transparency:** Footnote explicitly reports the raw address-ID survival (`60%` at 3y) alongside the economic definition.
+
+2. **Removed leaked "Employer" (`79.5%`) vs "No staff" (`56.0%`) survival rows (`#market` → `surv` table):**
+   - `caractereEmployeurEtablissement` is an end-of-life SIRENE snapshot (immortal-time leak: businesses that last longer have time to hire). Both rows were removed via [`beauty/export_page.py`](file:///home/antigravity/TheMarcoser/france-location-model/beauty/export_page.py).
+
+3. **Fixed NAF25 leak and upgraded Hair comparison columns (`a3`, `a5`) to apples-to-apples economic survival (`#market` → `surv` table):**
+   - **Before:** `analysis/beauty_extract.py` still used NAF25 (`96.21G`/`96.21H`, populated for 100% of open vs 5.7% of closed units) for the `96.02A` Hair comparison bars, inflating Hair home raw 5y survival by `+12.0 pp` (`61.2%` vs clean RM `49.2%`).
+   - **After (M1 RM-only + M2 economic survival):** Hair comparison bars now match Hair's own site methodology (`2012–2021` economic survival, RM-only): All `84.0%`/`76.5%`, With a shop `92.9%`/`87.5%`, Home `78.5%`/`68.9%`, Company `93.1%`/`87.8%`, Sole trader `78.8%`/`70.1%`.
+
+4. **Business-level survival prediction (`#survival` → `micro`):**
+   - Fixed 2019 stock look-ahead on 2016–18 train (`ld_b2019` spurious reverse-causal coef `+0.478 → +0.035`), stripped `[ND]` masks, fit medians on train only, seeded HGB (`random_state=0`), and switched to economic survival (`s3_econ`).
+   - **AUCs (logit / GB):** Business type only `0.571/0.576 → 0.600/0.597`; `+ town features` `0.573/0.572 → 0.601/0.597`; `+ micro-location` `0.571/0.572 → 0.601/0.597`.
+   - **300 m clustering dose-response:** `65% → 76%` (`0` to `11+` within 300 m) updated to **`79% → 89%`** (still strongly monotonic `+10.3 pp`). Bar width scale fixed to 100% max so `89%` does not overflow.
+   - **Town-level survival deciles by model room:** `68%, 64%, ..., 64%` updated to **`82%, 78%, ..., 76%`** (still flat, `ρ = −0.031`).
+
+### 1.2 Places & Rankings Changes (Beauty)
+
+- **Top-10 membership:** **ZERO places entered or left the top 10.** Exact same 10 markets: Aubervilliers, Champigny-sur-Marne, Pantin, Lyon 7e, Saint-Denis, Le Blanc-Mesnil, Lyon 4e, Roubaix, Marseille 3e, Lyon 5e.
+- **Within-top-10 reordering (clean-clone reproducibility fix in `beauty/final_rank.py`):**
+  - Pantin `#4 → #3` and Lyon 7e `#3 → #4` (`forecast_pct`: Pantin `56.5% → 56.7%`, Lyon 7e `59.8% → 59.4%`).
+  - Roubaix `#9 → #8`, Marseille 3e `#10 → #9`, Lyon 5e `#8 → #10` (`forecast_pct`: Roubaix `54.5% → 54.3%`, Marseille 3e `52.2% → 52.3%`, Lyon 5e `57.4% → 57.1%`).
+  - **Cause:** Fixing `beauty/final_rank.py` to compute `g2326` reproducibly and re-running the 5-variant ensemble (1/5 tree variant `HistGradientBoostingRegressor` shifted ~0.3–0.4% in forecast growth).
+- **Shortlist (20 field-checked places & tiers):** **ZERO tier changes and ZERO order changes.** The 6 Recommended places remain identical: **Champigny-sur-Marne, Lyon 7e, Saint-Nazaire, Aulnay-sous-Bois, Clichy, Créteil**. Each place's context `surv` metric rose by `+3` to `+16 pp` under economic survival (e.g., Champigny-sur-Marne `52.6% → 63.2%`, Lyon 7e `48.5% → 57.6%`, Saint-Nazaire `69.6% → 82.1%`).
+- **Hand-written field notes (`beauty/shortlist.py`):** Audited all 20 field notes — none contained hard-coded survival or ranking numbers that became stale.
+- **`site_beauty/lab.json`:** Regenerated via `beauty/export_lab.py` and verified all 58 required columns match `site_beauty/lab.js`.
+
+---
+
+## 2. Driving Schools (`site_driving/index.html`, `site_driving/data.json`, `site_driving/lab.json`)
+
+### 2.1 Claims That Changed Meaning (High Client Impact)
+
+1. **Headline KPI & legal-form survival (`facts.surv_c`, `facts.surv_s`, `surv.form`):**
+   - **Before:** **`88% vs 66%`** (`87.8%` companies vs `65.5%` sole traders), which suffered from TWO opposing errors: (a) BAN geocoding selection bias (it filtered `k[k.x.notna()]` BEFORE computing `form`, inflating raw company survival from `84.7% → 87.8%`), and (b) counting moves (`24.3%` of closures) and same-address handovers (`7.6%` overall, `9.8%` of companies) as failures.
+   - **After (unfiltered all mainland openings `n = 18,631`, economic survival, BODACC-verified `n = 783` RCS companies):** **`92% vs 76%`** (`91.7%` companies vs `75.6%` sole traders; unfiltered raw SIRET `84.7%` vs `64.9%`). Official BODACC court records confirm `55.5%` of company handovers are published business sales (`6.5×` clean closures) while moves show only `4.5%` liquidations (`6.9×` lower than clean closures).
+   - **Visual fix:** Bar track scale fixed from `/0.9` to `/1.0` so `92%` renders cleanly inside the track.
+
+2. **Business-level survival AUC table (`#survival` → `surv.auc`):**
+   - Removed the 4th row **`+ candidates per school (register)`** (`0.636` logit / `0.626` GB) — `register_schools.parquet` is a Dec 2026 survivor snapshot (look-ahead leak).
+   - Replaced 2019 stock look-ahead (`a_2019`) on 2013–18 train with exact day-level point-in-time town stock (`a_pit`), fit median imputation strictly on train, and evaluated economic survival (`s3_econ`):
+     - `Type only`: `0.634/0.634 → 0.655/0.655`
+     - `+ town`: `0.634/0.622 → 0.666/0.645`
+     - `+ town + competitors within 1 km`: `0.635/0.623 → 0.665/0.646`
+   - **Prose refined (`#survival`):** Updated from *"Being a company rather than a sole trader is the only signal. Neither the town nor nearby competitors add anything"* to *"Being a company rather than a sole trader is almost the whole signal: town features add at most a sliver (+0.01 in regression, worse in trees), and nearby competitors add nothing."*
+
+3. **1 km competitor dose-response (`#survival` → `surv.dose`):**
+   - Economic 3y survival by schools within 1 km shifted upward cleanly: `0`: `74.5% → 84.5%`; `1–2`: `79.5% → 88.5%`; `3–5`: `77.9% → 86.9%`; `6–10`: `77.9% → 87.3%`; `11+`: `80.0% → 88.0%`. Core takeaway ("isolated openings survive least often") unchanged.
+
+### 2.2 Places & Rankings Changes (Driving)
+
+- **Top 30 markets & Shortlist:** **ZERO places moved in or out**, and **ZERO tier changes.** Net stock growth forecasts (`ρ = 0.67`) and register density models (`R² = 0.345`) are unchanged.
+- **`site_driving/lab.json`:** Regenerated via `driving/export_lab.py` and verified all required columns match `site_driving/lab.js`.
+
+---
+
+## 3. Hairdressers & Barbershops (`site/index.html`, `site/data.json`, `social/posts/legendes.md`)
+
+- **Ranking, national stock (`67,205 → 68,386`), survival bars, and `v2` metrics:** Audited in Missions 0–3 — **ZERO stale numbers or leaks remaining.** (Commit `9583090` had already applied the NAF25 fix, consistent shop definition, and competing-risks split to Hair.)
+- **Defensive hygiene fix:** Stripped `"[ND]"` token from `has_enseigne` in [`survival/build_cohort.py`](file:///home/antigravity/TheMarcoser/france-location-model/survival/build_cohort.py#L150-L152) (zero impact on geocoded cohort where `[ND]` rate is `0.00%`).
+- **10 Hand-Written City Profiles (`site/data.json → cities`):** Audited line-by-line against `site/data.json → rank` (`Paris 15e`, `Rennes`, `Clamart`, `Villejuif`, `Paris 12e`, `Cergy`, `Villeneuve-d'Ascq`, `Strasbourg`, `Versailles`, `Paris 13e`) — every population, BPE salon count, expected count, gap %, 5-year shop growth, 3-year survival, 12-month closure rate, men's salon count, and median income matches `site/data.json → rank` (within integer rounding), and small-sample cohorts (`Clamart` `n=7`, `Villejuif` `n=4`) already carry explicit small-sample warnings.
+- **Social Posts (`social/posts/legendes.md`):** Audited every headline number (`95 049` salons, `1 salon pour 719 habitants`, `1 965 ouvertures, 1 449 fermetures`, `45 000 €` median resale, `30 000 €` Sarthe/Oise, `62 000 €` Val-de-Marne, `2 684` residents/salon in Grigny) — all verified against `site/data.json` and now guarded by [`tools/check_page_numbers.py`](file:///home/antigravity/TheMarcoser/france-location-model/tools/check_page_numbers.py).
+
+---
+
+## 4. Mission 5 — Département-Bootstrap 80% Rank Intervals (All Three Sites)
+
+Added through each site's export pipeline (`analysis/export_bootstrap_hair.py`, `beauty/export_page.py`, `driving/export_page.py`) from [`tools/rank_bootstrap.py`](file:///home/antigravity/TheMarcoser/france-location-model/tools/rank_bootstrap.py) (`B = 200` département resamples, full model + shrinkage + score refit) and verified by `tools/check_page_numbers.py`:
+
+- **Hair (`site/index.html`, `site/data.json`):** Added separate **`Data range (80%)`** column (`boot_p10–boot_p90`) next to **`Weight range`** (`rank_p10–rank_p90`, 3,000 random weightings) in `#rankT` and in all 10 `#top10` city profile tables, with plain-English prose distinguishing priority-weight uncertainty from regional-sampling uncertainty (**10 of 10** top-10 stay in the top 20 in ≥80% of resamples).
+- **Beauty (`site_beauty/index.html`, `site_beauty/data.json`):** Added separate **`80% range`** column (`b10–b90`) next to **`5 variants`** (`best–worst`) in `#ranking`, reporting **10 of 10** top-10 staying in the top 20 in ≥80% of resamples.
+- **Driving (`site_driving/index.html`, `site_driving/data.json`):** Added **`80% range`** column (`b10–b90`) next to **`5 variants`** in `#ranking`, AND added per-city **`80% shortlist #b10–b90`** intervals to every row in `#short`, explicitly disclosing that while **10 of 10** raw forecast leaders stay in the top 20 in ≥80% of resamples, **6 of 10** shortlist leaders stay in the shortlist top 20 because binary pass/fail cutoffs shift borderline places (notably `#4 Argenteuil`, `#3–30+`, Recommended in `67.5%` of resamples vs `84–95%` for `#1 Marseille 3e`, `#2 Ivry-sur-Seine`, `#3 Sarcelles`).
+

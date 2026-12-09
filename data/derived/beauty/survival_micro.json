@@ -1,0 +1,142 @@
+{
+ "n_train": 18854,
+ "n_test": 29729,
+ "surv3_train": 0.8,
+ "surv3_test": 0.811,
+ "surv3_train_strict": 0.658,
+ "surv3_test_strict": 0.686,
+ "definition": "economic (moves and same-address handovers excluded)",
+ "strict_comparison": {
+  "business type only": {
+   "auc_logit": 0.569,
+   "auc_boosting": 0.576
+  },
+  "+ town features": {
+   "auc_logit": 0.584,
+   "auc_boosting": 0.585
+  },
+  "+ micro-location": {
+   "auc_logit": 0.584,
+   "auc_boosting": 0.587
+  },
+  "micro-location only": {
+   "auc_logit": 0.523,
+   "auc_boosting": 0.519
+  }
+ },
+ "business type only": {
+  "auc_logit": 0.6,
+  "auc_boosting": 0.597
+ },
+ "+ town features": {
+  "auc_logit": 0.601,
+  "auc_boosting": 0.597
+ },
+ "+ micro-location": {
+  "auc_logit": 0.601,
+  "auc_boosting": 0.597
+ },
+ "logit_coefs_per_sd": {
+  "shop": 0.233,
+  "home": 0.079,
+  "sole": -0.712,
+  "named": 0.107,
+  "nails": -0.07,
+  "sh014": -0.012,
+  "sh1524": -0.016,
+  "sh65": -0.054,
+  "sh80": 0.056,
+  "sh_imm": -0.003,
+  "sh_nocar": -0.148,
+  "sh_sec": 0.006,
+  "ljpr": -0.042,
+  "ltour": 0.002,
+  "ld_pole50k": -0.04,
+  "is_top10": 0.043,
+  "cadres_10": -0.023,
+  "lpop": 0.041,
+  "physio": 0.019,
+  "women": -0.04,
+  "hyper": -0.06,
+  "clothes": 0.038,
+  "transit": 0.147,
+  "derm": -0.014,
+  "parttime": -0.008,
+  "ld_b_pit": 0.0,
+  "ret_pit": -0.043,
+  "food_pit": -0.018,
+  "b300_l": 0.049,
+  "b1k_l": -0.031,
+  "h300_l": 0.029
+ },
+ "test_surv_by_pred_decile": [
+  0.747,
+  0.766,
+  0.778,
+  0.778,
+  0.788,
+  0.779,
+  0.803,
+  0.82,
+  0.906,
+  0.948
+ ],
+ "micro-location only": {
+  "auc_logit": 0.544,
+  "auc_boosting": 0.535
+ },
+ "surv3_by_beauty_within_300m": [
+  [
+   "0",
+   "0.787",
+   "22174"
+  ],
+  [
+   "1-2",
+   "0.802",
+   "14142"
+  ],
+  [
+   "3-5",
+   "0.826",
+   "5957"
+  ],
+  [
+   "6-10",
+   "0.852",
+   "3273"
+  ],
+  [
+   "11+",
+   "0.89",
+   "3037"
+  ]
+ ],
+ "surv3_by_beauty_within_300m_strict": [
+  [
+   "0",
+   "0.659",
+   "22174"
+  ],
+  [
+   "1-2",
+   "0.663",
+   "14142"
+  ],
+  [
+   "3-5",
+   "0.69",
+   "5957"
+  ],
+  [
+   "6-10",
+   "0.72",
+   "3273"
+  ],
+  [
+   "11+",
+   "0.77",
+   "3037"
+  ]
+ ]
+}

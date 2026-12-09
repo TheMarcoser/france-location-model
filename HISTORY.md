@@ -45,6 +45,14 @@ Everything below happened while building the report (Nov–Dec 2026). Read it be
 - Client-facing material never names specific AI providers.
 - Fonts: DM Sans. Colours: #15161a background, #cdab4f gold, #f3ecdc cream, #e2cfa3 champagne.
 
+## Driving schools (NAF 85.53Z), Dec 2026
+- New pipeline in `driving/` (see `data/raw/driving/README.md` for the run order). Site in `site_driving/` (static: index.html + lab.json; deployed on Vercel at driving-schools-france.vercel.app).
+- Targets: SIRENE all / companies / sole traders, BPE 2025 A304, official register of approved schools (with first-attempt candidates and pass rates).
+- Model tournament (`model_tournament.csv`): 9 models × 5 variable sets × 5 targets, leave-one-département-out. Density is weakly predictable in small towns (integer counts), ~50% in towns of 50k+ and at city level. Blend OLS+GB / random forest win for density; ridge wins for growth.
+- Ranking uses the growth forecast of all establishments; markets with <10 establishments are not ranked (backtest rho rises from 0.58 to 0.62–0.67 without them).
+- Candidates per school uses the median school (one very large school inflated the Paris 13e mean).
+- Pierrefitte-sur-Seine merged into Saint-Denis on 1 Jan 2025: mapped 93059 -> 93066. The beauty panel does not remap it (14 driving / few beauty businesses; minor).
+
 ## v2 Mathematical & Econometric Overhaul (Dec 8, 2026)
 - **Three SIRENE survival leakage traps caught and fixed**:
   1. `activitePrincipaleNAF25Etablissement` (`96.21G`/`96.21H`) is populated for 99.98% of active establishments vs 5.98% of closed ones, causing +9.1 pp upward survivorship bias in legacy `place == 'home'` survival and 99.9% mortality in `unknown`. Fixed by using strictly time-of-registration Craft Register codes (`9602AA`/`9602AB`) + founding legal form (`categorieJuridiqueUniteLegale`).
@@ -56,3 +64,20 @@ Everything below happened while building the report (Nov–Dec 2026). Read it be
 - **Bresnahan–Reiss v2 (`pipeline/br_v2.py`)**: removed endogenous `lret`, estimated exact BR(1991) nonlinear profit MLE with free spatial decay weights ($\lambda_1=0.146, \lambda_2=0$), 450-rep i.i.d. + dep-clustered bootstrap CIs, dedicated men's barbershop thresholds (~7,477 residents / ~1,899 adult men), and non-isolated suburban thresholds (~1,200/salon, $\lambda_1=0$).
 - **Evidence-based ranking v2 (`analysis/rank_v2.py`)**: consistent physical-shop NB2 basis, clean competing-risks survival, DerSimonian–Laird Empirical Bayes shrinkage, strict pre-2019 historical backtest, fixed Lyon arrondissement naming bug (`69381`–`69389` → `Lyon 1er`–`9e`), and 31 sub-city postal sectors for Toulouse + 7 other largest non-PLM cities.
 
+
+## Review of the v2 overhaul (Dec 8, 2026, merged into claude/dreamy-hamilton-a7fm50)
+- v2 was pushed to `main` from a base without the beauty and driving studies. It is merged here; `main` still lacks beauty/driving.
+- Re-run and reproduced exactly: rank_v2 backtest, model_v2 (bpe LODO 0.504 -> Kriging 0.538, WF5 0.552), survival train_models (salons: location 0.594/0.599, firm 0.666, full 0.681/0.695).
+- Verified: the NAF25 field is filled for 100% of open 96.02A establishments vs 5.1% of closed ones.
+- Look-ahead in the "strict pre-2019" backtest: the score uses `g` (growth 2019-22) and NB2 headroom fitted on May 2026 counts. Removing both leaves the survival result unchanged (+5.1 pp, rho 0.22).
+- The v2 ranking is not better than v1 on survival (+5.3 vs +5.75 pp). It has no growth signal (rho 0.02 vs 0.31 for pre-2019 net growth alone). Past survival alone (+5.45 pp) carries all of v2's survival edge.
+- The hair site now shows the v1 top 10 (e.g. Noisy-le-Grand #7) next to v2 text saying Noisy drops to #110. Decide on one ranking before the hair site is redeployed.
+- The has-coordinates leak also affected our other studies. Driving survival: competitors' apparent gain (0.614 -> 0.635) was the flag; honest gain +0.001. Beauty: location-only AUC 0.557 -> 0.521. Both now evaluate on geocoded units only.
+- v2 needs lightgbm and lifelines, which are missing from requirements.txt. lifelines needs autograd-gamma, which fails to build from source on Python 3.13; copy its pure-Python package onto PYTHONPATH.
+- Follow-up (same day): the hair site's ranking had the same NAF25 leak. Corrected with `analysis/rank_arr_fix.py`; the page was rebuilt with `analysis/edit_v2_plain.py`. That script applies the new ranking, the national shop flows and survival on a consistent definition, plain-language v2 sections, and rewritten top-10 profiles: 5 new places researched with sources. The rank_v2 backtest no longer uses 2019-22 growth. The "Salons with staff" survival bar (end-of-life employer flag) was replaced by companies vs sole traders. Pipeline order for the hair site: rank_arr_fix -> rank_v2 -> update_site_v2 -> edit_v2_plain. Note that edit_v2_plain patches index.html, so run it once, on the pre-patch page.
+
+## 2026-12-09: Round 2 review (Antigravity, missions 0–5) audited and merged
+
+- Re-ran here: 25/25 tests, 1,330/1,330 page checks, three sites render without JS errors, no personal names in the new data files, no AI names on client pages.
+- Beauty/driving economic survival checked by hand: counting a moved business's new address as a fresh opening changes 3-year economic survival by under 1 point (beauty 73.0 → 73.3 first-time only; driving 84.5 → 85.4), so the headline numbers stand.
+- Follow-through gap fixed: the hair page's 2019 ranking backtest still used "room" from the model fitted on 2026 counts, although the review had built a 2019-only version. `analysis/backtest_hair_pre2019.py` now writes `data/derived/analysis/room_pit2019.parquet` and `analysis/rank_v2.py` reads it (run backtest_hair_pre2019 first). Our ranking: 94.2% vs 88.0% (+6.2 pts); alternative weighted to survival +5.7; room alone +2.5, not significant. With the stricter spec without any 2023 census variable the two rankings swap places (+5.5 vs +5.8): treat them as equal.

@@ -6,3 +6,6 @@ statsmodels
 scikit-learn
 pyproj
 openpyxl
+lightgbm
+lifelines
+pytest

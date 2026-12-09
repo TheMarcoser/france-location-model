@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "n_towns_5k": 2198,
+    "n_ranked_markets": 141,
+    "density_lodo_r2_2019_slow_demo": 0.5651,
+    "density_lodo_r2_2019_no_census23": 0.4793,
+    "density_lodo_r2_2026_leaky_ref": 0.5443,
+    "census_vintage_note": "Raw INSEE 2016/2018 commune census files are not present in data/raw/insee/ (only RP 2023 and Filosofi 2023). Spec B tests zero-2023-census pre-2019 features (2019 SIRENE high street + physical geography + population) alongside Spec A."
+  },
+  "strategies": {
+    "room_pit2019_slow_demo": {
+      "n_markets": 141,
+      "top25_net_growth_19_24_pct": 20.19,
+      "bot25_net_growth_19_24_pct": 14.42,
+      "spread_net_growth_pp": 5.76,
+      "spearman_net_growth": 0.097,
+      "spearman_net_growth_p": 0.2504,
+      "spearman_net_growth_dep_boot95": [
+        -0.043,
+        0.274
+      ],
+      "top25_surv3_econ_pct": 92.38,
+      "bot25_surv3_econ_pct": 89.94,
+      "spread_surv3_econ_pp": 2.45,
+      "spearman_surv3_econ": 0.101,
+      "spearman_surv3_econ_p": 0.2354,
+      "spearman_surv3_econ_dep_boot95": [
+        -0.058,
+        0.23
+      ]
+    },
+    "room_pit2019_no_census23": {
+      "n_markets": 141,
+      "top25_net_growth_19_24_pct": 19.88,
+      "bot25_net_growth_19_24_pct": 12.9,
+      "spread_net_growth_pp": 6.98,
+      "spearman_net_growth": 0.133,
+      "spearman_net_growth_p": 0.1158,
+      "spearman_net_growth_dep_boot95": [
+        -0.084,
+        0.356
+      ],
+      "top25_surv3_econ_pct": 91.16,
+      "bot25_surv3_econ_pct": 90.6,
+      "spread_surv3_econ_pp": 0.56,
+      "spearman_surv3_econ": -0.008,
+      "spearman_surv3_econ_p": 0.9277,
+      "spearman_surv3_econ_dep_boot95": [
+        -0.139,
+        0.132
+      ]
+    },
+    "room_leaky_2026fit_baseline": {
+      "n_markets": 141,
+      "top25_net_growth_19_24_pct": 21.82,
+      "bot25_net_growth_19_24_pct": 12.55,
+      "spread_net_growth_pp": 9.27,
+      "spearman_net_growth": 0.287,
+      "spearman_net_growth_p": 0.0006,
+      "spearman_net_growth_dep_boot95": [
+        0.141,
+        0.409
+      ],
+      "top25_surv3_econ_pct": 95.0,
+      "bot25_surv3_econ_pct": 89.1,
+      "spread_surv3_econ_pp": 5.9,
+      "spearman_surv3_econ": 0.112,
+      "spearman_surv3_econ_p": 0.1843,
+      "spearman_surv3_econ_dep_boot95": [
+        -0.114,
+        0.313
+      ]
+    },
+    "naive_neg_density_2019": {
+      "n_markets": 141,
+      "top25_net_growth_19_24_pct": 20.74,
+      "bot25_net_growth_19_24_pct": 16.03,
+      "spread_net_growth_pp": 4.72,
+      "spearman_net_growth": 0.107,
+      "spearman_net_growth_p": 0.2055,
+      "spearman_net_growth_dep_boot95": [
+        -0.18,
+        0.371
+      ],
+      "top25_surv3_econ_pct": 88.08,
+      "bot25_surv3_econ_pct": 91.43,
+      "spread_surv3_econ_pp": -3.34,
+      "spearman_surv3_econ": -0.127,
+      "spearman_surv3_econ_p": 0.1337,
+      "spearman_surv3_econ_dep_boot95": [
+        -0.303,
+        0.069
+      ]
+    },
+    "past_surv_pre2019_only": {
+      "n_markets": 141,
+      "top25_net_growth_19_24_pct": 13.94,
+      "bot25_net_growth_19_24_pct": 16.3,
+      "spread_net_growth_pp": -2.35,
+      "spearman_net_growth": -0.135,
+      "spearman_net_growth_p": 0.1106,
+      "spearman_net_growth_dep_boot95": [
+        -0.28,
+        0.015
+      ],
+      "top25_surv3_econ_pct": 95.26,
+      "bot25_surv3_econ_pct": 86.35,
+      "spread_surv3_econ_pp": 8.91,
+      "spearman_surv3_econ": 0.252,
+      "spearman_surv3_econ_p": 0.0026,
+      "spearman_surv3_econ_dep_boot95": [
+        0.058,
+        0.408
+      ]
+    },
+    "composite_strict_pre2019": {
+      "n_markets": 141,
+      "top25_net_growth_19_24_pct": 17.21,
+      "bot25_net_growth_19_24_pct": 10.25,
+      "spread_net_growth_pp": 6.95,
+      "spearman_net_growth": 0.187,
+      "spearman_net_growth_p": 0.0266,
+      "spearman_net_growth_dep_boot95": [
+        0.04,
+        0.358
+      ],
+      "top25_surv3_econ_pct": 92.67,
+      "bot25_surv3_econ_pct": 87.48,
+      "spread_surv3_econ_pp": 5.19,
+      "spearman_surv3_econ": 0.095,
+      "spearman_surv3_econ_p": 0.2644,
+      "spearman_surv3_econ_dep_boot95": [
+        -0.12,
+        0.303
+      ]
+    }
+  }
+}

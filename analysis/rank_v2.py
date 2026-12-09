@@ -255,7 +255,14 @@ def run_historical_backtest(
     bt["pre_close5_eb"], _, _ = eb_shrink_rate(bt["cl_pre"], bt["st14"].clip(lower=1))
     bt["pre_net5_eb"], _, _ = eb_shrink_rate(bt["op_pre"] - bt["cl_pre"], bt["st14"].clip(lower=1))
     bt["pre_hand_eb"], _, _ = eb_shrink_proportion(bt["k_hand_pre"], bt["n_ex_pre"])
-    bt["pre_gap_shops"] = (bt["nb_oos_shops"] - bt["st19"]) / bt["st19"].clip(lower=1) * 100.0
+    # "Room" strictly as of 2019: % more shops expected than the 1 Jan 2019 stock, from a LODO density
+    # model fitted on 2019 counts (analysis/backtest_hair_pre2019.py, run first). Income and age shares
+    # are 2023 figures (no older vintage in data/raw); they move slowly. ROOM_SPEC picks the variant.
+    rp = pd.read_parquet(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                      "data/derived/analysis/room_pit2019.parquet"))
+    rp["com"] = rp["com"].astype(str)
+    room = rp.set_index("com")[os.environ.get("ROOM_SPEC", "room_pit2019_slow_demo")]
+    bt["pre_gap_shops"] = (np.exp(bt.index.to_series().map(room)) - 1.0) * 100.0
     bt["pre_men_per10k_y"] = bt["men19"] / (bt["pop"] * bt["young"] / 100.0) * 1e4
 
     # Construct STRICTLY PRE-2019 Legacy-v1 score (25% room, 25% strict survival/close, 20% inc, 15% young, 10% g, 5% net)
@@ -264,7 +271,7 @@ def run_historical_backtest(
         + 0.25 * (0.5 * z_clip(bt["pre_surv_strict_eb"], 1, 2.0) + 0.5 * z_clip(bt["pre_close5_eb"], -1, 2.0))
         + 0.20 * z_clip(np.log(bt["inc"]), 1, 2.0)
         + 0.15 * z_clip(bt["young"], 1, 2.0)
-        + 0.10 * z_clip(bt["g"].fillna(bt["g"].median()), 1, 2.0)
+        # population growth 2019-22 removed: it is not known on 2019-01-01 (look-ahead)
         + 0.05 * z_clip(bt["pre_net5_eb"], 1, 2.0)
     )
 
@@ -277,12 +284,14 @@ def run_historical_backtest(
     dem_pre = (
         0.45 * z_clip(bt["pre_net5_eb"], 1)
         + 0.25 * z_clip(np.log(bt["inc"]), 1)
-        + 0.15 * z_clip(bt["g"].fillna(bt["g"].median()), 1)
+        # population growth 2019-22 removed (look-ahead)
         + 0.15 * z_clip(bt["young"], 1)
     )
     head_pre = 0.6 * z_clip(bt["pre_gap_shops"], 1) + 0.4 * z_clip(bt["pre_men_per10k_y"], -1)
     bt["score_v2_pre"] = 0.50 * viab_pre + 0.35 * dem_pre + 0.15 * head_pre
     bt["score_room_only_pre"] = z_clip(bt["pre_gap_shops"], 1)
+    bt["score_past_surv_only"] = viab_pre
+    bt["score_past_net_only"] = z_clip(bt["pre_net5_eb"], 1)
 
     # Realized 2019-2021 survival & 2019-2024 net shop growth
     bt["post_surv_econ"] = bt["k_post_econ"] / bt["n_post"].clip(lower=1)
@@ -296,6 +305,8 @@ def run_historical_backtest(
         ("density_room_only_pre2019", "score_room_only_pre"),
         ("legacy_v1_pre2019", "score_v1_pre"),
         ("upgraded_v2_pre2019", "score_v2_pre"),
+        ("past_survival_only_pre2019", "score_past_surv_only"),
+        ("past_net_growth_only_pre2019", "score_past_net_only"),
     ]:
         s = bt.sort_values(scol, ascending=False)
         top25 = s.head(25)

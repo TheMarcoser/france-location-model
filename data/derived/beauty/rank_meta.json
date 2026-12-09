@@ -1,0 +1,17 @@
+{
+ "backtest_99_spearman": 0.57,
+ "backtest_99_quintiles": [
+  45.5,
+  51.9,
+  56.7,
+  72.4,
+  79.6
+ ],
+ "variants": [
+  "OLS, all variables (2019->23)",
+  "OLS, density + momentum + high street (2019->23)",
+  "Boosted trees, all variables (2019->23)",
+  "OLS, earlier period (2016->19), rescaled",
+  "OLS, long horizon (2019->26)"
+ ]
+}

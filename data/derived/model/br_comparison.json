@@ -1,0 +1,97 @@
+{
+  "n_isolated_markets": 877,
+  "n_departements": 86,
+  "null_lodo_loglik": -1612.66,
+  "full_sample_catchment_weights_rf": {
+    "lam_0_5km": 0.1668,
+    "lam_5_10km": 0.0
+  },
+  "br_v2_primary_thresholds": {
+    "S_N": [
+      452.4556381084829,
+      1732.721439620018,
+      2756.3442066185253,
+      3439.360832567022,
+      4241.170941820264,
+      5075.954841740226
+    ],
+    "s_N": [
+      452.4556381084829,
+      866.360719810009,
+      918.7814022061751,
+      859.8402081417555,
+      848.2341883640527,
+      845.992473623371
+    ],
+    "lam1": 0.146209973995702,
+    "lam2": 0.0
+  },
+  "models_lodo": {
+    "legacy_br_with_lret": {
+      "lodo_loglik": -1136.53,
+      "lodo_mcfadden_r2": 0.2952,
+      "lodo_count_rmse": 1.1719,
+      "lodo_count_mae": 0.906
+    },
+    "exog_logS_fixed5km": {
+      "lodo_loglik": -1170.61,
+      "lodo_mcfadden_r2": 0.2741,
+      "lodo_count_rmse": 1.2333,
+      "lodo_count_mae": 0.9491
+    },
+    "exog_logS_est_lambda": {
+      "lodo_loglik": -1118.48,
+      "lodo_mcfadden_r2": 0.3064,
+      "lodo_count_rmse": 1.1443,
+      "lodo_count_mae": 0.869
+    },
+    "br_v2_exact_nonlinear": {
+      "lodo_loglik": -1120.66,
+      "lodo_mcfadden_r2": 0.3051,
+      "lodo_count_rmse": 1.1408,
+      "lodo_count_mae": 0.8421
+    }
+  },
+  "pairwise_dep_bootstrap_ll_diff": {
+    "exog_logS_est_lambda_minus_exog_logS_fixed5km": {
+      "delta_lodo_ll": 52.13,
+      "dep_boot95_ci": [
+        32.0,
+        71.29
+      ],
+      "excludes_zero": true
+    },
+    "br_v2_exact_nonlinear_minus_exog_logS_fixed5km": {
+      "delta_lodo_ll": 49.94,
+      "dep_boot95_ci": [
+        14.12,
+        81.61
+      ],
+      "excludes_zero": true
+    },
+    "br_v2_exact_nonlinear_minus_exog_logS_est_lambda": {
+      "delta_lodo_ll": -2.19,
+      "dep_boot95_ci": [
+        -32.64,
+        25.29
+      ],
+      "excludes_zero": false
+    },
+    "br_v2_exact_nonlinear_minus_legacy_br_with_lret": {
+      "delta_lodo_ll": 15.86,
+      "dep_boot95_ci": [
+        -27.64,
+        57.71
+      ],
+      "excludes_zero": false
+    },
+    "exog_logS_est_lambda_minus_legacy_br_with_lret": {
+      "delta_lodo_ll": 18.05,
+      "dep_boot95_ci": [
+        -10.76,
+        46.72
+      ],
+      "excludes_zero": false
+    }
+  }
+}

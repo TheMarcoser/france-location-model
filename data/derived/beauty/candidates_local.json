@@ -1,0 +1,820 @@
+[
+ {
+  "city": "93001",
+  "ville": "Aubervilliers",
+  "rank": 1,
+  "active": 60,
+  "expected_now": 100,
+  "pop": 88365,
+  "per10k": 6.8,
+  "forecast_growth_pct": 67.6,
+  "rank_range": [
+   1,
+   3
+  ],
+  "openings_2023_25": 41,
+  "closures_2021_25": 51,
+  "closures_dec31_share": 0.12,
+  "growth_2019_26_pct": 122.0,
+  "hair_per10k": 16.5,
+  "median_income": 17210,
+  "women_share_2064": 0.453,
+  "surv_1921": 0.722,
+  "n_1921": 36.0,
+  "sole_share_2325": 0.878,
+  "employer_share_active": 0.217,
+  "nails_share_active": 0.017,
+  "chains": {
+   "Body Minute": 2,
+   "Dépil Tech": 1
+  },
+  "top_streets": [
+   [
+    "Rue Madeleine Vionnet",
+    3
+   ],
+   [
+    "Rue Heurtault",
+    3
+   ],
+   [
+    "Avenue De La Republique",
+    3
+   ],
+   [
+    "Rue Henri Barbusse",
+    3
+   ],
+   [
+    "Rue Danielle Casanova",
+    2
+   ]
+  ]
+ },
+ {
+  "city": "94017",
+  "ville": "Champigny-sur-Marne",
+  "rank": 2,
+  "active": 95,
+  "expected_now": 139,
+  "pop": 78072,
+  "per10k": 12.2,
+  "forecast_growth_pct": 63.1,
+  "rank_range": [
+   1,
+   10
+  ],
+  "openings_2023_25": 57,
+  "closures_2021_25": 51,
+  "closures_dec31_share": 0.43,
+  "growth_2019_26_pct": 188.0,
+  "hair_per10k": 13.1,
+  "median_income": 23830,
+  "women_share_2064": 0.514,
+  "surv_1921": 0.526,
+  "n_1921": 38.0,
+  "sole_share_2325": 0.877,
+  "employer_share_active": 0.155,
+  "nails_share_active": 0.093,
+  "chains": {
+   "Body Minute": 1
+  },
+  "top_streets": [
+   [
+    "Avenue De La Republique",
+    6
+   ],
+   [
+    "Rue Albert Thomas",
+    5
+   ],
+   [
+    "Avenue Roger Salengro",
+    5
+   ],
+   [
+    "Avenue Du General De Gaulle",
+    5
+   ],
+   [
+    "Rue De Verdun",
+    3
+   ]
+  ]
+ },
+ {
+  "city": "93055",
+  "ville": "Pantin",
+  "rank": 3,
+  "active": 65,
+  "expected_now": 88,
+  "pop": 61929,
+  "per10k": 10.5,
+  "forecast_growth_pct": 56.4,
+  "rank_range": [
+   3,
+   10
+  ],
+  "openings_2023_25": 35,
+  "closures_2021_25": 37,
+  "closures_dec31_share": 0.32,
+  "growth_2019_26_pct": 150.0,
+  "hair_per10k": 16.1,
+  "median_income": 21820,
+  "women_share_2064": 0.507,
+  "surv_1921": 0.529,
+  "n_1921": 34.0,
+  "sole_share_2325": 0.8,
+  "employer_share_active": 0.09,
+  "nails_share_active": 0.06,
+  "chains": {
+   "Body Minute": 1
+  },
+  "top_streets": [
+   [
+    "Avenue Jean Lolive",
+    5
+   ],
+   [
+    "Rue Delizy",
+    4
+   ],
+   [
+    "Rue Cartier Bresson",
+    3
+   ],
+   [
+    "Rue Etienne Marcel",
+    3
+   ],
+   [
+    "Rue Victor Hugo",
+    3
+   ]
+  ]
+ },
+ {
+  "city": "93066",
+  "ville": "Saint-Denis",
+  "rank": 4,
+  "active": 111,
+  "expected_now": 145,
+  "pop": 149077,
+  "per10k": 7.4,
+  "forecast_growth_pct": 56.7,
+  "rank_range": [
+   2,
+   9
+  ],
+  "openings_2023_25": 52,
+  "closures_2021_25": 49,
+  "closures_dec31_share": 0.24,
+  "growth_2019_26_pct": 85.0,
+  "hair_per10k": 13.2,
+  "median_income": 18130,
+  "women_share_2064": 0.483,
+  "surv_1921": 0.643,
+  "n_1921": 42.0,
+  "sole_share_2325": 0.692,
+  "employer_share_active": 0.268,
+  "nails_share_active": 0.036,
+  "chains": {
+   "Body Minute": 1
+  },
+  "top_streets": [
+   [
+    "Rue Gabriel Peri",
+    8
+   ],
+   [
+    "Avenue Du President Wilson",
+    3
+   ],
+   [
+    "Boulevard Felix Faure",
+    3
+   ],
+   [
+    "Boulevard Anatole France",
+    2
+   ],
+   [
+    "Passage De L'Ancienne Tannerie",
+    2
+   ]
+  ]
+ },
+ {
+  "city": "93007",
+  "ville": "Le Blanc-Mesnil",
+  "rank": 5,
+  "active": 71,
+  "expected_now": 98,
+  "pop": 62376,
+  "per10k": 11.4,
+  "forecast_growth_pct": 53.0,
+  "rank_range": [
+   4,
+   20
+  ],
+  "openings_2023_25": 47,
+  "closures_2021_25": 42,
+  "closures_dec31_share": 0.21,
+  "growth_2019_26_pct": 294.0,
+  "hair_per10k": 8.7,
+  "median_income": 19630,
+  "women_share_2064": 0.504,
+  "surv_1921": 0.769,
+  "n_1921": 26.0,
+  "sole_share_2325": 0.872,
+  "employer_share_active": 0.082,
+  "nails_share_active": 0.068,
+  "chains": {},
+  "top_streets": [
+   [
+    "Avenue Pasteur",
+    3
+   ],
+   [
+    "Rue Augustin Marcos",
+    2
+   ],
+   [
+    "Avenue Henri Barbusse",
+    2
+   ],
+   [
+    "Avenue De Metz",
+    2
+   ],
+   [
+    "Avenue Pierre Et Marie Curie",
+    2
+   ]
+  ]
+ },
+ {
+  "city": "59512",
+  "ville": "Roubaix",
+  "rank": 6,
+  "active": 128,
+  "expected_now": 163,
+  "pop": 98286,
+  "per10k": 13.0,
+  "forecast_growth_pct": 54.5,
+  "rank_range": [
+   2,
+   30
+  ],
+  "openings_2023_25": 93,
+  "closures_2021_25": 87,
+  "closures_dec31_share": 0.32,
+  "growth_2019_26_pct": 184.0,
+  "hair_per10k": 14.0,
+  "median_income": 16080,
+  "women_share_2064": 0.51,
+  "surv_1921": 0.604,
+  "n_1921": 53.0,
+  "sole_share_2325": 0.86,
+  "employer_share_active": 0.094,
+  "nails_share_active": 0.055,
+  "chains": {},
+  "top_streets": [
+   [
+    "Boulevard De Fourmies",
+    7
+   ],
+   [
+    "Rue De L'Epeule",
+    6
+   ],
+   [
+    "Grande Rue",
+    5
+   ],
+   [
+    "Avenue Jean Lebas",
+    5
+   ],
+   [
+    "Rue Du Chemin De Fer",
+    3
+   ]
+  ]
+ },
+ {
+  "city": "93029",
+  "ville": "Drancy",
+  "rank": 7,
+  "active": 104,
+  "expected_now": 112,
+  "pop": 72390,
+  "per10k": 14.4,
+  "forecast_growth_pct": 48.8,
+  "rank_range": [
+   6,
+   17
+  ],
+  "openings_2023_25": 63,
+  "closures_2021_25": 62,
+  "closures_dec31_share": 0.35,
+  "growth_2019_26_pct": 117.0,
+  "hair_per10k": 16.7,
+  "median_income": 20290,
+  "women_share_2064": 0.495,
+  "surv_1921": 0.744,
+  "n_1921": 43.0,
+  "sole_share_2325": 0.746,
+  "employer_share_active": 0.2,
+  "nails_share_active": 0.038,
+  "chains": {
+   "Body Minute": 2
+  },
+  "top_streets": [
+   [
+    "Avenue Jean Jaures",
+    10
+   ],
+   [
+    "Avenue Henri Barbusse",
+    8
+   ],
+   [
+    "Avenue Marceau",
+    5
+   ],
+   [
+    "Rue Maxime Gorki",
+    4
+   ],
+   [
+    "Rue Anatole France",
+    4
+   ]
+  ]
+ },
+ {
+  "city": "44184",
+  "ville": "Saint-Nazaire",
+  "rank": 8,
+  "active": 82,
+  "expected_now": 106,
+  "pop": 74568,
+  "per10k": 11.0,
+  "forecast_growth_pct": 44.6,
+  "rank_range": [
+   5,
+   23
+  ],
+  "openings_2023_25": 54,
+  "closures_2021_25": 56,
+  "closures_dec31_share": 0.18,
+  "growth_2019_26_pct": 105.0,
+  "hair_per10k": 14.1,
+  "median_income": 24750,
+  "women_share_2064": 0.503,
+  "surv_1921": 0.769,
+  "n_1921": 39.0,
+  "sole_share_2325": 0.926,
+  "employer_share_active": 0.11,
+  "nails_share_active": 0.049,
+  "chains": {
+   "Esthetic Center": 1,
+   "Dépil Tech": 1
+  },
+  "top_streets": [
+   [
+    "Avenue De La Republique",
+    5
+   ],
+   [
+    "Avenue Du General De Gaulle",
+    2
+   ],
+   [
+    "Rue Du Maine",
+    2
+   ],
+   [
+    "Rue De La Paix Et Des Arts",
+    2
+   ]
+  ]
+ },
+ {
+  "city": "92025",
+  "ville": "Colombes",
+  "rank": 9,
+  "active": 96,
+  "expected_now": 95,
+  "pop": 91053,
+  "per10k": 10.5,
+  "forecast_growth_pct": 46.0,
+  "rank_range": [
+   4,
+   33
+  ],
+  "openings_2023_25": 56,
+  "closures_2021_25": 59,
+  "closures_dec31_share": 0.36,
+  "growth_2019_26_pct": 85.0,
+  "hair_per10k": 11.4,
+  "median_income": 28370,
+  "women_share_2064": 0.519,
+  "surv_1921": 0.561,
+  "n_1921": 41.0,
+  "sole_share_2325": 0.875,
+  "employer_share_active": 0.188,
+  "nails_share_active": 0.042,
+  "chains": {
+   "Yves Rocher": 1
+  },
+  "top_streets": [
+   [
+    "Boulevard De Valmy",
+    5
+   ],
+   [
+    "Rue Du Bournard",
+    5
+   ],
+   [
+    "Boulevard Charles De Gaulle",
+    4
+   ],
+   [
+    "Rue Felix Faure",
+    4
+   ],
+   [
+    "Rue Gabriel Peri",
+    3
+   ]
+  ]
+ },
+ {
+  "city": "93005",
+  "ville": "Aulnay-sous-Bois",
+  "rank": 10,
+  "active": 109,
+  "expected_now": 139,
+  "pop": 87599,
+  "per10k": 12.4,
+  "forecast_growth_pct": 47.3,
+  "rank_range": [
+   6,
+   24
+  ],
+  "openings_2023_25": 69,
+  "closures_2021_25": 45,
+  "closures_dec31_share": 0.22,
+  "growth_2019_26_pct": 122.0,
+  "hair_per10k": 10.2,
+  "median_income": 20930,
+  "women_share_2064": 0.507,
+  "surv_1921": 0.741,
+  "n_1921": 27.0,
+  "sole_share_2325": 0.783,
+  "employer_share_active": 0.211,
+  "nails_share_active": 0.064,
+  "chains": {
+   "Body Minute": 1
+  },
+  "top_streets": [
+   [
+    "Avenue Anatole France",
+    10
+   ],
+   [
+    "Rue Legendre",
+    4
+   ],
+   [
+    "Boulevard De Strasbourg",
+    3
+   ],
+   [
+    "Rue Edouard Cornefert",
+    3
+   ],
+   [
+    "Rue Marcel Sembat",
+    3
+   ]
+  ]
+ },
+ {
+  "city": "94081",
+  "ville": "Vitry-sur-Seine",
+  "rank": 11,
+  "active": 119,
+  "expected_now": 111,
+  "pop": 93963,
+  "per10k": 12.7,
+  "forecast_growth_pct": 42.1,
+  "rank_range": [
+   13,
+   34
+  ],
+  "openings_2023_25": 82,
+  "closures_2021_25": 53,
+  "closures_dec31_share": 0.26,
+  "growth_2019_26_pct": 213.0,
+  "hair_per10k": 10.6,
+  "median_income": 21660,
+  "women_share_2064": 0.504,
+  "surv_1921": 0.551,
+  "n_1921": 49.0,
+  "sole_share_2325": 0.878,
+  "employer_share_active": 0.175,
+  "nails_share_active": 0.025,
+  "chains": {
+   "Body Minute": 1
+  },
+  "top_streets": [
+   [
+    "Avenue Paul Vaillant Couturier",
+    9
+   ],
+   [
+    "Avenue Anatole France",
+    5
+   ],
+   [
+    "Boulevard De Stalingrad",
+    4
+   ],
+   [
+    "Avenue Rouget De Lisle",
+    3
+   ],
+   [
+    "Rue Voltaire",
+    3
+   ]
+  ]
+ },
+ {
+  "city": "94028",
+  "ville": "Créteil",
+  "rank": 12,
+  "active": 106,
+  "expected_now": 119,
+  "pop": 93397,
+  "per10k": 11.3,
+  "forecast_growth_pct": 41.2,
+  "rank_range": [
+   17,
+   26
+  ],
+  "openings_2023_25": 53,
+  "closures_2021_25": 55,
+  "closures_dec31_share": 0.31,
+  "growth_2019_26_pct": 104.0,
+  "hair_per10k": 10.4,
+  "median_income": 23720,
+  "women_share_2064": 0.522,
+  "surv_1921": 0.706,
+  "n_1921": 51.0,
+  "sole_share_2325": 0.774,
+  "employer_share_active": 0.255,
+  "nails_share_active": 0.057,
+  "chains": {
+   "Body Minute": 1
+  },
+  "top_streets": [
+   [
+    "Rue Du General Leclerc",
+    12
+   ],
+   [
+    "Rue Cheret",
+    4
+   ],
+   [
+    "Avenue Pierre Brossolette",
+    3
+   ],
+   [
+    "Passage Saillenfait",
+    3
+   ],
+   [
+    "Avenue Francois Mitterrand",
+    3
+   ]
+  ]
+ },
+ {
+  "city": "92024",
+  "ville": "Clichy",
+  "rank": 13,
+  "active": 78,
+  "expected_now": 82,
+  "pop": 64410,
+  "per10k": 12.1,
+  "forecast_growth_pct": 40.8,
+  "rank_range": [
+   15,
+   29
+  ],
+  "openings_2023_25": 50,
+  "closures_2021_25": 37,
+  "closures_dec31_share": 0.27,
+  "growth_2019_26_pct": 160.0,
+  "hair_per10k": 14.9,
+  "median_income": 26070,
+  "women_share_2064": 0.508,
+  "surv_1921": 0.824,
+  "n_1921": 34.0,
+  "sole_share_2325": 0.74,
+  "employer_share_active": 0.231,
+  "nails_share_active": 0.026,
+  "chains": {
+   "Body Minute": 1
+  },
+  "top_streets": [
+   [
+    "Rue Henri Barbusse",
+    8
+   ],
+   [
+    "Boulevard Jean Jaures",
+    7
+   ],
+   [
+    "Boulevard Victor Hugo",
+    4
+   ],
+   [
+    "Rue Casteres",
+    3
+   ],
+   [
+    "Rue De Paris",
+    3
+   ]
+  ]
+ },
+ {
+  "city": "44109",
+  "ville": "Nantes",
+  "rank": 14,
+  "active": 353,
+  "expected_now": 463,
+  "pop": 327734,
+  "per10k": 10.8,
+  "forecast_growth_pct": 40.8,
+  "rank_range": [
+   5,
+   40
+  ],
+  "openings_2023_25": 204,
+  "closures_2021_25": 177,
+  "closures_dec31_share": 0.15,
+  "growth_2019_26_pct": 102.0,
+  "hair_per10k": 13.3,
+  "median_income": 26720,
+  "women_share_2064": 0.5,
+  "surv_1921": 0.728,
+  "n_1921": 125.0,
+  "sole_share_2325": 0.848,
+  "employer_share_active": 0.136,
+  "nails_share_active": 0.074,
+  "chains": {
+   "Body Minute": 3,
+   "Beauty Success": 2,
+   "Esthetic Center": 1,
+   "Dépil Tech": 1
+  },
+  "top_streets": [
+   [
+    "Boulevard Jules Verne",
+    6
+   ],
+   [
+    "Rue Mercoeur",
+    5
+   ],
+   [
+    "Rue Paul Bellamy",
+    4
+   ],
+   [
+    "Rue Porte Neuve",
+    4
+   ],
+   [
+    "Rue La Fayette",
+    3
+   ]
+  ]
+ },
+ {
+  "city": "91228",
+  "ville": "Évry-Courcouronnes",
+  "rank": 15,
+  "active": 92,
+  "expected_now": 94,
+  "pop": 66919,
+  "per10k": 13.7,
+  "forecast_growth_pct": 41.3,
+  "rank_range": [
+   15,
+   34
+  ],
+  "openings_2023_25": 62,
+  "closures_2021_25": 62,
+  "closures_dec31_share": 0.32,
+  "growth_2019_26_pct": 119.0,
+  "hair_per10k": 12.4,
+  "median_income": 21020,
+  "women_share_2064": 0.517,
+  "surv_1921": 0.565,
+  "n_1921": 46.0,
+  "sole_share_2325": 0.871,
+  "employer_share_active": 0.13,
+  "nails_share_active": 0.065,
+  "chains": {
+   "Body Minute": 1
+  },
+  "top_streets": [
+   [
+    "Allée Des Champs Elysees",
+    2
+   ],
+   [
+    "Sq Jacques Prevert",
+    2
+   ],
+   [
+    "Cours Blaise Pascal",
+    2
+   ],
+   [
+    "Boulevard De L'Yerres (Evry)",
+    2
+   ],
+   [
+    "Allee Etienne Jodelle",
+    2
+   ]
+  ]
+ },
+ {
+  "city": "75056",
+  "ville": "Paris",
+  "rank": 98,
+  "active": 5133,
+  "expected_now": 3631,
+  "pop": 2103778,
+  "per10k": 24.4,
+  "forecast_growth_pct": 15.0,
+  "rank_range": [
+   73,
+   97
+  ],
+  "openings_2023_25": 2266,
+  "closures_2021_25": 2138,
+  "closures_dec31_share": 0.16,
+  "growth_2019_26_pct": 58.0,
+  "hair_per10k": 23.8,
+  "median_income": 34892,
+  "women_share_2064": 0.523,
+  "surv_1921": 0.701,
+  "n_1921": 1637.0,
+  "sole_share_2325": 0.49,
+  "employer_share_active": 0.43,
+  "nails_share_active": 0.058,
+  "chains": {
+   "Body Minute": 71,
+   "Qipao": 3,
+   "Yves Rocher": 1,
+   "Esthetic Center": 1,
+   "Dépil Tech": 1,
+   "Beauty Success": 1
+  },
+  "top_streets": [
+   [
+    "Rue Francois Ier",
+    100
+   ],
+   [
+    "Avenue Des Champs Elysees",
+    43
+   ],
+   [
+    "Rue Saint-Honore",
+    30
+   ],
+   [
+    "Rue De Charenton",
+    29
+   ],
+   [
+    "Rue De La Pompe",
+    25
+   ]
+  ]
+ }
+]

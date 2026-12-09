@@ -89,6 +89,22 @@ Live report (artifact): https://claude.ai/artifact/Q8nxpQ6ESsBHkaD59tXBxw. Its s
 - BPE counts include home hairdressers.
 - Shop counts and salons both follow footfall, so the high-street effect is predictive, not causal.
 
+## Beauty salons (NAF 96.02B), Dec 2026: first pass
+Report (artifact): https://claude.ai/artifact/Hvp9qTJqDPfdT6e8NbStHM. Source in `site_beauty/`, code in `beauty/`, data in `data/derived/beauty/`, `data/raw/beauty/`, `data/raw/insee_beauty/`.
+- 113,972 active (SIRENE May 2026); 85,613 in BPE 2025 (A507 institut de beauté-onglerie).
+- Openings 8,789 (2017) → 23,455 (2025). 3-year survival 58.5% (hair 72.7%), 5-year 43.1% (hair 60.5%). Nail bars 56% at 3 years.
+- Model (towns 5k+, out of sample by département): hair model unchanged 31%; + 7 new variables 38%; + hairdresser density 42%. Hair itself: 51%.
+- Kept: physiotherapists per resident (+), women among adults 20–64 (+), hypermarket in town (−), clothes shops (−), public-transport commuting (−), dermatologists (+), part-time job share (−).
+- Rejected: women's employment, daytime population, in-commuters, gyms, perfume shops, jewellers, income (SIRENE target).
+- Candidate sources and gaps: `data/collected/beauty/VARIABLES.md`. Census 2023 ménages and diplômes downloads stalled; not yet tested.
+
+### Beauty: real test and city ranking (Dec 2026)
+- Backtest (fit on 1 Jan 2019, leave-one-département-out): forecast growth of the beauty stock 2019→23, top vs bottom fifth of towns +110% vs +31% (Spearman 0.52); 2016→19 +37% vs 0%; 99 cities +80% vs +46%. Beats naive catch-up (R² 21%) with 31%.
+- Survival is not predictable from location: business-level AUC 0.56 (type only) and no gain from town or 300 m features (train 2016–18, test 2019–21). Town survival rates do not persist (99 cities, Spearman 0.06). More beauty competitors within 300 m go with higher survival (65% → 76%).
+- Ranking of 141 markets (96 cities + 45 PLM arrondissements) by the mean of 5 validated forecast variants: `data/derived/beauty/rank_units.json`. Shortlist with 3 checks (stable, income ≥ €20k, catalyst 2026–28): `data/derived/beauty/shortlist.json`.
+- Recommended: Champigny-sur-Marne, Lyon 7e, Saint-Nazaire, Aulnay-sous-Bois, Créteil. Field notes: `data/collected/beauty/candidates/`.
+- Fix: the "women 20–64" variable is now the true census share of women among adults 20–64 (was 1 − men 20–64 share of all residents).
+
 ---
 
 ## Mathematical & Econometric Upgrade (v2 — Dec 2026)
@@ -131,3 +147,10 @@ Live report (artifact): https://claude.ai/artifact/Q8nxpQ6ESsBHkaD59tXBxw. Its s
 - **Top places (v2)**: Paris 15e, 6e, 5e, 2e, 13e, 12e, 4e; top non-Paris cities: **Boulogne-Billancourt (#8), La Rochelle (#9, 95.3% surv), Nantes (#10, 95.9% surv, +14.7% NB2 headroom), Courbevoie (#11), Mulhouse (#12), Reims (#14), Montpellier (#15), Strasbourg (#17)**. Legacy #7 Noisy-le-Grand drops to #110 once NAF25/BPE bias is removed (`87.1%` 3y surv, `−5.5%` NB2 shop headroom).
 - **Toulouse 6-sector decomposition** (plus 25 sectors across Nice, Nantes, Montpellier, Strasbourg, Bordeaux, Lille, Rennes): Toulouse hyper-centre `31000` (223 shops) has negative 5y net growth (`−0.4%`) and lowest survival (`91.5%`), whereas `31500` Côte Pavée (`+15.5%` net, `94.2%` surv, `24.5%` handover liquidity) and `31100` Sud-Ouest (`+19.1%` net, `17.0%` 5y closure) outperform dramatically.
 
+
+## Ranking corrected: consistent shop definition (Dec 8, 2026, current)
+- rank_arr.py took "shop salon" from the 2025 activity code (NAF25) when present. That code is filled for 100% of open but 5% of closed establishments, so closed shops were undercounted. Shop growth and survival were inflated: Toulouse showed +40% shop salons (323 -> 452), but on a consistent definition it is +7.5% (508 -> 546).
+- Fixed in `analysis/rank_arr_fix.py`: shop = company or craft-register salon (9602AA); survival = 3-year survival of 2019-21 openings, with moves and handovers not counted as failures. Method, weights and seed unchanged. The old output is kept as `rank_arr_naf25.json`.
+- New top 10: Paris 15e, Rennes, Clamart, Villejuif, Paris 12e, Cergy, Villeneuve-d'Ascq, Strasbourg, Versailles, Paris 13e. Toulouse falls to #24 and Noisy-le-Grand to #28.
+- Backtest with only data known on 1 Jan 2019 (2019-22 growth removed from the scores): this method gives top-25 vs bottom-25 3-year survival of 93.8% vs 87.8% (+6.0 pts, rho 0.23, p 0.012). The survival-weighted v2 alternative gives +5.2 pts. The page keeps this method; v2's own ranking (rank_v2.json) is not used client-side.
+- National: salon shops barely changed in five years (67,205 -> 68,386; 24,507 opened, 23,326 closed). Growth is home/mobile hairdressing. Three-year survival of 2019-21 openings: companies 92.7%, salon shops 92.0%, sole traders 82.4%, home 80.5%.

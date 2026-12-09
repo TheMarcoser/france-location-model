@@ -1,0 +1,56 @@
+{
+  "study": "Driving (85.53Z)",
+  "n_sirens_queried": 783,
+  "n_batch_errors": 0,
+  "by_exit_type": [
+    {
+      "exit_type": 0,
+      "n": 200,
+      "pct_exit_collective": 13.5,
+      "pct_exit_liquidation": 13.5,
+      "pct_exit_vente": 15.0,
+      "pct_exit_radiation": 7.0,
+      "pct_entry_vente": 24.0,
+      "n_exit_prices": 28,
+      "median_exit_price_eur": 32500.0,
+      "label": "0_censored_alive"
+    },
+    {
+      "exit_type": 1,
+      "n": 200,
+      "pct_exit_collective": 32.0,
+      "pct_exit_liquidation": 31.0,
+      "pct_exit_vente": 8.5,
+      "pct_exit_radiation": 43.5,
+      "pct_entry_vente": 22.5,
+      "n_exit_prices": 16,
+      "median_exit_price_eur": 32000.0,
+      "label": "1_clean_closure"
+    },
+    {
+      "exit_type": 2,
+      "n": 200,
+      "pct_exit_collective": 6.0,
+      "pct_exit_liquidation": 4.5,
+      "pct_exit_vente": 12.5,
+      "pct_exit_radiation": 5.0,
+      "pct_entry_vente": 23.0,
+      "n_exit_prices": 24,
+      "median_exit_price_eur": 46250.0,
+      "label": "2_move"
+    },
+    {
+      "exit_type": 3,
+      "n": 200,
+      "pct_exit_collective": 9.0,
+      "pct_exit_liquidation": 8.5,
+      "pct_exit_vente": 55.5,
+      "pct_exit_radiation": 45.5,
+      "pct_entry_vente": 28.5,
+      "n_exit_prices": 104,
+      "median_exit_price_eur": 27500.0,
+      "label": "3_same_address_handover"
+    }
+  ],
+  "note": "Stratified random sample of incorporated RCS companies (is_company=1) in Driving (85.53Z). Matched on SIREN in official DILA BODACC annonces-commerciales."
+}
