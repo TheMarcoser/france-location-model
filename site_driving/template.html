@@ -236,11 +236,12 @@ nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);
 <p class="small" style="margin-top:8px">AUC: 0.5 is a coin toss, 1.0 is perfect.</p>
 </div>
 <div>
-<h3>3-year survival of openings 2013–2022</h3>
+<h3>3-year economic survival of openings 2013–2022</h3>
 <div id="form"></div>
+<p class="small" style="margin-top:6px">All mainland openings (moves and same-address handovers not counted as failures: 24% of closures are moves and 8% are handovers, 55.5% backed by official court-published business sales). Raw address-ID survival is 85% for companies and 65% for sole traders.</p>
 <h3 style="margin-top:18px">Isolated openings survive less often</h3>
 <div id="dose"></div>
-<p class="small" style="margin-top:8px">By the number of driving-school establishments open within 1 km at the opening date (geocoded openings).</p>
+<p class="small" style="margin-top:8px">3-year economic survival by driving-school establishments open within 1 km at the opening date (geocoded openings).</p>
 <p style="margin-top:14px"><b>So:</b> use the ranking to choose the town, open as a company with premises, and don't fear a street that already has schools.</p>
 </div>
 </div></section>
@@ -323,7 +324,7 @@ const v=D.val[1].q,F=D.facts,big=D.size[0]['50k+'];
 $('kpis').innerHTML=[['+'+v[4].toFixed(0)+'% vs +'+v[0].toFixed(0)+'%','actual growth 2019–26, top vs bottom fifth of the forecast'],
  [Math.round(big*100)+'%','of differences between towns of 50,000+ predicted out of sample'],
  [fmt(F.reg),'approved schools; '+fmt(F.cand)+' first-time car-test candidates, '+F.pass+'% pass'],
- [Math.round(F.surv_c*100)+'% vs '+Math.round(F.surv_s*100)+'%','still open after 3 years: companies vs sole traders']].map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ [Math.round(F.surv_c*100)+'% vs '+Math.round(F.surv_s*100)+'%','3-year economic survival: companies vs sole traders']].map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 const gmax=Math.max(...S.map(s=>s.forecast_pct));
 let h='<div class="sl h"><span>#</span><span>Place</span><span>Forecast growth, 4 yrs</span><span>Checks</span><span>Evidence</span></div>',last='';
 S.forEach(s=>{if(s.tier!==last){h+=`<div class="tierrow">${esc(s.tier)}</div>`;last=s.tier}
@@ -356,7 +357,7 @@ $('smallN').textContent=D.small.length+': '+D.small.map(s=>s.name).join(', ');
 // survival
 $('nsv').textContent=fmt(D.surv.n)+' openings in all, '+'tested';
 $('auc').querySelector('tbody').innerHTML=D.surv.auc.map(a=>`<tr><td>${esc(a.set)}</td><td class="n">${a.auc_logit.toFixed(3)}</td><td class="n">${a.auc_gb.toFixed(3)}</td></tr>`).join('');
-const bar=(l,v,n,col)=>`<div class="row"><span>${esc(l)} <span class="small">(${fmt(n)})</span></span><div class="track"><div class="bar" style="left:0;width:${(v*100/0.9*100/100).toFixed(1)}%;background:${col||'var(--gold)'}"></div></div><span class="val">${Math.round(v*100)}%</span></div>`;
+const bar=(l,v,n,col)=>`<div class="row"><span>${esc(l)} <span class="small">(${fmt(n)})</span></span><div class="track"><div class="bar" style="left:0;width:${Math.min(100,v*100).toFixed(1)}%;background:${col||'var(--gold)'}"></div></div><span class="val">${Math.round(v*100)}%</span></div>`;
 $('form').innerHTML=D.surv.form.map(([s,m,n])=>bar(s?'Sole traders':'Companies',m,n,s?'var(--cham)':'var(--gold)')).join('');
 $('dose').innerHTML=D.surv.dose.map(([b,m,n])=>bar(b+' within 1 km',m,n)).join('');
 // ranking

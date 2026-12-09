@@ -23,10 +23,11 @@ p19=oos(y19,X19); t['gap19']=p19-y19; out['density_model_2019_r2_lodo']=round(r2
 X26=t[STATIC].assign(ret=t.ret2026,food=t.food2026); y26=t.ld_b2026.values; p26=oos(y26,X26); out['density_model_2026_r2_lodo']=round(r2(y26,p26),3)
 # outcomes
 t['open_rate']=np.log((t.bo_2019_2021+0.5)/t['pop']*1000)
-t['surv3']=t.bs3_2019_2021/t.bo_2019_2021.replace(0,np.nan)
+t['surv3_strict']=t.bs3_2019_2021/t.bo_2019_2021.replace(0,np.nan)
+t['surv3']=t.bs3_econ_2019_2021/t.bo_2019_2021.replace(0,np.nan)
 t['growth']=np.log((t.b_2023+0.5)/(t.b_2019+0.5))
 t['mom']=np.log((t.b_2019+0.5)/(t.b_2016+0.5))
-t['past_surv']=(t.bs3_2013_2015+0.585*10)/(t.bo_2013_2015+10)   # shrunk to national mean (10 pseudo-openings)
+t['past_surv']=(t.bs3_econ_2013_2015+0.730*10)/(t.bo_2013_2015+10)   # shrunk to national economic mean (10 pseudo-openings)
 t['hair_gap']=t.ld_h2019-t.ld_b2019
 ok=t.surv3.notna()&(t.bo_2019_2021>=5)
 res={}

@@ -11,11 +11,15 @@ from scipy.spatial import cKDTree
 u=pd.read_parquet(f'{R}/data/derived/driving/sirene_units.parquet')
 u['x']=pd.to_numeric(u.coordonneeLambertAbscisseEtablissement,errors='coerce'); u['yy']=pd.to_numeric(u.coordonneeLambertOrdonneeEtablissement,errors='coerce')
 g=u[u.x.notna()].reset_index(drop=True); tree=cKDTree(g[['x','yy']].values)
-k=u[(u.y>=2013)&(u.y<=2022)].copy()
+# Full unfiltered 2013-2022 cohort (excluding 0-day non-starts) for unbiased headline survival by legal form
+k_all=u[(u.y>=2013)&(u.y<=2022)&~(u.cl.notna()&(u.cl<=u.cr))].copy()
+form_econ=k_all.groupby('sole').s3_econ.agg(['mean','size']).reset_index().values.tolist()
+form_strict=k_all.groupby('sole').s3.agg(['mean','size']).reset_index().values.tolist()
+# Geocoded cohort for street-level competition & AUC (missing coordinates leak survival due to BAN refresh)
+k=k_all[k_all.x.notna()].copy()
 def comp(r,rad):
     if np.isnan(r.x): return np.nan
     i=tree.query_ball_point([r.x,r.yy],rad); h=g.iloc[i]; return int(((h.cr<r.cr)&(h.cl.isna()|(h.cl>=r.cr))).sum())
-k=k[k.x.notna()].copy()  # geocoded openings only: a has-coordinates flag leaks survival (BAN refresh favoured active units)
 # Exact point-in-time town stock at each opening date (replaces 2019 snapshot look-ahead on 2013-2018 train)
 by_com={c:g[['cr','cl']] for c,g in u.groupby('com')}
 def town_stock_pit(r):
@@ -31,19 +35,30 @@ k['ld_town']=np.log((k.a_pit+.5)/k['pop']*1000)
 tr=k.y<=2018; te=k.y>=2019
 # Excluded '+ candidates per school (register)': register_schools.parquet is a 2026 survivor snapshot (look-ahead leak).
 S={'Type only (sole trader vs company)':['sole'],'+ town':['sole']+T+['ld_town'],'+ town + competitors within 1 km':['sole']+T+['ld_town','comp1k']}
-res=[]
-for nm,cols in S.items():
-    Xtr=k.loc[tr,cols].copy(); Xte=k.loc[te,cols].copy()
-    med=Xtr.median(); Xtr=Xtr.fillna(med); Xte=Xte.fillna(med)
-    s=StandardScaler().fit(Xtr)
-    lg=LogisticRegression(max_iter=2000).fit(s.transform(Xtr),k.s3[tr]); a1=roc_auc_score(k.s3[te],lg.predict_proba(s.transform(Xte))[:,1])
-    gb=HistGradientBoostingClassifier(max_iter=200,learning_rate=0.05,max_leaf_nodes=15,random_state=0).fit(Xtr,k.s3[tr]); a2=roc_auc_score(k.s3[te],gb.predict_proba(Xte)[:,1])
-    res.append({'set':nm,'auc_logit':round(a1,3),'auc_gb':round(a2,3)}); print(res[-1])
+def eval_target(ycol):
+    out=[]
+    for nm,cols in S.items():
+        Xtr=k.loc[tr,cols].copy(); Xte=k.loc[te,cols].copy()
+        med=Xtr.median(); Xtr=Xtr.fillna(med); Xte=Xte.fillna(med)
+        s=StandardScaler().fit(Xtr)
+        lg=LogisticRegression(max_iter=2000).fit(s.transform(Xtr),k[ycol][tr]); a1=roc_auc_score(k[ycol][te],lg.predict_proba(s.transform(Xte))[:,1])
+        gb=HistGradientBoostingClassifier(max_iter=200,learning_rate=0.05,max_leaf_nodes=15,random_state=0).fit(Xtr,k[ycol][tr]); a2=roc_auc_score(k[ycol][te],gb.predict_proba(Xte)[:,1])
+        out.append({'set':nm,'auc_logit':round(a1,3),'auc_gb':round(a2,3)})
+    return out
+res=eval_target('s3_econ'); res_strict=eval_target('s3')
+print('ECON AUC:', res); print('STRICT AUC:', res_strict)
 k['cb']=pd.cut(k.comp1k,[-1,0,2,5,10,1e9],labels=['0','1–2','3–5','6–10','11+'])
-dose=k.groupby('cb').s3.agg(['mean','size']).reset_index().values.tolist()
-form=k.groupby('sole').s3.agg(['mean','size']).reset_index().values.tolist()
-yr=k.groupby('y').s3.mean().round(3).to_dict()
-# survival by forecast/density quintile of the town
-J={'auc':res,'dose':[[str(a),round(float(b),3),int(c)] for a,b,c in dose],'form':[[int(a),round(float(b),3),int(c)] for a,b,c in form],
-   'by_year':{int(a):b for a,b in yr.items()},'n':int(len(k))}
-json.dump(J,open(f'{R}/data/derived/driving/survival.json','w'),indent=1); print(json.dumps(J,indent=0)[:1500])
+dose=k.groupby('cb',observed=False).s3_econ.agg(['mean','size']).reset_index().values.tolist()
+dose_strict=k.groupby('cb',observed=False).s3.agg(['mean','size']).reset_index().values.tolist()
+form_geo_econ=k.groupby('sole').s3_econ.agg(['mean','size']).reset_index().values.tolist()
+yr=k_all.groupby('y').s3_econ.mean().round(3).to_dict()
+yr_strict=k_all.groupby('y').s3.mean().round(3).to_dict()
+J={'auc':res,'auc_strict':res_strict,
+   'dose':[[str(a),round(float(b),3),int(c)] for a,b,c in dose],
+   'dose_strict':[[str(a),round(float(b),3),int(c)] for a,b,c in dose_strict],
+   'form':[[int(a),round(float(b),3),int(c)] for a,b,c in form_econ],
+   'form_strict':[[int(a),round(float(b),3),int(c)] for a,b,c in form_strict],
+   'form_geocoded_econ':[[int(a),round(float(b),3),int(c)] for a,b,c in form_geo_econ],
+   'by_year':{int(a):b for a,b in yr.items()},'by_year_strict':{int(a):b for a,b in yr_strict.items()},
+   'n':int(len(k)),'n_all':int(len(k_all)),'definition':'economic (moves and same-address handovers excluded)'}
+json.dump(J,open(f'{R}/data/derived/driving/survival.json','w'),indent=1); print(json.dumps(J,indent=0)[:1800])

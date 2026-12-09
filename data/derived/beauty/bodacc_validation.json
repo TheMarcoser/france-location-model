@@ -1,0 +1,56 @@
+{
+  "study": "Beauty (96.02B)",
+  "n_sirens_queried": 794,
+  "n_batch_errors": 0,
+  "by_exit_type": [
+    {
+      "exit_type": 0,
+      "n": 200,
+      "pct_exit_collective": 22.0,
+      "pct_exit_liquidation": 22.0,
+      "pct_exit_vente": 7.5,
+      "pct_exit_radiation": 14.5,
+      "pct_entry_vente": 28.0,
+      "n_exit_prices": 15,
+      "median_exit_price_eur": 35000.0,
+      "label": "0_censored_alive"
+    },
+    {
+      "exit_type": 1,
+      "n": 200,
+      "pct_exit_collective": 19.0,
+      "pct_exit_liquidation": 19.0,
+      "pct_exit_vente": 11.5,
+      "pct_exit_radiation": 62.0,
+      "pct_entry_vente": 17.5,
+      "n_exit_prices": 22,
+      "median_exit_price_eur": 30500.0,
+      "label": "1_clean_closure"
+    },
+    {
+      "exit_type": 2,
+      "n": 200,
+      "pct_exit_collective": 4.5,
+      "pct_exit_liquidation": 4.0,
+      "pct_exit_vente": 12.5,
+      "pct_exit_radiation": 5.0,
+      "pct_entry_vente": 21.0,
+      "n_exit_prices": 23,
+      "median_exit_price_eur": 68000.0,
+      "label": "2_move"
+    },
+    {
+      "exit_type": 3,
+      "n": 200,
+      "pct_exit_collective": 6.0,
+      "pct_exit_liquidation": 6.0,
+      "pct_exit_vente": 56.5,
+      "pct_exit_radiation": 62.5,
+      "pct_entry_vente": 35.5,
+      "n_exit_prices": 112,
+      "median_exit_price_eur": 20000.0,
+      "label": "3_same_address_handover"
+    }
+  ],
+  "note": "Stratified random sample of incorporated RCS companies (is_company=1) in Beauty (96.02B). Matched on SIREN in official DILA BODACC annonces-commerciales."
+}
