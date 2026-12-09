@@ -8,3 +8,4 @@ pyproj
 openpyxl
 lightgbm
 lifelines
+pytest
