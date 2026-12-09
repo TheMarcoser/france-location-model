@@ -147,7 +147,9 @@ def main() -> None:
     mx = biz.str.contains(MIX_RE, regex=True)
     co["clientele"] = np.select([mx | (mm & ww), mm, ww], ["mixed", "men", "women"], "unknown")
     co["afro"] = biz.str.contains(AFRO_RE, regex=True).astype(np.int8)
-    co["has_enseigne"] = co["enseigne1Etablissement"].fillna("").str.strip().ne("").astype(np.int8)
+    co["has_enseigne"] = (
+        co["enseigne1Etablissement"].fillna("").astype(str).str.strip().replace("[ND]", "").ne("").astype(np.int8)
+    )
 
     # Primary brand string for point-in-time chain detection
     ens_clean = norm_text(co["enseigne1Etablissement"])

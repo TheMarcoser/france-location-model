@@ -6,7 +6,8 @@ v0=json.load(open(f'{d}/model_v0.json')); v1=json.load(open(f'{d}/model_v1.json'
 yrs=sorted(f['by_year'])
 flows=[{'y':int(y),'o':f['by_year'][y]['open_total'],'c':f['by_year'][y]['close_total'],'h':f['comparison_96_02A_totals'][y]['open_total']} for y in yrs]
 B=s['results']['96.02B']; A=s['results']['96.02A']
-grp=[('all','All new businesses'),('shop','With a shop'),('home','Home or mobile'),('company','Company'),('sole_trader','Sole trader'),('employer','Employer'),('non_employer','No staff')]
+# Excluded employer/non_employer: SIRENE caractereEmployeur is an end-of-life snapshot (immortal-time leak, solo AUC 0.59).
+grp=[('all','All new businesses'),('shop','With a shop'),('home','Home or mobile'),('company','Company'),('sole_trader','Sole trader')]
 surv=[{'g':lab,'b3':B['3y'][k]['share_active'],'a3':A['3y'].get(k,{}).get('share_active'),'b5':B['5y'][k]['share_active'],'a5':A['5y'].get(k,{}).get('share_active'),'n':B['3y'][k]['n']} for k,lab in grp]
 segl={'nails':'Nail bars','spa_massage':'Spa and massage','lashes_brows':'Lashes and brows','makeup':'Make-up','hair_removal_laser':'Hair removal and laser','aesthetic_medical':'Aesthetic medicine','tanning':'Tanning'}
 segs=[{'s':l,'n':g[k]['active'],'s3':B['3y']['segment'].get(k,{}).get('share_active')} for k,l in segl.items()]
