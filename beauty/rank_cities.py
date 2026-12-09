@@ -30,8 +30,8 @@ t['city']=t.parent.astype(str)
 hr=pd.read_json(f'{R}/data/derived/analysis/rank_final4.json',dtype={'c':str}).set_index('c')
 cities=hr.index
 w=t.b_2025+0.5
-agg={'pop':('pop','sum'),'b26':('b_2026','sum'),'b25':('b_2025','sum'),'b22':('b_2022','sum'),'b19':('b_2019','sum'),'h26':('h_2026','sum'),'bpe':('A507_beauty_institut_beaute_onglerie','sum'),
-     'o2325':('bo_2023_2025','sum'),'c2125':('bc_2021_2025','sum'),'o1921':('bo_2019_2021','sum'),'s1921':('bs3_2019_2021','sum')}
+agg={'pop':('pop','sum'),'b26':('b_2026','sum'),'b25':('b_2025','sum'),'b22':('b_2022','sum'),'b19':('b_2019','sum'),'b_2023':('b_2023','sum'),'b_2026':('b_2026','sum'),'h26':('h_2026','sum'),'bpe':('A507_beauty_institut_beaute_onglerie','sum'),
+     'o2325':('bo_2023_2025','sum'),'c2125':('bc_2021_2025','sum'),'o1921':('bo_2019_2021','sum'),'s1921':('bs3_econ_2019_2021','sum'),'s1921_strict':('bs3_2019_2021','sum')}
 G=t.groupby('city').agg(**agg)
 for k in P: G['f_'+k]=t.assign(z=t['f_'+k]*w,w=w).groupby('city').apply(lambda s:s.z.sum()/s.w.sum())
 G['bt_pred']=t.assign(z=t.bt_pred*(t.b_2019+.5),w=t.b_2019+.5).groupby('city').apply(lambda s:s.z.sum()/s.w.sum())

@@ -5,11 +5,20 @@ f=json.load(open(f'{d}/flows.json')); s=json.load(open(f'{d}/survival.json')); g
 v0=json.load(open(f'{d}/model_v0.json')); v1=json.load(open(f'{d}/model_v1.json'))
 yrs=sorted(f['by_year'])
 flows=[{'y':int(y),'o':f['by_year'][y]['open_total'],'c':f['by_year'][y]['close_total'],'h':f['comparison_96_02A_totals'][y]['open_total']} for y in yrs]
-B=s['results']['96.02B']; A=s['results']['96.02A']
-# Excluded employer/non_employer: SIRENE caractereEmployeur is an end-of-life snapshot (immortal-time leak, solo AUC 0.59).
+import pandas as _pd
+cr_b=json.load(open(f'{d}/competing_risks.json'))['groups']
+hc=_pd.read_parquet(f'{R}/data/derived/survival/cohort.parquet',columns=['place_rm','is_company','elig_5y','surv_3y_econ','surv_5y_econ'])
+h_masks={'all':hc.index==hc.index,'shop':hc.place_rm=='salon','home':hc.place_rm=='home','company':hc.is_company==1,'sole_trader':hc.is_company==0}
+# Excluded employer/non_employer (immortal-time leak); using competing-risks economic survival (moves & same-address handovers excluded) for both Beauty and Hair (2012-2021).
 grp=[('all','All new businesses'),('shop','With a shop'),('home','Home or mobile'),('company','Company'),('sole_trader','Sole trader')]
-surv=[{'g':lab,'b3':B['3y'][k]['share_active'],'a3':A['3y'].get(k,{}).get('share_active'),'b5':B['5y'][k]['share_active'],'a5':A['5y'].get(k,{}).get('share_active'),'n':B['3y'][k]['n']} for k,lab in grp]
+surv=[]
+for k,lab in grp:
+    hm=hc[h_masks[k]]; hm5=hm[hm.elig_5y==1]
+    surv.append({'g':lab,'b3':cr_b[k]['surv_3y_econ_pct'],'a3':round(float(hm.surv_3y_econ.mean()*100),1),
+                 'b5':cr_b[k]['surv_5y_econ_pct'],'a5':round(float(hm5.surv_5y_econ.mean()*100),1),
+                 'b3_strict':cr_b[k]['surv_3y_strict_pct'],'b5_strict':cr_b[k]['surv_5y_strict_pct'],'n':cr_b[k]['n']})
 segl={'nails':'Nail bars','spa_massage':'Spa and massage','lashes_brows':'Lashes and brows','makeup':'Make-up','hair_removal_laser':'Hair removal and laser','aesthetic_medical':'Aesthetic medicine','tanning':'Tanning'}
+B=s['results']['96.02B']
 segs=[{'s':l,'n':g[k]['active'],'s3':B['3y']['segment'].get(k,{}).get('share_active')} for k,l in segl.items()]
 lab={'hs_shops':'Small shops per resident','lfood':'Cafés and restaurants per resident','sh014':'Children under 15','sh1524':'Aged 15–24','sh65':'Aged 65+','sh80':'Aged 80+','sh_imm':'Immigrant share',
  'sh_nocar':'Households without a car','sh_sec':'Second homes','ljpr':'Jobs per resident','ltour':'Tourist accommodation','ld_pole50k':'Distance to a city of 50k+','is_top10':'Biggest town within 10 km',
