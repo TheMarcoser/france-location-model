@@ -136,12 +136,12 @@ def test_backtest_and_survival_code_use_strictly_vintage_matched_inputs() -> Non
     ):
         assert fn in sources, f"Missing Mission 2 raw file {fn} in data/raw/SOURCES.md"
 
-    # 3. Hair pre-2019 backtest & rank_v2 use strictly <= 2019 vintage covariates
+    # 3. Hair pre-2019 backtest & rank_v2 use strictly <= 2019 vintage covariates via FeatureStore
     hbt = json.loads(_read("data/derived/analysis/backtest_hair_pre2019.json"))
     assert hbt["meta"]["max_covariate_year"] <= 2019
     assert all("2019" in c for c in hbt["meta"]["covariates_used"])
-    rv2 = _read("analysis/rank_v2.py")
-    assert "room_pit2019.parquet" in rv2 and "insee_hist_features.parquet" in rv2
+    rv2 = _read("locmodel/studies/hair.py")
+    assert "room_pit2019.parquet" in rv2 and "vintage_covariates" in rv2
 
     # 4. Beauty backtests (backtest.json, robust.json, survival_micro.json, lab.json) strictly <= cut-off
     bbt = json.loads(_read("data/derived/beauty/backtest.json"))
@@ -155,7 +155,7 @@ def test_backtest_and_survival_code_use_strictly_vintage_matched_inputs() -> Non
     blab = json.loads(_read("site_beauty/lab.json"))
     assert "v2016_lpop" in blab["cols"] and "v2019_lpop" in blab["cols"]
 
-    # 5. Driving backtests (backtest.json, site_driving/data.json -> val, survival.py, lab.json) strictly <= cut-off
+    # 5. Driving backtests (backtest.json, site_driving/data.json -> val, survival, lab.json) strictly <= cut-off
     dbt = json.loads(_read("data/derived/driving/backtest.json"))
     for row in dbt:
         start_yr = int(row["period"].split("-")[0])
@@ -164,8 +164,8 @@ def test_backtest_and_survival_code_use_strictly_vintage_matched_inputs() -> Non
     for row in dpg["val"]:
         start_yr = int(row["k"][:4])
         assert row["max_covariate_year"] <= start_yr, f"Driving page val look-ahead: {row}"
-    dsv = _read("driving/survival.py")
-    assert "a_pit" in dsv and "insee_hist_features.parquet" in dsv
+    dsv = _read("locmodel/studies/driving.py")
+    assert "a_pit" in dsv and "assert_vintage_columns" in dsv
     dsv_j = json.loads(_read("data/derived/driving/survival.json"))
     assert all("candidates" not in row["set"].lower() for row in dsv_j["auc"])
     dlab = json.loads(_read("site_driving/lab.json"))

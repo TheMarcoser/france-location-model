@@ -79,8 +79,12 @@ def lodo_ridge(X: pd.DataFrame, y: np.ndarray, G: np.ndarray) -> np.ndarray:
 
 
 def compare_hair(hist: pd.DataFrame) -> dict:
-    sys.path.insert(0, os.path.join(REPO, "analysis"))
-    from rank_v2 import eb_shrink_proportion, eb_shrink_rate, z_clip
+    sys.path.insert(0, REPO)
+    from locmodel.studies.hair import (
+        _eb_shrink_proportion as eb_shrink_proportion,
+        _eb_shrink_rate as eb_shrink_rate,
+        _z_clip as z_clip,
+    )
 
     md = pd.read_pickle(os.path.join(REPO, "data/derived/model/model_data.pkl"))
     md["com"] = md["com"].astype(str)
@@ -230,13 +234,13 @@ def compare_hair(hist: pd.DataFrame) -> dict:
 
 
 def compare_beauty(hist: pd.DataFrame) -> dict:
-    sys.path.insert(0, os.path.join(REPO, "beauty"))
-    import common as bcommon
+    sys.path.insert(0, REPO)
+    from locmodel.features import BEAUTY_STATIC, load_commune_base
 
-    _, t = bcommon.load()
+    _, t = load_commune_base()
     t = t.join(hist, on="com").reset_index(drop=True)
     G = t["dep_code"].astype(str).values
-    STATIC = bcommon.STATIC
+    STATIC = BEAUTY_STATIC
 
     def prep_vintage(yr: str):
         pop_v = t[f"v{yr}_pop"].clip(lower=1.0)
@@ -339,17 +343,19 @@ def compare_beauty(hist: pd.DataFrame) -> dict:
 
 
 def compare_driving(hist: pd.DataFrame) -> dict:
-    sys.path.insert(0, os.path.join(REPO, "driving"))
-    import dcommon
+    sys.path.insert(0, REPO)
+    from locmodel.config import load_config
+    from locmodel.studies.driving import load_table
 
-    t = dcommon.load().join(hist, on="com").reset_index(drop=True)
+    dcfg = load_config("driving")
+    t = load_table(dcfg).join(hist, on="com").reset_index(drop=True)
     G = t["dep_code"].astype(str).values
     pop23 = t["pop"].values
     U = t["unit"].values == 1
-    BASE, NEW = dcommon.BASE, dcommon.NEW
+    BASE, NEW = list(dcfg["features"]["base"]), list(dcfg["features"]["sector"])
 
     # Recompute vintage-matched 15km neighbour school densities using vintage populations on ALL communes!
-    t_all = dcommon.load(0).join(hist, on="com").reset_index(drop=True)
+    t_all = load_table(dcfg, minpop=0).join(hist, on="com").reset_index(drop=True)
     from scipy.spatial import cKDTree
     xy_all = t_all[["x", "y"]].astype(float).fillna(0).values
     nb_all = cKDTree(xy_all).query_ball_point(xy_all, 15.0)

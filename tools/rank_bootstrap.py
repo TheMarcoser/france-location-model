@@ -247,10 +247,10 @@ def bootstrap_hair(rng: np.random.Generator, n_boot: int) -> dict:
 def bootstrap_beauty(rng: np.random.Generator, n_boot: int) -> dict:
     """Département-clustered bootstrap of the 141-market Beauty ranking (re-fitting all 5 variants)."""
     t0 = time.time()
-    sys.path.insert(0, os.path.join(REPO, "beauty"))
-    import common as bcommon  # noqa: E402
+    sys.path.insert(0, REPO)
+    from locmodel.features import BEAUTY_STATIC, load_commune_base  # noqa: E402
 
-    _, t = bcommon.load()
+    _, t = load_commune_base()
     t = t.reset_index(drop=True)
     dep_t = t["dep_code"].astype(str).values
     unique_deps = np.sort(np.unique(dep_t))
@@ -264,7 +264,7 @@ def bootstrap_beauty(rng: np.random.Generator, n_boot: int) -> dict:
                 "ret": t[f"ret{o}"],
                 "food": t[f"food{o}"],
                 "ldh": t[f"ld_h{o}"],
-                **{k: t[k] for k in bcommon.STATIC},
+                **{k: t[k] for k in BEAUTY_STATIC},
             },
             index=t.index,
         )
@@ -369,10 +369,12 @@ def bootstrap_beauty(rng: np.random.Generator, n_boot: int) -> dict:
 def bootstrap_driving(rng: np.random.Generator, n_boot: int) -> tuple[dict, dict]:
     """Département-clustered bootstrap of the 127-market Driving ranking AND 30-market shortlist."""
     t0 = time.time()
-    sys.path.insert(0, os.path.join(REPO, "driving"))
-    import dcommon  # noqa: E402
+    sys.path.insert(0, REPO)
+    from locmodel.config import load_config  # noqa: E402
+    from locmodel.studies.driving import load_table  # noqa: E402
 
-    t = dcommon.load().reset_index(drop=True)
+    dcfg = load_config("driving")
+    t = load_table(dcfg).reset_index(drop=True)
     pop = t["pop"].values.astype(float)
     dep_t = t["dep_code"].astype(str).values
     unique_deps = np.sort(np.unique(dep_t))
@@ -388,7 +390,7 @@ def bootstrap_driving(rng: np.random.Generator, n_boot: int) -> tuple[dict, dict
                 "food": t[f"food{o}" if o != "2023" else "food2022"],
             }
         )
-        for k in dcommon.BASE + dcommon.NEW:
+        for k in list(dcfg["features"]["base"]) + list(dcfg["features"]["sector"]):
             D[k] = t[k]
         return D.values.astype(float)
 

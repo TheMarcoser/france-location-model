@@ -525,9 +525,10 @@ def main() -> None:
 
     # Validate correlations & missingness on the 2,198 towns >= 5,000 vs 2023/2025 baseline
     import sys
-    sys.path.insert(0, os.path.join(REPO, "driving"))
-    from dcommon import load as dload
-    t23 = dload(5000).set_index("com")
+    sys.path.insert(0, REPO)
+    from locmodel.config import load_config
+    from locmodel.studies.driving import load_table
+    t23 = load_table(load_config("driving"), minpop=5000).set_index("com")
     h5k = out.reindex(t23.index)
 
     diag = {}

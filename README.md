@@ -1,33 +1,70 @@
-# Business location model, France (first case: hairdressers, NAF 96.02A)
+# France Business Location Models (100horizon)
 
-Pipeline order (each script reads the previous one's output):
-1. `sirene_cov.py`: counts active establishments per commune or arrondissement from the SIRENE stock (May 2026, Hugging Face mirror Data-Gouv-ML), plus salon coordinates and commune centroids.
-2. `build2.py`: base table. Communes plus the PLM arrondissements; INSEE BPE 2025 counts, URSSAF 2025 jobs, rents 2023, geography.
-3. `feats.py`: catchment variables (population and salons in rings 0–40 km, distances to nearest salon and to 10k/50k cities, biggest town within 10 km).
-4. `addinsee.py`, `addmore.py`: census 2023 (age, sex, social class, movers), Filosofi 2023 income, housing 2023 (second homes, flats, no car), Iris 2022 foreign/immigrant shares, 10 km area averages.
-5. `model.py`: Poisson count models on all places; out-of-sample check by département; fixed-effect ceiling; gradient-boosting check.
-6. `towns.py`: OLS on log salons per resident for towns of 5,000+ (the decision market).
-7. `rank_final4.py`: city ranking (6 factors, 3,000 random weightings).
+Three public-data location studies for mainland France (communes + 45 Paris/Lyon/Marseille arrondissements, zero parent double-counting), built on a single shared, YAML-configured Python engine (`locmodel/`):
 
-Raw sources (download, not committed): SIRENE parquet (HF Data-Gouv-ML), INSEE census 2023 base_cc_evol_struct_pop_2023, FILOSOFI_CC 2023, DS_RP_LOGEMENT_PRINC_2023, base-ic-evol-struct-pop-2022, HF mirrors for the URSSAF commune×APE table, rents 2023, the commune list 2025 and refgeo.
+1. **Hairdressers & barbershops (`NAF 96.02A`)** → `site/` (`configs/hair.yaml`)
+2. **Beauty salons (`NAF 96.02B`)** → `site_beauty/` (`configs/beauty.yaml`)
+3. **Driving schools (`NAF 85.53Z`)** → `site_driving/` (`configs/driving.yaml`)
 
-To reuse for another business: change the activity code (96.02A) in `sirene_cov.py` and the dependent counts in `build2.py`; the covariates and catchment are business-agnostic.
+---
 
-## Repository layout
-- `data/raw/sirene/etablissements/naf_XX.parquet`: the full SIRENE establishment stock (1 May 2026, all 43.3M rows, open and closed), split by the first 2 digits of the activity code (68 and 47 split into parts). Columns are slimmed to activity, dates, status, address, coordinates, signs and employer flag. Load one trade with `pd.read_parquet('data/raw/sirene/etablissements/naf_96.parquet')`.
-- `data/raw/sirene/unites_legales/`: the legal-unit stock (all rows, personal first and last names dropped).
-- `data/raw/insee/`: census 2023 age/sex/class by commune and arrondissement, census 2023 housing, Iris 2022 population (foreign/immigrant), Filosofi 2023 income by commune.
-- `data/raw/other/`: commune list 2025 (centres, density grid), URSSAF jobs by commune×APE (latest), rents 2023, geographic reference (AAV), classified tourist accommodation.
-- `data/collected/`: everything gathered in the first phase: BPE 2025 by commune, populations, demographics by département and city, SIRENE flows, Étude Locale, business sales, URSSAF, web presence, and the scripts that built them.
-- `data/derived/`: hairdresser extracts and classification, commune feature tables (`feats3.pkl`, `model_data.pkl`, `towns.pkl`), model results, rankings and analysis JSON.
-- `analysis/`: scripts for the city analysis, gender classification, flows, survival, rankings and social images.
-- `site/`: the HTML report (index.html + data.json + geo.json). Serve it with `python3 -m http.server` from `site/`.
-- `social/posts/`: social media images and captions.
-- `FINDINGS.md`: results in one page.
+## Quick Start (Clean-Clone Rebuild)
 
-Note: scripts were written in a cloud workspace with absolute paths (`/home/claude/...`). Map them to this repo when re-running:
-- `sirene_raw` → `data/raw/sirene`
-- `hf` → `data/raw/other` and `data/raw/insee`
-- `barbershops` → `data/collected`
-- `model` → `data/derived/model`
-- `work` → `analysis` and `data/derived/analysis`
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt pytest
+
+# 1. Verify all three studies match docs/review/NUMBERS.md (±0.005) and all 1,330 page checks
+python3 -m locmodel verify all
+pytest -q tests
+
+# 2. Rebuild any single study end-to-end (or all three)
+python3 -m locmodel build driving && python3 -m locmodel verify driving
+python3 -m locmodel build beauty  && python3 -m locmodel verify beauty
+python3 -m locmodel build hair    && python3 -m locmodel verify hair
+# Or all three in one command:
+python3 -m locmodel build all && python3 -m locmodel verify all
+```
+
+> Pass `--fast` to `python3 -m locmodel build driving --fast` to skip the slow 24-grid backtest matrix when regenerating pages/rankings only.
+
+---
+
+## Shared Engine Architecture (`locmodel/`)
+
+Every study runs through the same guarded modules:
+
+- `locmodel/config.py`: loads and validates `configs/{driving,beauty,hair}.yaml` (NAF codes, feature lists, backtest windows, ranking variants, shortlist catalysts, ledger targets).
+- `locmodel/geo.py`: COG 2025 commune harmonisation, PLM 45-arrondissement naming & double-count assertions (`assert_no_plm_double_count`), and 15 km `cKDTree` spatial lags.
+- `locmodel/features.py`: vintage-tagged `FeatureStore` backed by `data/derived/insee_hist_meta.json` and `insee_hist_features.parquet`. Any backtest requesting a covariate with `max_year > cutoff_year` or an un-dated column raises `VintageLeakError`.
+- `locmodel/panel.py`: NAF-agnostic SIRENE point-in-time stock/flow builder, legal-form split, consistent physical-shop mask (never using snapshot-only NAF 2025 or `caractereEmployeur` for historical survival/growth), and BODACC-validated competing-risks wrapper (`tools/competing_risks.py`).
+- `locmodel/validate.py`: 96-fold leave-one-département-out (LODO) CV, predicted-quintile growth, and paired département-clustered bootstrap CIs.
+- `locmodel/models.py`: OLS, standardised `RidgeCV`, `HistGradientBoosting`, blends, and growth annualisation.
+- `locmodel/rank.py`: multi-variant ranking (best/worst variant spread) and shortlist tiering.
+- `locmodel/export.py`: study build dispatcher and automated ledger verifier (`verify_study_ledger` + `tools/check_page_numbers.py`).
+- `locmodel/studies/{driving,beauty,hair}.py`: thin study-specific builders driving each site's outputs from its YAML config.
+
+---
+
+## Upstream Data & Specialized Modules
+
+- **Historical INSEE vintage builder (strictly `<= cut-off` covariates):** `python3 tools/build_historical_insee.py` (rebuilds `data/derived/insee_hist_features.parquet` & `insee_hist_meta.json` from `data/raw/insee_hist/`).
+- **Département-clustered rank bootstrap (200 refits per study):** `python3 tools/rank_bootstrap.py` (rebuilds `data/derived/rank_bootstrap.json`).
+- **Snapshot leakage detector:** `python3 tools/leak_audit.py` (rebuilds `data/derived/leak_audit.json`).
+- **Hair address-level survival scorer (CLI, JSON+Parquet, zero pickle):** `python3 survival/score_address.py --lat 43.6047 --lon 1.4442 --com 31555 --form company --sign`.
+- **Full source register & licences:** see [`data/raw/SOURCES.md`](data/raw/SOURCES.md).
+- **Archived study scripts:** superseded per-study scripts moved in Round 3 Mission 4 live in [`legacy/`](legacy/README.md).
+
+---
+
+## Repository Layout
+
+- `locmodel/` & `configs/`: shared location-modelling engine and YAML configs for Hair, Beauty, and Driving.
+- `site/`, `site_beauty/`, `site_driving/`: static client-facing HTML reports + `data.json` + interactive `lab.json` (generated by `locmodel`; never hand-edited).
+- `data/raw/`: raw open-data extracts (SIRENE 1 May 2026 split by NAF prefix, INSEE RP 2016/2019/2023, Filosofi 2016/2018/2019/2023, BPE 2025, Sécurité routière register, URSSAF 2025, BODACC sample). All files `< 100 MB`; every file documented in `data/raw/SOURCES.md`.
+- `data/derived/`: model inputs, backtests, rankings, survival cohorts, and verification artifacts.
+- `tools/`: verification & audit scripts (`check_page_numbers.py`, `leak_audit.py`, `competing_risks.py`, `build_historical_insee.py`, `rank_bootstrap.py`).
+- `tests/`: automated pytest suite run on every push/PR by `.github/workflows/checks.yml` (`test_locmodel.py`, `test_claims.py`, `test_leak_audit.py`, `test_hair_m4.py`, `test_m4_rank_uncertainty.py`, `test_m3_lab_and_site.py`).
+- `docs/review/`: audit trails (`NUMBERS.md`, `CLAIMS.md`, `CATALYSTS.md`, `VINTAGE_BACKTESTS_M2.md`, `CLIENT_CHANGES.md`, `UNVERIFIED.md`, `ROUND2.md`, `ROUND3.md`).
+- `legacy/`: archived per-study scripts superseded by `locmodel/`.
+- `social/posts/`: social media visuals and verified captions (`legendes.md`).
