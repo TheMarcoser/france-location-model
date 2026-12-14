@@ -129,30 +129,30 @@ def test_active_scripts_free_of_fixed_leaks():
     be = open(os.path.join(REPO, "analysis", "beauty_extract.py"), encoding="utf-8").read()
     assert 'n25.eq("96.21G")' not in be and 'n25.eq("96.21H")' not in be
 
-    # 2. beauty/export_page.py must NOT export employer / non_employer survival rows
-    ep = open(os.path.join(REPO, "beauty", "export_page.py"), encoding="utf-8").read()
+    # 2. locmodel/studies/beauty.py must NOT export employer / non_employer survival rows
+    ep = open(os.path.join(REPO, "locmodel", "studies", "beauty.py"), encoding="utf-8").read()
     assert "'employer'" not in ep and '"employer"' not in ep
     assert "'non_employer'" not in ep and '"non_employer"' not in ep
 
-    # 3. beauty/survival_micro.py must use point-in-time stocks (no ld_b2019 in town feature list, no noxy)
-    sm = open(os.path.join(REPO, "beauty", "survival_micro.py"), encoding="utf-8").read()
-    assert "noxy" not in sm
-    assert "ld_b_pit" in sm
-    assert "replace('[ND]','')" in sm or 'replace("[ND]", "")' in sm
+    # 3. locmodel/studies/beauty.py survival must use point-in-time stocks (no noxy, masks [ND])
+    assert "noxy" not in ep
+    assert "ld_b_pit" in ep
+    assert "replace('[ND]','')" in ep or 'replace("[ND]", "")' in ep
 
-    # 4. driving/survival.py must not use 2019 stock on 2013-18 train or 2026 register cps
-    ds = open(os.path.join(REPO, "driving", "survival.py"), encoding="utf-8").read()
-    assert "a_2019" not in ds
-    assert "'cps'" not in ds and '"cps"' not in ds
-    assert "a_pit" in ds
+    # 4. locmodel/studies/driving.py survival must not use 2019 stock on 2013-18 train or 2026 register cps
+    ds = open(os.path.join(REPO, "locmodel", "studies", "driving.py"), encoding="utf-8").read()
+    ds_surv = ds[ds.index("def run_survival"):ds.index("def run_backtest")]
+    assert "a_2019" not in ds_surv
+    assert "'cps'" not in ds_surv and '"cps"' not in ds_surv
+    assert "a_pit" in ds_surv
 
     # 5. survival/train_models.py must not feed snapshot leaks into model feature lists
     hm = open(os.path.join(REPO, "survival", "train_models.py"), encoding="utf-8").read()
     for banned in ("activitePrincipaleNAF25", "caractereEmployeur", "trancheEffectifs"):
         assert banned not in hm, f"Banned snapshot field {banned} found in survival/train_models.py"
 
-    # 6. analysis/rank_arr_fix.py must not use NAF25 for historical shop growth
-    rf = open(os.path.join(REPO, "analysis", "rank_arr_fix.py"), encoding="utf-8").read()
+    # 6. locmodel/studies/hair.py must not use NAF25 for historical shop growth
+    rf = open(os.path.join(REPO, "locmodel", "studies", "hair.py"), encoding="utf-8").read()
     assert "96.21G" not in rf and "96.21H" not in rf
 
 

@@ -157,6 +157,17 @@ Full 60-item live audit in [`docs/review/CATALYSTS.md`](CATALYSTS.md) (checked l
 - **Driving Test-Wait Box (`site_driving/template.html` → `driving/export_page.py`):**
   - **Factual error fixed:** Replaced `"The 2026 budget plans 150 more inspectors."` with `"The government opened 80 inspector exam posts in 2026 (after 108 in 2025), short of the 150+ inspectors unions and driving schools called for."` (verified against National Assembly `17-15785QE` June 2026, `17-13908QE` Mar 2026, and Senate `qSEQ260207507` government answer May 2026 — `150` was the SNICA-FO union / rejected amendment demand). Added Senate Q&A citation and labelled Ouest-France MCETV explicitly as `(press)`.
 
+---
+
+## 8. Round 3 Mission 4 — Shared `locmodel/` Engine & YAML Configs (`2026-12-14`)
+
+Consolidated Driving, Beauty, and Hair into a single shared Python engine (`locmodel/`) configured by `configs/{driving,beauty,hair}.yaml` (`python3 -m locmodel build all && python3 -m locmodel verify all`), with hard `VintageLeakError` and PLM double-count guards tested in `tests/test_locmodel.py`, and archived superseded per-study scripts in `legacy/{driving,beauty,hair}/`.
+
+- **Hair (`site/data.json`, `site/index.html`):** Byte-for-byte identical rebuild (`diff = 0.0000` on all 9 ledger targets). **Zero client-facing changes.**
+- **Beauty (`site_beauty/data.json`, `site_beauty/index.html`, `site_beauty/lab.json`):** Byte-for-byte identical rebuild (`diff = 0.0000` on all 10 ledger targets). **Zero client-facing changes.**
+- **Driving (`site_driving/data.json`, `site_driving/index.html`, `site_driving/lab.json`):** Reproduces all 10 ledger targets with `diff = 0.0000`. Re-running the 5-variant growth ensemble (which had last been run at commit `c82f3f0`) under current `scikit-learn` `HistGradientBoostingRegressor` shifted the tree variant by `~0.15%`, causing a minor within-top-10 tie-break swap (`Marseille 11e` `#6 → #9`, `25.2% → 25.0%`; `Ivry-sur-Seine` `#7 → #6`, `Issy-les-Moulineaux` `#8 → #7`, `Paris 13e` `#9 → #8`). **Zero top-10 membership changes and zero shortlist tier or order changes** (`Recommended #1–#4` remain `Marseille 3e`, `Ivry-sur-Seine`, `Sarcelles`, `Argenteuil`).
+
+
 
 
 
