@@ -120,7 +120,7 @@ nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);
 <p class="lede">Driving schools (activity code 85.53Z). We ranked <span id="nunits"></span> markets, the largest cities plus every arrondissement of Paris, Lyon and Marseille, by how fast their driving-school market is forecast to grow. Before trusting the forecast we fitted it on 2019 data and checked it against what happened next, and we ran a tournament of nine model types to find the best one. Then we checked each leading place against the official register of approved schools, which publishes every school's candidates and pass rate.</p>
 <div class="kpis" id="kpis"></div>
 <h2>Shortlist</h2>
-<p class="small">Order: checks passed, then forecast rank. <b>Stable</b>: in the top 40 under all five forecast variants. <b>Demand</b>: the town's median approved school presents more first-time car-test candidates than in the median ranked market (<span id="mcps"></span>). <b>Beatable</b>: the town's schools pass fewer candidates first time than in the median market (<span id="mpass"></span>); every school's pass rate is on the official map, so a better school can win customers. Demand and Beatable are business judgements, not model results. When we re-fit the entire pipeline on 200 resamples of French départements, <span id="bRkStab"></span> of the raw forecast top 10 stay in the top 20 in 8 out of 10 resamples, while <span id="bShStab"></span> of the shortlist top 10 stay in the shortlist top 20 (binary cutoffs can shift borderline places).</p>
+<p class="small">Order: checks passed, then forecast rank. <b>Stable</b>: in the top 40 under all five forecast variants. <b>Demand</b>: the town's median approved school presents more first-time car-test candidates than in the median ranked market (<span id="mcps"></span>). <b>Beatable</b>: the town's schools pass fewer candidates first time than in the median market (<span id="mpass"></span>); every school's pass rate is on the official map, so a better school can win customers. Demand and Beatable are business judgements, not model results. <b>Shortlist range (80%)</b> depends on which départements trained the model (200 resamples re-fitting the entire pipeline; uncertainty in the estimated model, not each town's own counts): <span id="bRkStab"></span> of the raw forecast top 10 stay in the top 20 in 8 out of 10 resamples, while <span id="bShStab"></span> of the shortlist top 10 stay in the shortlist top 20 (binary cutoffs can shift borderline places).</p>
 <div id="short"></div>
 </div></header>
 <nav class="scroll" aria-label="Sections"><a href="#lab">Model lab</a><a href="#models">Model tournament</a><a href="#test">Does it work?</a><a href="#survival">Survival</a><a href="#ranking">Top 30</a><a href="#arr">Paris, Lyon, Marseille</a><a href="#market">Market</a><a href="#drivers">Drivers</a><a href="#sources">Sources</a></nav>
@@ -159,7 +159,7 @@ nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);
 </div>
 <div id="paneG" hidden>
 <h3>Backtest: actual growth by fifth of the forecast</h3>
-<p class="small">The forecast uses only data from the start of the period. Bars show what actually happened, for all towns (left) and for the markets with 10+ establishments (right).</p>
+<p class="small">The forecast uses start-of-period business and high-street counts paired with 2023–2025 census and equipment controls (see Limits). Bars show what actually happened, for all towns (left) and for the markets with 10+ establishments (right).</p>
 <div class="grid2 tight"><div><div class="qb" id="gQt"></div><div class="ql"><span>Lowest forecast</span><span>Highest</span></div></div><div><div class="qb" id="gQu"></div><div class="ql"><span>Lowest forecast</span><span>Highest</span></div></div></div>
 <h3 style="margin-top:22px">Ranking with your settings: top 20 markets, next 4 years</h3>
 <div class="scroll"><table id="gRank"><thead><tr><th class="n">#</th><th>Place</th><th class="n">Forecast</th><th class="n">Per 10k now</th><th class="n">Published #</th></tr></thead><tbody></tbody></table></div>
@@ -210,7 +210,7 @@ nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);
 
 <section class="band" id="test"><div class="wrap">
 <h2>The real test: fitted on the past, checked against what happened next</h2>
-<p>Markets with at least 10 establishments, split into fifths by what the model predicted using only data available at the start. The bars show how much their driving-school market actually grew. Each département was predicted by a model that had not seen it.</p>
+<p>Markets with at least 10 establishments, split into fifths by what the model predicted using start-of-period business and high-street counts paired with slow-moving 2023–2025 census and equipment controls (see Limits). The bars show how much their driving-school market actually grew. Each département was predicted by a model that had not seen it.</p>
 <div class="mults" id="mults"></div>
 <div class="grid2">
 <div>
@@ -241,15 +241,15 @@ nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);
 <p class="small" style="margin-top:6px">All mainland openings (moves and same-address handovers not counted as failures: 24% of closures are moves and 8% are handovers, 55.5% backed by official court-published business sales). Raw address-ID survival is 85% for companies and 65% for sole traders.</p>
 <h3 style="margin-top:18px">Isolated openings survive less often</h3>
 <div id="dose"></div>
-<p class="small" style="margin-top:8px">3-year economic survival by driving-school establishments open within 1 km at the opening date (geocoded openings).</p>
+<p class="small" style="margin-top:8px">3-year economic survival (moves and same-address handovers excluded) by driving-school establishments open within 1 km at the opening date (geocoded openings).</p>
 <p style="margin-top:14px"><b>So:</b> use the ranking to choose the town, open as a company with premises, and don't fear a street that already has schools.</p>
 </div>
 </div></section>
 
 <section class="band" id="ranking"><div class="wrap">
 <h2>Top 30 of <span class="nunits2"></span> markets by forecast growth</h2>
-<p class="small">Forecast: expected growth in driving-school establishments over the next 4 years, averaged over five variants. <b>5 variants</b>: best and worst rank across those five model specifications on the full dataset. <b>80% range</b>: rank interval when the full model is re-fitted on 200 resamples of French départements. Approved: schools in the official register (model expectation in brackets). Median school: first-time car-test candidates of the town's median approved school.</p>
-<div class="scroll"><table id="units"><thead><tr><th class="n">#</th><th>Place</th><th class="n">Forecast</th><th class="n">5 variants</th><th class="n">80% range</th><th class="n">Approved</th><th class="n hide-s">Per 10k</th><th class="n">Median school</th><th class="n">Pass rate</th><th class="n hide-s">2023–26</th></tr></thead><tbody></tbody></table></div>
+<p class="small">Forecast: expected growth in driving-school establishments over the next 4 years, averaged over five variants. <b>Model variants</b>: depends on model choice — best and worst rank across those five model specifications on the full dataset. <b>Model range (80%)</b>: depends on which départements trained the model — 80% rank interval when the full model is re-fitted on 200 resamples of French départements (uncertainty in the estimated model, not each town's own counts). Approved: schools in the official register (model expectation in brackets). Median school: first-time car-test candidates of the town's median approved school.</p>
+<div class="scroll"><table id="units"><thead><tr><th class="n">#</th><th>Place</th><th class="n">Forecast</th><th class="n">Model variants</th><th class="n">Model range (80%)</th><th class="n">Approved</th><th class="n hide-s">Per 10k</th><th class="n">Median school</th><th class="n">Pass rate</th><th class="n hide-s">2023–26</th></tr></thead><tbody></tbody></table></div>
 <p class="small" style="margin-top:8px" id="smallL"></p>
 </div></section>
 
@@ -332,7 +332,7 @@ S.forEach(s=>{if(s.tier!==last){h+=`<div class="tierrow">${esc(s.tier)}</div>`;l
  const c=(ok,l)=>`<span class="${ok?'y':'x'}">${l}</span>`;
  const note=`Median school ${fmt(s.cps)} candidates · first-time pass ${P0(s.pass1)} · ${s.reg} approved schools (model expects ${s.reg_exp.toFixed(0)}) · income €${fmt(s.wmed)}`;
  const btxt=s.b90>30?`#${s.b10}–30+`:`#${s.b10}–${s.b90}`;
- h+=`<div class="sl"><span class="no">${s.final}</span><span class="pl"><b>${esc(s.name)}</b><span>${esc(s.dep)} · forecast rank ${s.rank} of ${D.n_units} · 80% shortlist ${btxt}</span></span>
+ h+=`<div class="sl"><span class="no">${s.final}</span><span class="pl"><b>${esc(s.name)}</b><span>${esc(s.dep)} · forecast rank ${s.rank} of ${D.n_units} · Shortlist range (80%): ${btxt}</span></span>
  <span><div class="gbar"><i style="width:${(100*s.forecast_pct/gmax).toFixed(1)}%"></i></div><div class="gv">+${s.forecast_pct.toFixed(0)}% · worst variant ${s.worst}</div></span>
  <span class="ck ckc">${c(s.c_stable,'Stable')}${c(s.c_demand,'Demand')}${c(s.c_weak,'Beatable')}</span>
  <span class="note nt">${esc(note)}${s.watch?` <em>${esc(s.watch[0].toUpperCase()+s.watch.slice(1))}.</em>`:''}</span></div>`});
