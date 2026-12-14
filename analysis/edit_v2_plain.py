@@ -71,16 +71,32 @@ keep['Paris 15e'].update(
     w="The population is flat (0.0% a year in 2019–22), rents are Paris rents, and there are already 25 men's salons. Choose the street, not just the arrondissement.")
 keep['Rennes'].update(
     why="243 hairdressers against about 286 expected (15% fewer). 48% of residents are aged 15–39 and there are 32 students per 100 residents. 94% of the 51 shop salons opened in 2019–21 were still running three years later, and shop salons grew from 210 to 231 in five years.",
+    ch=[["EuroRennes, the station district: about 1,500 homes and 16,300 m² of shops and restaurants planned (Territoires Rennes public developer).", "https://www.territoires-rennes.fr/les-projets/eurorennes"],
+        ["Blosne Est: major urban renewal with new housing and shops under way until 2030 (Rennes Métropole).", "https://ici.rennes.fr/actualites/2025-07-08-le-projet-urbain-du-blosne/"],
+        ["A city study presented in September 2026 counted 5.9 million unique visitors to the city centre in 2025 (local press report).", "https://www.economiematin.fr/veille-locale-35-rennes-une-etude-estime-a-5-9-millions-le-nombre-de-visiteurs-du-centre"],
+        ["In summer 2025, 53% of surveyed city-centre merchants saw fewer visitors and blamed roadworks (local press report).", "https://www.breizh-info.com/2025/07/25/249414/bilan-des-soldes-a-rennes-ete/"]],
     w="Already 46 men's salons, and 64 shop salons closed in five years: a real, contested market. Income is below the national median, and city-centre roadworks hit footfall in 2025.")
 keep['Clamart'].update(
     why="The model expects about 53 hairdressers; Clamart has 39, so 26% fewer than towns like it. Only 3 men's salons for about 19,000 residents aged 15–39. Population grew 3.3% a year in 2019–22, the fastest in the top 10.",
+    ch=[["ZAC Panorama, on the former EDF research site, is built around shops at the foot of buildings; a second phase (Panorama 2) went through environmental review in June 2025.", "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/2025-06-11_clamart_92_-_amenagement_zac_panorama_2_avis_signe_.pdf"],
+        ["A project to finish Panorama adds about 435 flats and 18 houses, with shops on the ground floor.", "https://www.drieat.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/f01122p0250.pdf"],
+        ["Trivaux-Garenne renewal: 700+ homes for sale and 350+ social homes, last buildings due December 2027, about 1,000 m² of shops (2021 plan).", "https://www.clamart.fr/sites/default/files/LA_MAIRIE/Democratie_locale/Copil/Trivaux/CR%20Copil%20TG%2011%20fevrier%202021.pdf"],
+        ["Grand Paris Express line 15 Sud (station Fort d'Issy–Vanves–Clamart) is scheduled to open in 2027 (official Société des grands projets calendar, November 2026).", "https://www.grandparisexpress.fr/gpe-avance"]],
     w="Salon shops have barely grown in five years (44 in 2021, 46 now) and 4.4% closed in the last 12 months. 6 of the 7 opened in 2019–21 lasted three years: small numbers, so treat with care. Few students, and many residents work in Paris and may get their hair cut there.")
 keep['Villejuif'].update(
     v="A clear gap and a new metro, but few salons have opened there yet.",
     why="36 hairdressers against about 46 expected (21% fewer), with only 1 men's salon for about 24,000 residents aged 15–39. Population grew 2.2% a year in 2019–22.",
+    ch=[["Line 14 has served Villejuif–Gustave Roussy since 18 January 2025; Line 15 Sud is scheduled to join the station in 2027.", "https://www.grandparisexpress.fr/gpe-avance"],
+        ["Campus Grand Parc: an 82-hectare health and research district around Gustave Roussy; its first flagship lab building (The Hive, ~25,000 m²) was delivered in October 2025 and opened its innovation centre in March 2026.", "https://www.villejuif.fr/vie-municipale/urbanisme-et-grands-projets/grands-projets-durbanisme/campus-grand-parc"],
+        ["About 300 homes (Lot D1B, first residential block of Campus Grand Parc) launched at the foot of the Gustave Roussy metro station (city 2025 plan).", "https://www.villejuif.fr/presse/les-grands-projets-2025"],
+        ["Shop rents average about €327 per m² per year (range €177–555), from listings.", "https://unemplacement.com/local-commercial/val-de-marne-94/villejuif-94800"]],
     w="Shop salons barely grew in five years (35 in 2021, 37 now). Only 4 opened in 2019–21; all lasted three years, but that is too few to judge. Resale prices in Val-de-Marne are among the highest (median €62,000).")
 keep['Cergy'].update(
     why="About 49 hairdressers against 62 expected (21% fewer). A very young customer base: 43% of residents aged 15–39 and 34 students per 100 residents. Shop salons went from 39 to 47 in five years, with 25 openings and 17 closures.",
+    ch=[["ZAC Grand Centre: 3,000 homes, 60,000 m² of offices and 25,000 m² of shops planned in the city centre.", "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/2024-09-18_cergy_95_zac_grand_centre_avis_delibere.pdf"],
+        ["146 homes under construction at 5 boulevard de l'Oise next to the Cergy-Préfecture RER station, delivery scheduled for March 2029 (Cergy-Pontoise agglomeration).", "https://13commeune.fr/actualite/top-depart-pour-les-travaux-du-projet-residentiel-boulevard-de-loise/"],
+        ["Les 3 Fontaines is the largest shopping centre its owner Hammerson holds in France, at the heart of the Grand Centre (trade press).", "https://www.lsa-conso.fr/herve-deniau-prend-la-direction-du-centre-commercial-les-3-fontaines,298506"],
+        ["Neighbourhood shopping is fragile: the Franprix in Les Touleuses only reopened in October 2026, after three years closed (press report).", "https://www.economiematin.fr/?p=236075"]],
     w="6.5% of shop salons closed in the last 12 months, the highest in the top 10. Income is below the national median (€22,560) and a quarter of residents are poor: prices have to fit students. There are already 9 men's salons. Much of the shopping sits in one mall, so the exact premises matter more than the town average.")
 keep['Paris 12e'] = dict(
     v="Well-off and steady: salons opened there have lasted, and a large new district is planned.",
@@ -94,8 +110,8 @@ keep["Villeneuve-d'Ascq"] = dict(
     v="A university town with too few salons, where new ones have lasted.",
     why="53 hairdressers against about 64 expected (17% fewer). It hosts large university campuses: 65 students per 100 residents, the most in the top 10. All 11 shop salons opened in 2019–21 lasted three years, and only 2.3% closed in the last 12 months.",
     ch=[["Grand Angle, the city-centre renewal around the Hôtel de Ville district, has works running through 2026 and into 2027.", "https://www.villeneuvedascq.fr/sites/default/files/2026-08/chantiers_dete_2026.pdf"],
-        ["The V2 shopping centre reopened after 13 months of renovation; its owners present it as a driver of Grand Angle.", "https://www.lsa-conso.fr/le-centre-commercial-v2-devoile-sa-nouvelle-identite-home-sweet-home-a-villeneuve-d-ascq,295811"],
-        ["The neighbouring Leroy Merlin site is planned to become a new mixed district, Novéa Parc.", "https://www.lejournaldesentreprises.com/article/aventim-ceetrus-et-nhood-devoilent-novea-parc-un-nouveau-quartier-dans-lagglomeration-lilloise-2122734"]],
+        ["The V2 shopping centre reopened after 13 months of renovation; its owners present it as a driver of Grand Angle (trade press).", "https://www.lsa-conso.fr/le-centre-commercial-v2-devoile-sa-nouvelle-identite-home-sweet-home-a-villeneuve-d-ascq,295811"],
+        ["The neighbouring Leroy Merlin site is planned to become a 4-hectare mixed district, Novéa Parc (works starting 2026, phased delivery to 2031).", "https://www.nhood.fr/actus-presse/novea-parc-un-demonstrateur-du-savoir-faire-d-aventim-de-ceetrus-et-de-nhood-en-matiere-de-regeneration-urbaine"]],
     w="Income is below the national median (€23,900) and students leave in summer. Much of the shopping is in the V2 centre, so the premises matter more than the town average.",
     fit="An affordable barbershop for students and young workers, near the campuses or the Hôtel de Ville metro.")
 keep['Strasbourg'] = dict(
@@ -103,13 +119,13 @@ keep['Strasbourg'] = dict(
     why="A large city (about 294,000 residents) where shop salons grew from 384 to 436 in five years and only 2.1% closed in the last 12 months. 94% of the 86 shop salons opened in 2019–21 lasted three years. 42% of residents are aged 15–39.",
     ch=[["Deux-Rives: work started in September 2025 on 516 homes, with residents due by 2029; about 9,000 homes and 8,500 jobs are planned in the long run.", "https://www.strasbourg.eu/zac-deux-rives"],
         ["The Esplanade shopping centre is being modernised: the council approved the plan in December 2025, with actions set for 2026–2032.", "https://www.strasbourg.eu/redynamisation-centre-commercial-esplanade"],
-        ["The Rosa-Luxemburg footbridge will link the city centre and the Deux-Rives districts on foot and by bike.", "https://www.strasbourg.eu/-/la-passerelle-rosa-luxembourg-prend-forme"]],
+        ["The Rosa-Luxemburg footbridge, due to open in early 2027, will link the city centre and the Deux-Rives districts on foot and by bike.", "https://www.strasbourg.eu/-/la-passerelle-rosa-luxembourg-prend-forme"]],
     w="It already has more hairdressers than the model expects (405 against about 374) and 36 men's salons, and income is low (€21,980 median). It ranks on survival and momentum, not on room: the neighbourhood decides.",
     fit="A barbershop in a growing district such as Deux-Rives, or near the Esplanade campus, aimed at students and young workers.")
 keep['Versailles'] = dict(
     v="The richest place in the top 10: few closures, but little movement.",
     why="The highest median income in the top 10 (€38,530). 82 hairdressers against about 92 expected (10% fewer), and only 1.2% of shop salons closed in the last 12 months, the lowest in the top 10.",
-    ch=[["The Versailles-Chantiers station area is planned as a mixed district, with offices and ground-floor shops on one block and homes and services on another (plan published in 2019).", "https://garesetconnexions.sncf/sites/default/files/2019-10/dp_nouveau_quartier_gare_versailles_chantiers_09.2019.pdf"],
+    ch=[["The Versailles-Chantiers station area is being redeveloped as a mixed district alongside the future Grand Paris Express Line 18 station (scheduled for 2030; civil works running 2023–2026).", "https://www.versailles.fr/1397/decouvrir-versailles/les-grands-projets/la-ligne-18-du-grand-paris-sur-les-rails.htm"],
         ["About 16,500 m² of homes around a new square facing the station are planned for 2026–2032 (neighbourhood council, November 2023).", "https://www.versailles.fr/fileadmin/www.versailles.fr/MEDIA/Mairie/Conseils_de_quartiers/Chantiers/Comptes-rendus/2023/CR-Chantiers_09-11-23.pdf"],
         ["Terres de Versailles: a 20-hectare garden-city district on the former Pion barracks.", "https://www.icade.fr/newsroom/communiques/presentation-du-projet-terres-de-versailles-laureat-de-l-appel-a-projet-pour-l-amenagement-de-l-ancienne-caserne-de-versailles-pion.pdf"]],
     w="A quiet market: shop salons barely moved in five years (86 to 87), with 16 openings and 15 closures, and 10 of the 12 opened in 2019–21 lasted three years. Fewer young residents (34% aged 15–39) than the other top places.",
@@ -119,7 +135,7 @@ keep['Paris 13e'] = dict(
     why="About 181,000 residents and 1,092 residents per salon, against 670 in the 12e and 792 in the 15e. Shop salons grew from 153 to 172 in five years, and 93% of the 28 opened in 2019–21 lasted three years.",
     ch=[["Paris Rive Gauche, the city's largest urban project (130 hectares), plans 405,000 m² of business and retail space.", "https://www.paris.fr/pages/paris-rive-gauche-13e-la-plus-grande-transformation-urbaine-de-la-capitale-28851"],
         ["The Bruneseau project, the last sector of Paris Rive Gauche, went to the arrondissement council in June 2026.", "https://cdn.paris.fr/paris/2026/06/11/ordre-du-jour-definitif-ca-du-8-juin-2026-CUoO.pdf"],
-        ["Works on rue Bruneseau continue for the Tzen 5 bus line.", "https://www.iledefrance-mobilites.fr/en/le-reseau/projets/tzen5/tzen5-travaux-paris13"]],
+        ["Works on avenue de France and rue Bruneseau run from November 2026 to March 2027 for the Tzen 5 bus line (service opening scheduled for late 2027).", "https://mairie13.paris.fr/pages/les-travaux-de-voirie-en-cours-dans-le-13e-13084"]],
     w="4.7% of shop salons closed in the last 12 months, and income (€28,570) is lower than in western Paris. The model expects only slightly more salons than it has (166 against about 173).",
     fit="A barbershop for students and young workers near Paris Rive Gauche or Place d'Italie.")
 top10 = [x['ville'] for x in D['rank'][:10]]
@@ -127,8 +143,11 @@ assert set(top10) == set(keep), (top10, list(keep))
 D['cities'] = keep
 json.dump(D, open(DP, 'w'), ensure_ascii=False, separators=(',', ':'))
 
-# ---------- page text
+# ---------- page text (one-time v1 -> v2 HTML migration; already applied if 'Salons with staff' is absent)
 t = open(HP).read()
+if "const svv=[['Salons with staff'" not in t:
+    print('top10', top10, '(HTML already migrated; site/data.json updated)')
+    raise SystemExit(0)
 def rep(a, b):
     global t
     assert t.count(a) == 1, (t.count(a), a[:90]); t = t.replace(a, b)

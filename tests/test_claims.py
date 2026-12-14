@@ -180,3 +180,25 @@ def test_claims_register_exists_and_complete() -> None:
     assert "## 4. Social Posts" in claims
     assert "| **Total** |" in claims
 
+
+def test_catalysts_register_and_fixed_external_claims() -> None:
+    cat = _read("docs/review/CATALYSTS.md")
+    assert "## 1. Hairdressers" in cat
+    assert "## 2. Beauty Salons" in cat
+    assert "## 3. Driving Schools" in cat
+    assert "2026-12-14" in cat
+
+    hair = _read("site/data.json")
+    assert "2024-12-16_Communique_de_Presse_Grandsprojets2025.pdf" not in hair, "Dead 404 Villejuif PDF returned"
+    assert "info.fr/cergy-travaux-lances-146-logements" not in hair, "AI aggregator info.fr URL returned"
+    assert "lejournaldesentreprises.com" not in hair, "Unreachable paywall URL returned"
+
+    beauty = _read("site_beauty/data.json")
+    assert "Aulnay–Val Francilia slipped to 2029" in beauty
+    assert "Summer 2027" in beauty
+
+    driving = _read("site_driving/index.html")
+    assert "The 2026 budget plans 150 more inspectors." not in driving, "False 150-inspector claim returned"
+    assert "80 inspector exam posts in 2026" in driving
+
+

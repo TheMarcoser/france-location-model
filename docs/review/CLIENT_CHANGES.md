@@ -139,5 +139,24 @@ Replaced all 2023–2025 census, Filosofi, and BPE covariates used in every hist
   - `#survival` micro-level AUC (`2013–18` train `v2016` → `2019–22` test `v2019`): type only `0.655`, `+town` `0.666 → 0.663` (GB `0.645 → 0.656`), `+1 km` `0.665 → 0.663` (GB `0.646 → 0.652`); prose tightened `"worse in trees"` → `"flat or worse in trees"`.
   - `#lab`, `#test`, `#sources`, `#limits`: Updated identically to Beauty for strictly pre-cut-off historical vintages.
 
+---
+
+## 7. Round 3 Mission 3 — Live Catalyst, City-Profile & Source Verification (`2026-12-14`)
+
+Full 60-item live audit in [`docs/review/CATALYSTS.md`](CATALYSTS.md) (checked live on `2026-12-14` against official public sources first).
+
+- **Beauty Shortlist Tier Changes (2 cities moved tiers via `beauty/shortlist.py` → `beauty/export_page.py`):**
+  - **Aulnay-sous-Bois (`Recommended #4` → `Conditional #11`):** Official Société des Grands Projets calendar (`grandparisexpress.fr/gpe-avance`, Nov 2026) moved Line 16 Phase 2 (`Parc du Blanc-Mesnil ↔ Noisy-Champs`, including `Aulnay–Val Francilia`) from `2027–28` to **`2029`** (outside the `2026–2028` catalyst window), and ZAC Savigny was only created/conceded in late 2025–Dec 2026. `c_catalyst` flipped `True → False` (`checks` `3 → 2`). Beauty now has **5 Recommended** cities (`Champigny-sur-Marne`, `Lyon 7e`, `Saint-Nazaire`, `Clichy`, `Créteil`).
+  - **Le Blanc-Mesnil (`Downgraded #15` → `Conditional #8`):** Official SGP calendar (`grandparisexpress.fr/gpe-avance` & `/ligne-16`, Nov 2026) confirmed Line 16 Phase 1 terminates at **`Parc du Blanc-Mesnil` in `2028`** (inside the `2026–2028` window), alongside ZAC Centre-Ville renewal through 2028. `c_catalyst` flipped `False → True` (`checks` `1 → 2`); remains `Conditional` because median income (`€19,630`) is below the `€20,000` spending-power threshold.
+  - **Lyon 7e (stays `Recommended #2`):** Official SYTRAL page (`sytral-mobilites.fr`) updated Tramway T10 opening from `"late 2026"` to **`Summer 2027`** (`Été 2027`, still inside `2026–2028`); `field_extra.json` updated.
+  - **Drancy, Marseille 3e, Saint-Nazaire, Colombes, Évry-Courcouronnes, Nantes:** Field notes updated with exact live official timetables (no tier changes).
+  - **Interactive `#lab` chips (`site_beauty/template.html`):** Swapped `'Aulnay-sous-Bois'` → `'Clichy'` in default quick-search chips.
+- **Hair City Profiles (`analysis/edit_v2_plain.py` → `analysis/export_bootstrap_hair.py`):**
+  - **Dead/unreachable URLs replaced:** Villejuif dead HTTP 404 PDF → `villejuif.fr/presse/les-grands-projets-2025`; Villeneuve-d'Ascq unreachable paywall (`lejournaldesentreprises.com`) → official Nhood/MEL consortium Novéa Parc release (`2026–2031`).
+  - **AI press aggregator / commercial broker / 403 URLs upgraded to official public sources:** Cergy `info.fr` (`rédacteur IA`) → `13commeune.fr` (Cergy-Pontoise agglomeration); Rennes `rennesimmo9.com` (×2) → `territoires-rennes.fr` & `ici.rennes.fr`; Clamart `bagneux92.fr` → `grandparisexpress.fr/gpe-avance`; Villejuif `actu-juridique.fr` & 403 IDFM → `villejuif.fr/.../campus-grand-parc` (updated to The Hive Oct 2025 delivery / Mar 2026 innovation centre opening) & `grandparisexpress.fr/gpe-avance`; Versailles 403 SNCF 2019 PDF → `versailles.fr` Line 18 page (`2030`); Paris 13e 403 IDFM EN → `mairie13.paris.fr` (Tzen 5 works Nov 2026–Mar 2027, opening late 2027); Strasbourg Rosa-Luxemburg footbridge updated with confirmed `early 2027` opening date.
+- **Driving Test-Wait Box (`site_driving/template.html` → `driving/export_page.py`):**
+  - **Factual error fixed:** Replaced `"The 2026 budget plans 150 more inspectors."` with `"The government opened 80 inspector exam posts in 2026 (after 108 in 2025), short of the 150+ inspectors unions and driving schools called for."` (verified against National Assembly `17-15785QE` June 2026, `17-13908QE` Mar 2026, and Senate `qSEQ260207507` government answer May 2026 — `150` was the SNICA-FO union / rejected amendment demand). Added Senate Q&A citation and labelled Ouest-France MCETV explicitly as `(press)`.
+
+
 
 
