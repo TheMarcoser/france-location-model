@@ -43,6 +43,7 @@ All files stay under 100 MB (per project rules). Personal names of sole traders 
 | `data/raw/other/refgeo.parquet` | INSEE (COG / Aires d'attraction des villes) | **2025** (geographic hierarchy, AAV codes) | 2026-12-01 | https://www.insee.fr/fr/information/4803954 | Licence Ouverte 2.0 (Etalab) |
 | `data/raw/other/hebergements.parquet` | Atout France / data.gouv.fr | **2025** (classified tourist accommodation capacity) | 2026-12-01 | https://www.data.gouv.fr/fr/datasets/hebergements-touristiques-classes-en-france/ | Licence Ouverte 2.0 (Etalab) |
 | `data/raw/geo/communes-version-simplifiee.geojson` + `departements-version-simplifiee.geojson` | Grégoire David (`france-geojson`, from IGN Admin Express) | Simplified commune & département polygons | 2026-12-01 | https://github.com/gregoiredavid/france-geojson | Licence Ouverte 2.0 (Etalab) |
+| `data/raw/geo/iris_centroids.parquet` | IGN / INSEE (mirrored via Opendatasoft `georef-france-iris-millesime`) | **2025** (48,512 mainland IRIS centroids incl. 1,570 PLM arrondissement IRIS, Lambert-93 km) | 2026-12-14 | https://public.opendatasoft.com/explore/dataset/georef-france-iris-millesime/ | Licence Ouverte 2.0 (Etalab) |
 
 ---
 
