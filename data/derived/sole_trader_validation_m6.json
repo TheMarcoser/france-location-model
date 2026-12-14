@@ -1,0 +1,413 @@
+{
+  "source_insee": "StockEtablissementLiensSuccession (01 Dec 2026, Licence Ouverte 2.0, filtered to 96.02A/96.02B/85.53Z)",
+  "n_liens_rows_3naf": 200247,
+  "inpi_rne_access": {
+    "registre_national_entreprises_api": "HTTP 401 Unauthorized (requires registered INPI account + OAuth Bearer token)",
+    "data_inpi_api": "HTTP 403 Forbidden",
+    "api_recherche_entreprises": "Open without auth, but official docs explicitly exclude predecessor/successor links and non-diffusible sole traders",
+    "data_gouv_bulk_rne": "No open unauthenticated bulk RNE dataset published on data.gouv.fr"
+  },
+  "studies": {
+    "hair": {
+      "sole_trader": {
+        "n_total": 58325,
+        "n_closed": 35528,
+        "by_exit_type": {
+          "0_censored_alive": {
+            "n": 22797,
+            "any_lien_pct": 3.4,
+            "same_siren_lien_pct": 2.93,
+            "transfert_siege_pct": 0.26,
+            "diff_siren_lien_pct": 0.52,
+            "diff_siren_continuite_pct": 0.49
+          },
+          "1_clean_closure": {
+            "n": 22277,
+            "any_lien_pct": 6.41,
+            "same_siren_lien_pct": 4.26,
+            "transfert_siege_pct": 1.02,
+            "diff_siren_lien_pct": 2.2,
+            "diff_siren_continuite_pct": 2.04
+          },
+          "2_move": {
+            "n": 11298,
+            "any_lien_pct": 94.52,
+            "same_siren_lien_pct": 94.16,
+            "transfert_siege_pct": 2.05,
+            "diff_siren_lien_pct": 0.79,
+            "diff_siren_continuite_pct": 0.74
+          },
+          "3_same_address_handover": {
+            "n": 1953,
+            "any_lien_pct": 47.47,
+            "same_siren_lien_pct": 2.87,
+            "transfert_siege_pct": 2.0,
+            "diff_siren_lien_pct": 45.88,
+            "diff_siren_continuite_pct": 45.47
+          }
+        },
+        "recall_of_official_insee_links": {
+          "official_same_siren_moves_n": 11643,
+          "caught_as_move_pct": 91.4,
+          "caught_as_move_or_handover_pct": 91.8,
+          "official_diff_siren_links_n": 1476,
+          "diff_siren_caught_as_handover_pct": 60.7,
+          "official_diff_siren_continuite_n": 1427,
+          "continuite_caught_as_handover_pct": 62.2
+        },
+        "surv_3y_sensitivity_pct": {
+          "strict_siret": 66.26,
+          "current_econ_rules": 78.78,
+          "official_liens_only": 78.66,
+          "union_rules_or_liens": 79.94,
+          "delta_union_minus_current_pp": 1.15
+        }
+      },
+      "company": {
+        "n_total": 33963,
+        "n_closed": 13282,
+        "by_exit_type": {
+          "0_censored_alive": {
+            "n": 20681,
+            "any_lien_pct": 4.68,
+            "same_siren_lien_pct": 1.98,
+            "transfert_siege_pct": 0.38,
+            "diff_siren_lien_pct": 2.84,
+            "diff_siren_continuite_pct": 2.6
+          },
+          "1_clean_closure": {
+            "n": 7589,
+            "any_lien_pct": 22.84,
+            "same_siren_lien_pct": 8.7,
+            "transfert_siege_pct": 2.91,
+            "diff_siren_lien_pct": 15.67,
+            "diff_siren_continuite_pct": 14.02
+          },
+          "2_move": {
+            "n": 3085,
+            "any_lien_pct": 94.29,
+            "same_siren_lien_pct": 93.13,
+            "transfert_siege_pct": 6.87,
+            "diff_siren_lien_pct": 8.56,
+            "diff_siren_continuite_pct": 8.1
+          },
+          "3_same_address_handover": {
+            "n": 2608,
+            "any_lien_pct": 41.56,
+            "same_siren_lien_pct": 7.75,
+            "transfert_siege_pct": 2.45,
+            "diff_siren_lien_pct": 37.04,
+            "diff_siren_continuite_pct": 36.46
+          }
+        },
+        "recall_of_official_insee_links": {
+          "official_same_siren_moves_n": 3735,
+          "caught_as_move_pct": 76.9,
+          "caught_as_move_or_handover_pct": 82.3,
+          "official_diff_siren_links_n": 2419,
+          "diff_siren_caught_as_handover_pct": 39.9,
+          "official_diff_siren_continuite_n": 2265,
+          "continuite_caught_as_handover_pct": 42.0
+        },
+        "surv_3y_sensitivity_pct": {
+          "strict_siret": 86.24,
+          "current_econ_rules": 93.05,
+          "official_liens_only": 92.38,
+          "union_rules_or_liens": 94.34,
+          "delta_union_minus_current_pp": 1.29
+        }
+      }
+    },
+    "beauty": {
+      "sole_trader": {
+        "n_total": 93419,
+        "n_closed": 65369,
+        "by_exit_type": {
+          "0_censored_alive": {
+            "n": 28050,
+            "any_lien_pct": 4.95,
+            "same_siren_lien_pct": 4.77,
+            "transfert_siege_pct": 0.37,
+            "diff_siren_lien_pct": 0.2,
+            "diff_siren_continuite_pct": 0.16
+          },
+          "1_clean_closure": {
+            "n": 44565,
+            "any_lien_pct": 6.44,
+            "same_siren_lien_pct": 5.81,
+            "transfert_siege_pct": 1.09,
+            "diff_siren_lien_pct": 0.66,
+            "diff_siren_continuite_pct": 0.52
+          },
+          "2_move": {
+            "n": 19324,
+            "any_lien_pct": 95.37,
+            "same_siren_lien_pct": 95.23,
+            "transfert_siege_pct": 2.36,
+            "diff_siren_lien_pct": 0.34,
+            "diff_siren_continuite_pct": 0.29
+          },
+          "3_same_address_handover": {
+            "n": 1480,
+            "any_lien_pct": 32.84,
+            "same_siren_lien_pct": 5.34,
+            "transfert_siege_pct": 1.35,
+            "diff_siren_lien_pct": 28.11,
+            "diff_siren_continuite_pct": 27.7
+          }
+        },
+        "recall_of_official_insee_links": {
+          "official_same_siren_moves_n": 21073,
+          "caught_as_move_pct": 87.3,
+          "caught_as_move_or_handover_pct": 87.7,
+          "official_diff_siren_links_n": 775,
+          "diff_siren_caught_as_handover_pct": 53.7,
+          "official_diff_siren_continuite_n": 699,
+          "continuite_caught_as_handover_pct": 58.7
+        },
+        "surv_3y_sensitivity_pct": {
+          "strict_siret": 55.92,
+          "current_econ_rules": 70.09,
+          "official_liens_only": 70.65,
+          "union_rules_or_liens": 71.76,
+          "delta_union_minus_current_pp": 1.67
+        }
+      },
+      "company": {
+        "n_total": 18636,
+        "n_closed": 9500,
+        "by_exit_type": {
+          "0_censored_alive": {
+            "n": 9136,
+            "any_lien_pct": 5.75,
+            "same_siren_lien_pct": 2.55,
+            "transfert_siege_pct": 0.37,
+            "diff_siren_lien_pct": 3.4,
+            "diff_siren_continuite_pct": 2.8
+          },
+          "1_clean_closure": {
+            "n": 5690,
+            "any_lien_pct": 20.51,
+            "same_siren_lien_pct": 8.65,
+            "transfert_siege_pct": 2.74,
+            "diff_siren_lien_pct": 12.71,
+            "diff_siren_continuite_pct": 9.1
+          },
+          "2_move": {
+            "n": 2202,
+            "any_lien_pct": 95.82,
+            "same_siren_lien_pct": 95.14,
+            "transfert_siege_pct": 4.77,
+            "diff_siren_lien_pct": 5.31,
+            "diff_siren_continuite_pct": 4.41
+          },
+          "3_same_address_handover": {
+            "n": 1608,
+            "any_lien_pct": 51.74,
+            "same_siren_lien_pct": 6.47,
+            "transfert_siege_pct": 2.43,
+            "diff_siren_lien_pct": 48.57,
+            "diff_siren_continuite_pct": 47.2
+          }
+        },
+        "recall_of_official_insee_links": {
+          "official_same_siren_moves_n": 2691,
+          "caught_as_move_pct": 77.9,
+          "caught_as_move_or_handover_pct": 81.7,
+          "official_diff_siren_links_n": 1621,
+          "diff_siren_caught_as_handover_pct": 48.2,
+          "official_diff_siren_continuite_n": 1374,
+          "continuite_caught_as_handover_pct": 55.2
+        },
+        "surv_3y_sensitivity_pct": {
+          "strict_siret": 77.22,
+          "current_econ_rules": 87.61,
+          "official_liens_only": 87.39,
+          "union_rules_or_liens": 89.82,
+          "delta_union_minus_current_pp": 2.21
+        }
+      }
+    },
+    "driving": {
+      "sole_trader": {
+        "n_total": 8666,
+        "n_closed": 5175,
+        "by_exit_type": {
+          "0_censored_alive": {
+            "n": 3491,
+            "any_lien_pct": 5.16,
+            "same_siren_lien_pct": 4.01,
+            "transfert_siege_pct": 0.54,
+            "diff_siren_lien_pct": 1.23,
+            "diff_siren_continuite_pct": 0.57
+          },
+          "1_clean_closure": {
+            "n": 3617,
+            "any_lien_pct": 8.49,
+            "same_siren_lien_pct": 5.78,
+            "transfert_siege_pct": 1.6,
+            "diff_siren_lien_pct": 2.9,
+            "diff_siren_continuite_pct": 2.54
+          },
+          "2_move": {
+            "n": 1257,
+            "any_lien_pct": 91.17,
+            "same_siren_lien_pct": 90.93,
+            "transfert_siege_pct": 3.02,
+            "diff_siren_lien_pct": 0.48,
+            "diff_siren_continuite_pct": 0.24
+          },
+          "3_same_address_handover": {
+            "n": 301,
+            "any_lien_pct": 53.49,
+            "same_siren_lien_pct": 5.32,
+            "transfert_siege_pct": 3.65,
+            "diff_siren_lien_pct": 51.5,
+            "diff_siren_continuite_pct": 47.51
+          }
+        },
+        "recall_of_official_insee_links": {
+          "official_same_siren_moves_n": 1368,
+          "caught_as_move_pct": 83.6,
+          "caught_as_move_or_handover_pct": 84.7,
+          "official_diff_siren_links_n": 266,
+          "diff_siren_caught_as_handover_pct": 58.3,
+          "official_diff_siren_continuite_n": 238,
+          "continuite_caught_as_handover_pct": 60.1
+        },
+        "surv_3y_sensitivity_pct": {
+          "strict_siret": 64.84,
+          "current_econ_rules": 75.81,
+          "official_liens_only": 74.77,
+          "union_rules_or_liens": 76.21,
+          "delta_union_minus_current_pp": 0.39
+        }
+      },
+      "company": {
+        "n_total": 9973,
+        "n_closed": 4400,
+        "by_exit_type": {
+          "0_censored_alive": {
+            "n": 5573,
+            "any_lien_pct": 5.29,
+            "same_siren_lien_pct": 3.03,
+            "transfert_siege_pct": 0.93,
+            "diff_siren_lien_pct": 2.42,
+            "diff_siren_continuite_pct": 1.24
+          },
+          "1_clean_closure": {
+            "n": 2909,
+            "any_lien_pct": 18.6,
+            "same_siren_lien_pct": 9.21,
+            "transfert_siege_pct": 3.33,
+            "diff_siren_lien_pct": 10.18,
+            "diff_siren_continuite_pct": 9.04
+          },
+          "2_move": {
+            "n": 1061,
+            "any_lien_pct": 87.75,
+            "same_siren_lien_pct": 86.43,
+            "transfert_siege_pct": 6.41,
+            "diff_siren_lien_pct": 4.34,
+            "diff_siren_continuite_pct": 3.39
+          },
+          "3_same_address_handover": {
+            "n": 430,
+            "any_lien_pct": 54.42,
+            "same_siren_lien_pct": 4.88,
+            "transfert_siege_pct": 2.09,
+            "diff_siren_lien_pct": 52.79,
+            "diff_siren_continuite_pct": 44.88
+          }
+        },
+        "recall_of_official_insee_links": {
+          "official_same_siren_moves_n": 1206,
+          "caught_as_move_pct": 76.0,
+          "caught_as_move_or_handover_pct": 77.8,
+          "official_diff_siren_links_n": 569,
+          "diff_siren_caught_as_handover_pct": 39.9,
+          "official_diff_siren_continuite_n": 492,
+          "continuite_caught_as_handover_pct": 39.2
+        },
+        "surv_3y_sensitivity_pct": {
+          "strict_siret": 84.7,
+          "current_econ_rules": 91.87,
+          "official_liens_only": 90.67,
+          "union_rules_or_liens": 92.15,
+          "delta_union_minus_current_pp": 0.28
+        }
+      }
+    }
+  },
+  "bodacc_sole_trader_sample": {
+    "hair": {
+      "1_clean_closure": {
+        "n_sampled": 40,
+        "any_bodacc_pct": 20.0,
+        "vente_pct": 7.5,
+        "collective_pct": 2.5,
+        "radiation_pct": 15.0
+      },
+      "2_move": {
+        "n_sampled": 40,
+        "any_bodacc_pct": 27.5,
+        "vente_pct": 5.0,
+        "collective_pct": 0.0,
+        "radiation_pct": 15.0
+      },
+      "3_same_address_handover": {
+        "n_sampled": 40,
+        "any_bodacc_pct": 65.0,
+        "vente_pct": 45.0,
+        "collective_pct": 2.5,
+        "radiation_pct": 55.0
+      }
+    },
+    "beauty": {
+      "1_clean_closure": {
+        "n_sampled": 40,
+        "any_bodacc_pct": 25.0,
+        "vente_pct": 0.0,
+        "collective_pct": 2.5,
+        "radiation_pct": 12.5
+      },
+      "2_move": {
+        "n_sampled": 40,
+        "any_bodacc_pct": 35.0,
+        "vente_pct": 5.0,
+        "collective_pct": 0.0,
+        "radiation_pct": 12.5
+      },
+      "3_same_address_handover": {
+        "n_sampled": 40,
+        "any_bodacc_pct": 60.0,
+        "vente_pct": 32.5,
+        "collective_pct": 2.5,
+        "radiation_pct": 55.0
+      }
+    },
+    "driving": {
+      "1_clean_closure": {
+        "n_sampled": 40,
+        "any_bodacc_pct": 5.0,
+        "vente_pct": 2.5,
+        "collective_pct": 0.0,
+        "radiation_pct": 2.5
+      },
+      "2_move": {
+        "n_sampled": 40,
+        "any_bodacc_pct": 10.0,
+        "vente_pct": 0.0,
+        "collective_pct": 5.0,
+        "radiation_pct": 5.0
+      },
+      "3_same_address_handover": {
+        "n_sampled": 40,
+        "any_bodacc_pct": 30.0,
+        "vente_pct": 22.5,
+        "collective_pct": 2.5,
+        "radiation_pct": 7.5
+      }
+    }
+  }
+}
