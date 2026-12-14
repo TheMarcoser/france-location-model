@@ -467,7 +467,7 @@ function setMode(m){mode=m;$('tabD').classList.toggle('on',m==='D');$('tabG').cl
  $('lN').textContent=fmt(rows.length);
  (window.__SHORT||[]).forEach(s=>pub[s.ville]=s.rank);(window.__UNITS||[]).forEach(u=>pub[u.ville]=u.rank);
  $('tL').innerHTML=rows.map(r=>`<option value="${esc(g(r,'name'))}">`).join('');
- const chips=['Champigny-sur-Marne','Lyon 7e','Saint-Nazaire','Aulnay-sous-Bois','Créteil','Aubervilliers','Paris 8e','Nice'];
+ const chips=['Champigny-sur-Marne','Lyon 7e','Saint-Nazaire','Clichy','Créteil','Aubervilliers','Paris 8e','Nice'];
  $('tChips').innerHTML=chips.map(c=>`<button data-t="${esc(c)}">${esc(c)}</button>`).join('');
  $('tChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{const r=rows.find(x=>g(x,'name')===b.dataset.t);if(r)setTown(r)});
  $('tQ').onchange=()=>{const q=norm($('tQ').value.trim());const r=rows.find(x=>norm(g(x,'name'))===q)||rows.find(x=>norm(g(x,'name')).startsWith(q));if(r)setTown(r)};
