@@ -92,3 +92,30 @@ Added through each site's export pipeline (`analysis/export_bootstrap_hair.py`, 
 - **Beauty (`site_beauty/index.html`, `site_beauty/data.json`):** Added separate **`80% range`** column (`b10–b90`) next to **`5 variants`** (`best–worst`) in `#ranking`, reporting **10 of 10** top-10 staying in the top 20 in ≥80% of resamples.
 - **Driving (`site_driving/index.html`, `site_driving/data.json`):** Added **`80% range`** column (`b10–b90`) next to **`5 variants`** in `#ranking`, AND added per-city **`80% shortlist #b10–b90`** intervals to every row in `#short`, explicitly disclosing that while **10 of 10** raw forecast leaders stay in the top 20 in ≥80% of resamples, **6 of 10** shortlist leaders stay in the shortlist top 20 because binary pass/fail cutoffs shift borderline places (notably `#4 Argenteuil`, `#3–30+`, Recommended in `67.5%` of resamples vs `84–95%` for `#1 Marseille 3e`, `#2 Ivry-sur-Seine`, `#3 Sarcelles`).
 
+---
+
+## 5. Round 3 Mission 1 — Claims Register Fixes & Unified Interval Labels (2026-12-14)
+
+All methodology, vintage, survival-definition, and interval sentences across all three sites were audited against their backing scripts in [`docs/review/CLAIMS.md`](CLAIMS.md) and enforced by [`tests/test_claims.py`](../../tests/test_claims.py). Every sentence change below was applied through its export script (`analysis/export_bootstrap_hair.py`, `beauty/export_page.py`, `driving/export_page.py`). No headline numbers or rankings changed.
+
+### 5.1 Unified, Honest Interval Labels (All Three Sites)
+- **Hair (`site/index.html`):** Renamed `"Weight range"` → **`Weight range (80%)`** (*depends on weights — where a town lands 8 times out of 10 as priorities shift*) and `"Data range (80%)"` → **`Model range (80%)`** (*depends on which départements trained the model — not uncertainty in each town's own counts*), both in `#ranking` (`#rankT`) and in all 10 `#top10` city profile tables.
+- **Beauty (`site_beauty/index.html`):** Renamed `"5 variants"` → **`Model variants`** (*depends on model choice — best and worst rank across the five forecast variants*) and `"80% range"` → **`Model range (80%)`** (*depends on which départements trained the model — uncertainty in the estimated model, not each town's own counts*) in `#ranking`.
+- **Driving (`site_driving/index.html`):** Renamed `"5 variants"` → **`Model variants`**, `"80% range"` → **`Model range (80%)`** in `#ranking`, and `"80% shortlist"` → **`Shortlist range (80%)`** in `#short`, using identical plain-English definitions.
+
+### 5.2 False / Stale / Incomplete Methodology Sentences Fixed
+- **Hair (`site/index.html`, via `analysis/export_bootstrap_hair.py`):**
+  - `#top10`: Replaced stale *"and why the next step is a survival model"* with *"and why Section 13 models survival directly."*
+  - `#ranking`: Replaced *"pulled toward the national or predicted value"* with *"pulled toward the national or 141-market average"* (matching `analysis/rank_arr_fix.py`).
+  - `#model`: Clarified *"51% in 5-fold département splits, 50% leaving one département out at a time"* (reconciling `pipeline/towns.py` `0.508` with `pipeline/model_v2.py` `0.504`).
+  - `#review`: Clarified 54% spatial check is *"Universal Kriging of training-département residuals only, never looking at hidden towns' salons"* (matching `pipeline/model_v2.py`).
+  - `#limits`: Fixed false claim that immigrant share could not be downloaded — replaced with *"We include the 2022 IRIS immigrant share in the commune model, but finer country-of-origin or street-level breakdowns are not available in the public commune files."*
+  - `#sources`: Fixed stale `"legal populations 2016 and 2022"` → `"legal populations 2019 and 2022 on current commune boundaries"`, and replaced false legacy `"closure rates shrunk toward a model prediction with weight salons/(salons+60) ... Density model R² 0.66 across 95 cities"` with the exact `rank_arr_fix.py` shrinkage weights (`K=30` national survival, `K=150` 141-market mean) and 15-variable density model (`50%` LODO / `51%` 5-fold, `83%` on 141 markets).
+- **Beauty (`site_beauty/index.html`, via `site_beauty/template.html` + `beauty/export_page.py`):**
+  - `#lab` & `#test`: Replaced unqualified *"using only data available at the start"* / *"uses only data from the start of the period"* with *"uses start-of-period business and high-street counts paired with slow-moving 2023–2025 census and equipment controls (see Limits)"* (aligned with `#limits` until Mission 2 replaces them with pre-2019 vintages).
+  - `#survival`: Added explicit **"economic survival (moves and same-address handovers excluded)"** to both the town-room deciles caption and the 300 m clustering chart caption.
+- **Driving (`site_driving/index.html`, via `site_driving/template.html` + `driving/export_page.py`):**
+  - `#lab` & `#test`: Replaced unqualified *"using only data available at the start"* / *"uses only data from the start of the period"* with *"uses start-of-period business and high-street counts paired with slow-moving 2023–2025 census and equipment controls (see Limits)"* (aligned with `#limits` until Mission 2 replaces them with pre-2019 vintages).
+  - `#survival`: Added explicit **"(moves and same-address handovers excluded)"** to the 1 km competitor dose-response caption.
+
+

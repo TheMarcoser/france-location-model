@@ -148,7 +148,7 @@ nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);
 </div>
 <div id="paneG" hidden>
 <h3>Backtest: actual growth by fifth of the forecast</h3>
-<p class="small">The forecast uses only data from the start of the period. Bars show what actually happened, for towns (left) and for the 141 markets (right).</p>
+<p class="small">The forecast uses start-of-period business and high-street counts paired with 2023–2025 census and equipment controls (see Limits). Bars show what actually happened, for towns (left) and for the 141 markets (right).</p>
 <div class="grid2 tight"><div><div class="qb" id="gQt"></div><div class="ql"><span>Lowest forecast</span><span>Highest</span></div></div><div><div class="qb" id="gQu"></div><div class="ql"><span>Lowest forecast</span><span>Highest</span></div></div></div>
 <h3 style="margin-top:22px">Ranking with your settings: top 20 of 141 markets, next 4 years</h3>
 <div class="scroll"><table id="gRank"><thead><tr><th class="n">#</th><th>Place</th><th class="n">Forecast</th><th class="n">Per 10k now</th><th class="n">Published #</th></tr></thead><tbody></tbody></table></div>
@@ -172,7 +172,7 @@ nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);
 
 <section class="band alt" id="test"><div class="wrap">
 <h2>The real test: fitted on 2019, checked against what happened next</h2>
-<p>Places were split into fifths by what the model, using only data available at the start, predicted. The bars show how much their beauty market actually grew. Each département was predicted by a model that had not seen it. Across four periods and town sizes, the places the model ranked highest grew 2 to 3 times as much as those it ranked lowest.</p>
+<p>Places were split into fifths by what the model predicted using start-of-period business and high-street counts paired with slow-moving 2023–2025 census and equipment controls (see Limits). The bars show how much their beauty market actually grew. Each département was predicted by a model that had not seen it. Across four periods and town sizes, the places the model ranked highest grew 2 to 3 times as much as those it ranked lowest.</p>
 <div class="mults" id="mults"></div>
 <div class="grid2">
 <div>
@@ -193,21 +193,21 @@ nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);
 <h2>What location cannot tell you: whether one salon survives</h2>
 <p>We tried to predict each new beauty business's 3-year economic survival (excluding moves and same-address handovers). The model was trained on <span id="ntr"></span> openings from 2016–2018 and tested on <span id="nte"></span> from 2019–2021. The type of business explains a little: sole traders close more, real shops less. Adding town or street-level location adds practically nothing.</p>
 <div class="scroll"><table id="auc"><thead><tr><th>Model</th><th class="n">AUC, regression</th><th class="n">AUC, boosted trees</th></tr></thead><tbody></tbody></table></div>
-<p class="small" style="margin-top:8px">AUC: 0.5 is a coin toss, 1.0 is perfect. Town-level 3-year survival by model room, from the least to the most room: <span id="tdec"></span>. Flat.</p>
+<p class="small" style="margin-top:8px">AUC: 0.5 is a coin toss, 1.0 is perfect. Town-level 3-year economic survival by model room, from the least to the most room: <span id="tdec"></span>. Flat.</p>
 </div>
 <div>
 <h3>Clusters are not a threat</h3>
 <p>New beauty businesses with more beauty competitors within 300 m survived <i>more</i> often. Good commercial spots attract salons, and those salons last.</p>
 <div id="dose"></div>
-<p class="small" style="margin-top:8px">3-year survival of openings 2016–2021 with known coordinates, by the number of beauty businesses open within 300 m at the start of the opening year.</p>
+<p class="small" style="margin-top:8px">3-year economic survival (moves and same-address handovers excluded) of openings 2016–2021 with known coordinates, by the number of beauty businesses open within 300 m at the start of the opening year.</p>
 <p style="margin-top:14px"><b>So:</b> use the ranking to choose the town. Choose the street for footfall, next to other shops and salons, and choose the format with care: a real shop, run as a company, survives far more often.</p>
 </div>
 </div></section>
 
 <section class="band alt" id="ranking"><div class="wrap">
 <h2>Top 30 of <span class="nunits2"></span> markets by forecast growth</h2>
-<p class="small">Forecast: expected growth in the number of beauty businesses over the next 4 years, averaged over the five variants. <b>5 variants</b>: best and worst rank across those five model specifications on the full dataset. <b>80% range</b>: rank interval when the entire model is re-fitted on 200 resamples of French départements — <span id="bStab"></span> of today's top 10 stay in the top 20 in at least 8 out of 10 resamples. Paris, Lyon and Marseille are ranked by arrondissement.</p>
-<div class="scroll"><table id="units"><thead><tr><th class="n">#</th><th>Place</th><th class="n">Forecast</th><th class="n">5 variants</th><th class="n">80% range</th><th class="n">Per 10k</th><th class="n hide-s">Active</th><th class="n">Income</th><th class="n hide-s">2023–26</th></tr></thead><tbody></tbody></table></div>
+<p class="small">Forecast: expected growth in the number of beauty businesses over the next 4 years, averaged over the five variants. <b>Model variants</b>: depends on model choice — best and worst rank across those five model specifications on the full dataset. <b>Model range (80%)</b>: depends on which départements trained the model — 80% rank interval when the entire model is re-fitted on 200 resamples of French départements (uncertainty in the estimated model, not each town's own counts); <span id="bStab"></span> of today's top 10 stay in the top 20 in at least 8 out of 10 resamples. Paris, Lyon and Marseille are ranked by arrondissement.</p>
+<div class="scroll"><table id="units"><thead><tr><th class="n">#</th><th>Place</th><th class="n">Forecast</th><th class="n">Model variants</th><th class="n">Model range (80%)</th><th class="n">Per 10k</th><th class="n hide-s">Active</th><th class="n">Income</th><th class="n hide-s">2023–26</th></tr></thead><tbody></tbody></table></div>
 <p class="small" style="margin-top:8px">Per 10k: active beauty businesses per 10,000 residents (France: 17). Income: median disposable income per consumption unit, Filosofi 2023. 2023–26: change in active beauty businesses (France: +33%). Saturated markets sit at the bottom: Paris as a whole, Nice, Levallois-Perret.</p>
 </div></section>
 
