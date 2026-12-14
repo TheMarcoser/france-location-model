@@ -28,10 +28,14 @@ def town_stock_pit(r):
     return int(((h.cr<r.cr)&(h.cl.isna()|(h.cl>=r.cr))).sum())
 k['a_pit']=[town_stock_pit(r) for r in k.itertuples()]
 k['comp1k']=[comp(r,1000) for r in k.itertuples()]
-t=load(0).set_index('com')
 T=['lpop','sh1519','unemp','students15','sh_nocar','transit','lmed','sh_imm','ld_pole50k','lycees','stations']
-k=k.join(t[T+['pop']],on='com',how='inner')
-k['ld_town']=np.log((k.a_pit+.5)/k['pop']*1000)
+hist=pd.read_parquet(f'{R}/data/derived/insee_hist_features.parquet')
+is_tr=(k.y<=2018).values
+for col in T:
+    k[col]=np.where(is_tr,k['com'].map(hist[f'v2016_{col}']),k['com'].map(hist[f'v2019_{col}']))
+pop_pit=np.where(is_tr,k['com'].map(hist['v2016_pop']),k['com'].map(hist['v2019_pop']))
+k=k[pd.notna(pop_pit)&(pop_pit>0)].copy()
+k['ld_town']=np.log((k.a_pit+.5)/np.where(k.y<=2018,k['com'].map(hist['v2016_pop']),k['com'].map(hist['v2019_pop']))*1000)
 tr=k.y<=2018; te=k.y>=2019
 # Excluded '+ candidates per school (register)': register_schools.parquet is a 2026 survivor snapshot (look-ahead leak).
 S={'Type only (sole trader vs company)':['sole'],'+ town':['sole']+T+['ld_town'],'+ town + competitors within 1 km':['sole']+T+['ld_town','comp1k']}

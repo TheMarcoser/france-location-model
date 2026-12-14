@@ -7,13 +7,13 @@
   },
   {
    "set": "+ town",
-   "auc_logit": 0.666,
-   "auc_gb": 0.645
+   "auc_logit": 0.663,
+   "auc_gb": 0.656
   },
   {
    "set": "+ town + competitors within 1 km",
-   "auc_logit": 0.665,
-   "auc_gb": 0.646
+   "auc_logit": 0.663,
+   "auc_gb": 0.652
   }
  ],
  "auc_strict": [
@@ -24,13 +24,13 @@
   },
   {
    "set": "+ town",
-   "auc_logit": 0.641,
-   "auc_gb": 0.622
+   "auc_logit": 0.639,
+   "auc_gb": 0.626
   },
   {
    "set": "+ town + competitors within 1 km",
-   "auc_logit": 0.64,
-   "auc_gb": 0.628
+   "auc_logit": 0.638,
+   "auc_gb": 0.625
   }
  ],
  "dose": [

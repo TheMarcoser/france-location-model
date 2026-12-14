@@ -118,4 +118,26 @@ All methodology, vintage, survival-definition, and interval sentences across all
   - `#lab` & `#test`: Replaced unqualified *"using only data available at the start"* / *"uses only data from the start of the period"* with *"uses start-of-period business and high-street counts paired with slow-moving 2023–2025 census and equipment controls (see Limits)"* (aligned with `#limits` until Mission 2 replaces them with pre-2019 vintages).
   - `#survival`: Added explicit **"(moves and same-address handovers excluded)"** to the 1 km competitor dose-response caption.
 
+---
+
+## 6. Round 3 Mission 2 — Strictly Vintage-Matched Historical Backtests (2026-12-14)
+
+Replaced all 2023–2025 census, Filosofi, and BPE covariates used in every historical backtest, business-level survival time-split, and browser `#lab` growth backtest across all three studies with official historical INSEE vintages (`RP 2016/2019`, `RP Logement 2012/2017`, `Filosofi 2016/2018/2019`, harmonised to COG 2025 with 45/45 PLM arrondissements) and strictly point-in-time SIRENE equipment counts (`< cut-off`). Full paired département-bootstrap comparisons are in [`docs/review/VINTAGE_BACKTESTS_M2.md`](VINTAGE_BACKTESTS_M2.md). **Zero top-10 rankings or shortlist tiers changed.**
+
+- **Hair (`site/index.html`, `site/data.json`, rebuilt via `analysis/backtest_hair_pre2019.py` → `analysis/rank_v2.py` → `analysis/update_site_v2.py` → `analysis/export_bootstrap_hair.py`):**
+  - `#survival` backtest table (`#svBt`):
+    - **Our ranking:** `94.2% vs 88.0% (+6.2 pts, ρ = 0.24)` → **`94.0% vs 88.2% (+5.8 pts, ρ = 0.25, p = 0.0056)`** (headline `94% against 88%` unchanged; difference `−0.37 pp` n.s.).
+    - **Alternative weighted to survival:** **`93.2% vs 87.5% (+5.7 pts, ρ = 0.22)`** (unchanged).
+    - **`"Room"` only:** `92.4% vs 89.9% (+2.5 pts, growth ρ = +0.10)` → **`90.8% vs 90.6% (+0.3 pts, growth ρ = +0.04, n.s.)`** — removing 2023 population/census look-ahead collapses `"Room"`-only lift to zero.
+  - `#survival` prose: Replaced *"(income and age come from 2023 figures, which change slowly)"* with *"— 2019 salon and high-street counts, 2019 census demographics, 2017 housing shares and 2018 Filosofi income — including a 'room' model refitted strictly on 2019 data"*.
+- **Beauty (`site_beauty/index.html`, `site_beauty/data.json`, `site_beauty/lab.json`, rebuilt via `beauty/backtest.py`, `beauty/robust.py`, `beauty/rank_cities.py`, `beauty/survival_micro.py`, `beauty/export_lab.py`, `beauty/export_page.py`):**
+  - `#test` growth backtest (`2019→2023` towns 5k+): naive low density `21.2% → 20.3%`, `+model gap` `26.1% → 25.3%`, **full forecast `31.3% → 30.0%`** (`−1.3 pts`, 95% CI excludes zero); prose updated `"from 21% to 31%"` → **`"from 20% to 30%"`**. 99-city Spearman ρ improved slightly (`0.570 → 0.579`).
+  - `#survival` micro-level AUC (`2016–18` train `v2016` → `2019–21` test `v2019`): type only `0.600`, `+town` `0.601 → 0.600` (`+0.000` location lift), `+micro` `0.601 → 0.600` (GB `0.594`).
+  - `#lab`, `#test`, `#sources`, `#limits`: Updated to state that all backtests (including the browser `#lab`) now use strictly pre-cut-off historical vintages, while live 2026 rankings remain on consistent 2023–2025 BPE/census scales.
+- **Driving (`site_driving/index.html`, `site_driving/data.json`, `site_driving/lab.json`, rebuilt via `driving/backtest.py`, `driving/survival.py`, `driving/export_lab.py`, `driving/export_page.py`):**
+  - `#test` growth backtest across all 4 periods (`2016→19`, `2019→23`, `2019→26`, `2022→26`): headline `2019→May 2026` markets 10+ Spearman ρ unchanged at **`0.67`** (all-towns Ridge R² `0.189 → 0.196`); `2019→2023` `0.62 → 0.61`; `2022→2026` `0.52 → 0.54`; `2016→2019` `0.40 → 0.37` (none significantly different).
+  - `#survival` micro-level AUC (`2013–18` train `v2016` → `2019–22` test `v2019`): type only `0.655`, `+town` `0.666 → 0.663` (GB `0.645 → 0.656`), `+1 km` `0.665 → 0.663` (GB `0.646 → 0.652`); prose tightened `"worse in trees"` → `"flat or worse in trees"`.
+  - `#lab`, `#test`, `#sources`, `#limits`: Updated identically to Beauty for strictly pre-cut-off historical vintages.
+
+
 

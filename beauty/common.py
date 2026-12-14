@@ -22,3 +22,27 @@ def load(minpop=5000):
         t[f'ld_b{y}']=np.log((t[f'b_{y}']+0.5)/t['pop']*1000); t[f'ld_h{y}']=np.log((t[f'h_{y}']+0.5)/t['pop']*1000)
     for k in STATIC: t[k]=t[k].astype(float).fillna(t[k].median())
     return c,t
+
+def vintage_frame(t, year):
+    """Return strictly vintage-matched (<= year) STATIC + pop + ret + food + ld_b + ld_h DataFrame."""
+    import json as _json
+    yr = str(year)
+    meta = _json.load(open(f'{R}/data/derived/insee_hist_meta.json'))['variables']
+    h = pd.read_parquet(f'{R}/data/derived/insee_hist_features.parquet').reindex(t['com'].values)
+    h.index = t.index
+    pop_v = h[f'v{yr}_pop'].clip(lower=1.0)
+    assert meta[f'v{yr}_pop']['max_year'] <= int(yr), f'Look-ahead in v{yr}_pop'
+    out = pd.DataFrame(index=t.index)
+    out['pop_v'] = pop_v
+    for k in STATIC:
+        col = f'v{yr}_{k}'
+        assert meta[col]['max_year'] <= int(yr), f'Look-ahead in {col}'
+        s = h[col].astype(float)
+        out[k] = s.fillna(s.median())
+    L = lambda s: np.log1p(1000.0 * s.fillna(0) / pop_v)
+    out[f'ret{yr}'] = L(t[f'ret_{yr}'])
+    out[f'food{yr}'] = L(t[f'food_{yr}'])
+    out[f'ld_b{yr}'] = np.log((t[f'b_{yr}'] + 0.5) / pop_v * 1000.0)
+    out[f'ld_h{yr}'] = np.log((t[f'h_{yr}'] + 0.5) / pop_v * 1000.0)
+    return out
+

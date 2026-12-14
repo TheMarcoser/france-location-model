@@ -2,21 +2,22 @@
 Fit on data known at the start year, predict growth to the end year, leave-one-département-out. Compare with naive baselines.
 Targets: all establishments (a_) and companies (c_, schools with premises)."""
 import pandas as pd, numpy as np, json, os, sys, warnings; warnings.filterwarnings('ignore')
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from dcommon import load, BASE, NEW, R
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from dcommon import load, vintage_frame, BASE, NEW, R
 from sklearn.linear_model import LinearRegression, RidgeCV
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.preprocessing import StandardScaler
 from scipy.stats import spearmanr
-t=load().reset_index(drop=True); G=t.dep_code.values; pop=t['pop'].values; U=t.unit.values==1
+t=load().reset_index(drop=True); G=t.dep_code.values; U=t.unit.values==1
 PER=[('2019','2023','2016'),('2016','2019',None),('2019','2026','2016'),('2022','2026','2019')]
+V_CACHE={(tg,o):vintage_frame(t,o,tg) for tg in ('a','c') for o in ('2016','2019','2022')}
 def feats(tg,o,p,set_):
-    X=pd.DataFrame({'ld':np.log((t[f'{tg}_{o}']+.5)/pop*1000)})
+    vf=V_CACHE[(tg,o)]
+    X=pd.DataFrame({'ld':vf['ld']})
     if set_=='naive': return X
     if p: X['mom']=np.log((t[f'{tg}_{o}']+.5)/(t[f'{tg}_{p}']+.5))
     if set_=='momentum': return X
-    X['nb']=t[f'nb_{tg}_{o}'] if f'nb_{tg}_{o}' in t else t[f'nb_a_{o}']
-    X['ret']=t[f'ret{o}']; X['food']=t[f'food{o}']
-    for k in BASE+NEW: X[k]=t[k]
+    X['nb']=vf['nb']; X['ret']=vf['ret']; X['food']=vf['food']
+    for k in BASE+NEW: X[k]=vf[k]
     return X
 def ols(X,y,Xt): return LinearRegression().fit(X,y).predict(Xt)
 def ridge(X,y,Xt): s=StandardScaler().fit(X); return RidgeCV(alphas=np.logspace(-2,3,20)).fit(s.transform(X),y).predict(s.transform(Xt))
@@ -31,7 +32,7 @@ def q5(p,y):
 out=[]
 for tg in ['a','c']:
     for o,e,p in PER:
-        y=np.log((t[f'{tg}_{e}']+.5)/(t[f'{tg}_{o}']+.5)).values; row={'target':tg,'period':f'{o}-{e}'}
+        y=np.log((t[f'{tg}_{e}']+.5)/(t[f'{tg}_{o}']+.5)).values; row={'target':tg,'period':f'{o}-{e}','max_covariate_year':int(o)}
         P={}
         P['Naive: start density']=lodo(feats(tg,o,p,'naive'),y,ols)
         if p: P['Start density + momentum']=lodo(feats(tg,o,p,'momentum'),y,ols)

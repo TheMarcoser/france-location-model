@@ -64,8 +64,11 @@ const g=(r,c)=>r[ix[c]];
 const NBT={reg:'nb_reg',a_2026:'nb_a_2026',c_2026:'nb_c_2026',bpe:'nb_bpe_driving_school',cand:'nb_cand'};
 function staticVal(r,k){if(k==='ret')return g(r,'ret2026');if(k==='food')return g(r,'food2026');if(k==='nb')return g(r,NBT[$('lTarget').value]);return g(r,k)}
 const GT=()=>$('lGT').value;
-function growthVal(r,k,o,p,ov){if(ov&&k in ov)return ov[k];const T=GT();if(k==='ld')return Math.log((g(r,T+'_'+o)+.5)/g(r,'pop')*1000);if(k==='mom')return Math.log((g(r,T+'_'+o)+.5)/(g(r,T+'_'+p)+.5));if(k==='nb')return g(r,'nb_'+T+'_'+o);
- if(k==='ret')return g(r,'ret'+o);if(k==='food')return g(r,'food'+o);return g(r,k)}
+function growthVal(r,k,o,p,ov){if(ov&&k in ov)return ov[k];const T=GT();const pv=('v'+o+'_pop' in ix)?g(r,'v'+o+'_pop'):g(r,'pop');
+ if(k==='ld')return Math.log((g(r,T+'_'+o)+.5)/pv*1000);if(k==='mom')return Math.log((g(r,T+'_'+o)+.5)/(g(r,T+'_'+p)+.5));
+ if(k==='nb')return ('v'+o+'_nb_'+T in ix)?g(r,'v'+o+'_nb_'+T):g(r,'nb_'+T+'_'+o);
+ if(k==='ret')return ('v'+o+'_ret' in ix)?g(r,'v'+o+'_ret'):g(r,'ret'+o);if(k==='food')return ('v'+o+'_food' in ix)?g(r,'v'+o+'_food'):g(r,'food'+o);
+ const vk='v'+o+'_'+k;return (vk in ix)?g(r,vk):g(r,k)}
 const dVars=()=>VARS.filter(v=>on.has(v[0])&&v[2]!=='Growth only').map(v=>v[0]);
 function gVars(){const[,,p]=$('lPer').value.split(',');return VARS.filter(v=>on.has(v[0])&&!(v[0]==='mom'&&!p)).map(v=>v[0])}
 function sample(){const m=+$('lMin').value;return rows.map((r,i)=>i).filter(i=>g(rows[i],'pop')>=m)}

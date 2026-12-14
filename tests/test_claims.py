@@ -98,36 +98,78 @@ def test_fixed_false_and_stale_claims_do_not_return() -> None:
     beauty = _read("site_beauty/index.html")
     driving = _read("site_driving/index.html")
 
-    # Hair false/stale claims fixed in Mission 1
+    # Hair false/stale claims fixed in Mission 1 & Mission 2
     assert "salons/(salons+60)" not in hair, "Stale false shrinkage formula returned to Hair site"
     assert "Density model R² 0.66 across 95 cities with student data" not in hair, "Stale legacy R² claim returned"
     assert "INSEE publishes it for 2023, but only as file downloads we could not reach here" not in hair
     assert "why the next step is a survival model" not in hair
     assert "legal populations 2016 and 2022" not in hair
+    assert "(income and age come from 2023 figures, which change slowly)" not in hair
+    assert "2019 census demographics, 2017 housing shares and 2018 Filosofi income" in hair
 
-    # Unqualified "only data available at the start" must not appear while 2023-2025 covariates are used
-    assert "using only data available at the start, predicted" not in beauty
-    assert "The forecast uses only data from the start of the period." not in beauty
-    assert "using only data available at the start." not in driving
-    assert "The forecast uses only data from the start of the period." not in driving
+    # Mission 2: old 2023-2025 backtest caveats replaced by strictly vintage-matched backtests
+    assert "paired with 2023–2025 census and equipment controls" not in beauty
+    assert "paired with slow-moving 2023–2025 census and equipment controls" not in beauty
+    assert "paired with 2023–2025 census and equipment controls" not in driving
+    assert "paired with slow-moving 2023–2025 census and equipment controls" not in driving
+    assert "data dated on or before the start" in beauty
+    assert "data dated on or before the start" in driving
 
 
-def test_backtest_and_survival_code_use_pit_business_stocks() -> None:
-    # Hair rank_v2 backtest must read strictly pre-2019 room_pit2019.parquet (fixed in 849812b)
-    rv2 = _read("analysis/rank_v2.py")
-    assert "room_pit2019.parquet" in rv2, "analysis/rank_v2.py must use pre-2019 refitted room_pit2019.parquet"
-
-    # Beauty survival must use PIT stocks (2016 for <=2018 train, 2019 for 2019-21 test)
-    bsm = _read("beauty/survival_micro.py")
-    assert "coh['ld_b_pit']=np.where(is_tr_yr,coh['ld_b2016'],coh['ld_b2019'])" in bsm
-    assert "town=STATIC+['ld_b_pit','ret_pit','food_pit']" in bsm
-
-    # Driving survival must use PIT stock (not a_2019 on 2013-18 train) and exclude 2026 register cps
-    dsv = _read("driving/survival.py")
-    assert "a_pit" in dsv
+def test_backtest_and_survival_code_use_strictly_vintage_matched_inputs() -> None:
     import json
+
+    # 1. Historical INSEE vintage registry: every feature strictly <= cutoff_year, 45 PLM ARMs, 0 parent codes
+    meta = json.loads(_read("data/derived/insee_hist_meta.json"))
+    assert meta["plm_arrondissements"] == 45
+    assert set(meta["plm_parents_excluded"]) == {"75056", "69123", "13055"}
+    for col, info in meta["variables"].items():
+        assert info["max_year"] <= info["cutoff_year"], f"Look-ahead violation in {col}: {info}"
+
+    # 2. SOURCES.md registers all Mission 2 historical INSEE files
+    sources = _read("data/raw/SOURCES.md")
+    for fn in (
+        "cog_mvt_commune_2025.csv",
+        "rp2016_commune_arm_extract.parquet",
+        "rp2019_commune_arm_extract.parquet",
+        "filosofi_2016_2018_2019_commune_arm.parquet",
+    ):
+        assert fn in sources, f"Missing Mission 2 raw file {fn} in data/raw/SOURCES.md"
+
+    # 3. Hair pre-2019 backtest & rank_v2 use strictly <= 2019 vintage covariates
+    hbt = json.loads(_read("data/derived/analysis/backtest_hair_pre2019.json"))
+    assert hbt["meta"]["max_covariate_year"] <= 2019
+    assert all("2019" in c for c in hbt["meta"]["covariates_used"])
+    rv2 = _read("analysis/rank_v2.py")
+    assert "room_pit2019.parquet" in rv2 and "insee_hist_features.parquet" in rv2
+
+    # 4. Beauty backtests (backtest.json, robust.json, survival_micro.json, lab.json) strictly <= cut-off
+    bbt = json.loads(_read("data/derived/beauty/backtest.json"))
+    assert bbt["max_covariate_year"] <= 2019
+    brb = json.loads(_read("data/derived/beauty/robust.json"))
+    for k, row in brb.items():
+        start_yr = int(k.split("->")[0])
+        assert row["max_covariate_year"] <= start_yr, f"Beauty robust {k} look-ahead: {row['max_covariate_year']}"
+    bsm = json.loads(_read("data/derived/beauty/survival_micro.json"))
+    assert bsm["vintage_train"] == "<=2016" and bsm["vintage_test"] == "<=2019"
+    blab = json.loads(_read("site_beauty/lab.json"))
+    assert "v2016_lpop" in blab["cols"] and "v2019_lpop" in blab["cols"]
+
+    # 5. Driving backtests (backtest.json, site_driving/data.json -> val, survival.py, lab.json) strictly <= cut-off
+    dbt = json.loads(_read("data/derived/driving/backtest.json"))
+    for row in dbt:
+        start_yr = int(row["period"].split("-")[0])
+        assert row["max_covariate_year"] <= start_yr, f"Driving backtest look-ahead: {row}"
+    dpg = json.loads(_read("site_driving/data.json"))
+    for row in dpg["val"]:
+        start_yr = int(row["k"][:4])
+        assert row["max_covariate_year"] <= start_yr, f"Driving page val look-ahead: {row}"
+    dsv = _read("driving/survival.py")
+    assert "a_pit" in dsv and "insee_hist_features.parquet" in dsv
     dsv_j = json.loads(_read("data/derived/driving/survival.json"))
     assert all("candidates" not in row["set"].lower() for row in dsv_j["auc"])
+    dlab = json.loads(_read("site_driving/lab.json"))
+    assert all(f"v{yr}_lpop" in dlab["cols"] for yr in ("2016", "2019", "2022"))
 
 
 def test_claims_register_exists_and_complete() -> None:
@@ -137,3 +179,4 @@ def test_claims_register_exists_and_complete() -> None:
     assert "## 3. Driving Schools" in claims
     assert "## 4. Social Posts" in claims
     assert "| **Total** |" in claims
+

@@ -61,7 +61,7 @@ def test_pre2019_hair_backtest_artifact() -> None:
     assert d["meta"]["n_towns_5k"] == 2198
     assert d["meta"]["n_ranked_markets"] == 141
     for strat in (
-        "room_pit2019_slow_demo",
+        "room_pit2019_vintage",
         "room_pit2019_no_census23",
         "room_leaky_2026fit_baseline",
         "naive_neg_density_2019",

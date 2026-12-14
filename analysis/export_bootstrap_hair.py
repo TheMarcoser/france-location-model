@@ -143,6 +143,11 @@ def main() -> None:
             "<li><b>Ranking method:</b> six standardised factors capped at ±2, closure rates shrunk toward a model prediction with weight salons/(salons+60), log income, 3,000 Dirichlet weightings for robustness; growth computed on 2019 and 2022 legal populations on current boundaries. Density model R² 0.66 across 95 cities with student data.</li>",
             "<li><b>Ranking method:</b> six standardised factors capped at ±2; 3-year economic survival shrunk toward the national rate with weight cohort/(cohort+30); 5-year and 12-month closure and net-growth rates shrunk toward the 141-market mean with weight shops/(shops+150); log income; 3,000 Dirichlet weightings for weight sensitivity (<b>Weight range</b>) and 200 département-resampled refits for model-estimation uncertainty (<b>Model range</b>); population growth on 2019 and 2022 legal populations on current boundaries. Room comes from the 15-variable commune density model (50% LODO / 51% 5-fold OOS R² on 2,198 towns; 83% OOS on the 141 markets).</li>",
         ),
+        # Mission 2: Hair backtest now uses strictly pre-2019 vintage INSEE RP 2019, Logement 2017, Filosofi 2018 & SIRENE < 2019-01-01
+        (
+            'We rebuilt each ranking with only what was known on 1 January 2019, including a "room" model refitted on 2019 salon counts (income and age come from 2023 figures, which change slowly),',
+            'We rebuilt each ranking with only what was known on 1 January 2019 — 2019 salon and high-street counts, 2019 census demographics, 2017 housing shares and 2018 Filosofi income — including a "room" model refitted strictly on 2019 data,',
+        ),
     ]
     for old_s, new_s in claim_fixes:
         if old_s in html:

@@ -1,6 +1,6 @@
 """Builds site_driving/data.json and injects it into site_driving/template.html -> site_driving/index.html."""
 import pandas as pd, numpy as np, json, os, sys, warnings; warnings.filterwarnings('ignore')
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from dcommon import load, BASE, NEW, R
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from dcommon import load, vintage_frame, BASE, NEW, R
 from sklearn.linear_model import LinearRegression, RidgeCV
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.preprocessing import StandardScaler
@@ -16,12 +16,14 @@ out['facts']={'reg':int(len(S)),'reg_online':int(S.online.sum()),'cand':int(S.b_
 out['flows']=json.load(open(f'{DD}/flows.json'))
 # tournament
 T=pd.read_csv(f'{DD}/model_tournament.csv'); out['tour']=T.to_dict('records')
-# backtest (all towns) + markets with 10+ establishments (the ranking population)
+# backtest (all towns) + markets with 10+ establishments (strictly vintage-matched <= origin!)
 B=pd.read_json(f'{DD}/backtest.json'); out['bt']=B.to_dict('records')
+V_DRV={o:vintage_frame(t,o,'a') for o in ('2016','2019','2022')}
 def X(o,p):
-    D=pd.DataFrame({'ld':np.log((t[f'a_{o}']+.5)/pop*1000),'nb':t[f'nb_a_{o}'],'ret':t[f'ret{o}'],'food':t[f'food{o}']})
+    vf=V_DRV[o]
+    D=pd.DataFrame({'ld':vf['ld'],'nb':vf['nb'],'ret':vf['ret'],'food':vf['food']})
     if p: D['mom']=np.log((t[f'a_{o}']+.5)/(t[f'a_{p}']+.5))
-    for k in BASE+NEW: D[k]=t[k]
+    for k in BASE+NEW: D[k]=vf[k]
     return D
 def ridge_lodo(Xd,y):
     pr=np.zeros(len(y)); Xv=Xd.values
@@ -32,7 +34,7 @@ val=[]
 for o,e,p,lab in [('2019','2023','2016','2019 → 2023'),('2019','2026','2016','2019 → May 2026'),('2022','2026','2019','2022 → May 2026'),('2016','2019',None,'2016 → 2019')]:
     y=np.log((t[f'a_{e}']+.5)/(t[f'a_{o}']+.5)).values; pr=ridge_lodo(X(o,p),y); m=U1&(t[f'a_{o}'].values>=10); n=m.sum(); od=np.argsort(pr[m]); yy=y[m]
     q=[round(float((np.exp(yy[od[int(i*n/5):int((i+1)*n/5)]].mean())-1)*100),1) for i in range(5)]
-    val.append({'k':lab,'n':int(n),'rho':round(float(spearmanr(pr[m],y[m]).correlation),2),'q':q})
+    val.append({'k':lab,'n':int(n),'rho':round(float(spearmanr(pr[m],y[m]).correlation),2),'q':q,'max_covariate_year':int(o)})
     print(val[-1])
 out['val']=val
 out['surv']=sv

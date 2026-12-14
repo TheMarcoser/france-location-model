@@ -56,6 +56,49 @@ def load(minpop=5000):
     for k in BASE+NEW+['pov','cadres','ouvriers','sh_appt','movers','lrent','colleges','sh2539','women','physio','hyper','parttime','sh80']:
         t[k]=t[k].astype(float).fillna(t[k].astype(float).median())
     return t
+
+_V_CACHE = {}
+
+def vintage_frame(t, year, tg='a'):
+    """Return strictly vintage-matched (<= year) BASE + NEW + pop_v + ret + food + ld + nb for driving backtests."""
+    import json as _json
+    from scipy.spatial import cKDTree
+    yr = str(year)
+    if 'meta' not in _V_CACHE:
+        _V_CACHE['meta'] = _json.load(open(f'{R}/data/derived/insee_hist_meta.json'))['variables']
+        _V_CACHE['h_all'] = pd.read_parquet(f'{R}/data/derived/insee_hist_features.parquet')
+        t0 = load(0)
+        xy = t0[['x','y']].astype(float).fillna(0).values
+        _V_CACHE['t0'] = t0
+        _V_CACHE['nb'] = cKDTree(xy).query_ball_point(xy, 15.0)
+        _V_CACHE['h0'] = _V_CACHE['h_all'].reindex(t0['com'].values)
+    meta, h_all, t0, nb, h0 = _V_CACHE['meta'], _V_CACHE['h_all'], _V_CACHE['t0'], _V_CACHE['nb'], _V_CACHE['h0']
+    if f'sp_{yr}' not in _V_CACHE:
+        pv0 = h0[f'v{yr}_pop'].fillna(0).values
+        _V_CACHE[f'sp_{yr}'] = np.array([pv0[i].sum() for i in nb]) - pv0
+    sp0 = _V_CACHE[f'sp_{yr}']
+    v_cnt = t0[f'{tg}_{yr}'].fillna(0).values
+    sv0 = np.array([v_cnt[i].sum() for i in nb]) - v_cnt
+    nb_ser = pd.Series(np.log((sv0 + 0.5) / np.maximum(sp0, 1000.0) * 1000.0), index=t0['com'].values)
+
+    h = h_all.reindex(t['com'].values)
+    h.index = t.index
+    assert meta[f'v{yr}_pop']['max_year'] <= int(yr), f'Look-ahead in v{yr}_pop'
+    pop_v = h[f'v{yr}_pop'].clip(lower=1.0)
+    out = pd.DataFrame(index=t.index)
+    out['pop_v'] = pop_v
+    out['ld'] = np.log((t[f'{tg}_{yr}'] + 0.5) / pop_v * 1000.0)
+    out['nb'] = nb_ser.reindex(t['com'].values).values
+    out['nb_pop'] = np.log1p(pd.Series(sp0, index=t0['com'].values).reindex(t['com'].values).values)
+    out['ret'] = np.log1p(1000.0 * t[f'ret_{yr}'].fillna(0) / pop_v)
+    out['food'] = np.log1p(1000.0 * t[f'food_{yr}'].fillna(0) / pop_v)
+    for k in BASE + NEW:
+        col = f'v{yr}_{k}'
+        assert meta[col]['max_year'] <= int(yr), f'Look-ahead in {col}'
+        s = h[col].astype(float)
+        out[k] = s.fillna(s.median())
+    return out
+
 if __name__=='__main__':
     t=load(); print(t.shape); print(t[['a_2026','c_2026','s_2026','bpe','reg','cand']].sum().round(0).to_string())
     print(t[t.com.str.match(r'^(75056|69123|13055)$')].shape, t[t.com.str.startswith('751')].shape)

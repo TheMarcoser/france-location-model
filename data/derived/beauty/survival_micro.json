@@ -5,6 +5,8 @@
  "surv3_test": 0.811,
  "surv3_train_strict": 0.658,
  "surv3_test_strict": 0.686,
+ "vintage_train": "<=2016",
+ "vintage_test": "<=2019",
  "definition": "economic (moves and same-address handovers excluded)",
  "strict_comparison": {
   "business type only": {
@@ -13,11 +15,11 @@
   },
   "+ town features": {
    "auc_logit": 0.584,
-   "auc_boosting": 0.585
+   "auc_boosting": 0.584
   },
   "+ micro-location": {
    "auc_logit": 0.584,
-   "auc_boosting": 0.587
+   "auc_boosting": 0.585
   },
   "micro-location only": {
    "auc_logit": 0.523,
@@ -29,56 +31,56 @@
   "auc_boosting": 0.597
  },
  "+ town features": {
-  "auc_logit": 0.601,
+  "auc_logit": 0.6,
   "auc_boosting": 0.597
  },
  "+ micro-location": {
-  "auc_logit": 0.601,
-  "auc_boosting": 0.597
+  "auc_logit": 0.6,
+  "auc_boosting": 0.594
  },
  "logit_coefs_per_sd": {
-  "shop": 0.233,
+  "shop": 0.234,
   "home": 0.079,
   "sole": -0.712,
   "named": 0.107,
   "nails": -0.07,
-  "sh014": -0.012,
-  "sh1524": -0.016,
-  "sh65": -0.054,
-  "sh80": 0.056,
-  "sh_imm": -0.003,
-  "sh_nocar": -0.148,
-  "sh_sec": 0.006,
-  "ljpr": -0.042,
-  "ltour": 0.002,
-  "ld_pole50k": -0.04,
-  "is_top10": 0.043,
-  "cadres_10": -0.023,
-  "lpop": 0.041,
-  "physio": 0.019,
-  "women": -0.04,
-  "hyper": -0.06,
-  "clothes": 0.038,
-  "transit": 0.147,
-  "derm": -0.014,
-  "parttime": -0.008,
-  "ld_b_pit": 0.0,
-  "ret_pit": -0.043,
-  "food_pit": -0.018,
-  "b300_l": 0.049,
-  "b1k_l": -0.031,
-  "h300_l": 0.029
+  "sh014": -0.037,
+  "sh1524": -0.033,
+  "sh65": -0.03,
+  "sh80": 0.026,
+  "sh_imm": 0.021,
+  "sh_nocar": -0.092,
+  "sh_sec": 0.009,
+  "ljpr": -0.069,
+  "ltour": -0.019,
+  "ld_pole50k": -0.024,
+  "is_top10": 0.036,
+  "cadres_10": -0.015,
+  "lpop": 0.027,
+  "physio": 0.021,
+  "women": -0.061,
+  "hyper": -0.039,
+  "clothes": -0.006,
+  "transit": 0.073,
+  "derm": 0.036,
+  "parttime": -0.038,
+  "ld_b_pit": -0.004,
+  "ret_pit": -0.025,
+  "food_pit": -0.01,
+  "b300_l": 0.044,
+  "b1k_l": -0.034,
+  "h300_l": 0.031
  },
  "test_surv_by_pred_decile": [
-  0.747,
-  0.766,
-  0.778,
-  0.778,
-  0.788,
-  0.779,
-  0.803,
-  0.82,
-  0.906,
+  0.749,
+  0.768,
+  0.785,
+  0.773,
+  0.777,
+  0.792,
+  0.799,
+  0.816,
+  0.907,
   0.948
  ],
  "micro-location only": {
