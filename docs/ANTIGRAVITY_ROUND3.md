@@ -30,7 +30,7 @@ Round 2 was audited by re-running every test, the page checker and the main numb
 ## 2. Hard rules (changes from round 2 in bold)
 
 1. **Branches.**
-   - **`main` is now the integrated state of all three studies, and it deploys all three live sites.** Run `git fetch`, then start from `origin/main`. Confirm that HEAD contains commit `d1ab501` or later.
+   - **`main` is now the integrated state of all three studies, and it deploys all three live sites.** Run `git fetch`, then create `review/round3` from `origin/claude/dreamy-hamilton-a7fm50`, which is `main` plus this brief. Confirm that HEAD contains commits `d1ab501` and `dff1bf0`.
    - Work and commit on `review/round3`.
    - **Bring `staging` up to date first:** `git checkout staging && git merge --ff-only origin/main && git push origin staging`.
    - When a mission passes its gate, merge `review/round3` into `staging` and push `staging`. List the Vercel preview links.
