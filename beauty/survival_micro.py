@@ -7,7 +7,7 @@ from scipy.spatial import cKDTree
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import roc_auc_score
-from common import load, STATIC, R
+from common import load, vintage_frame, STATIC, R
 sys.path.insert(0, f'{R}/tools')
 from competing_risks import classify_competing_risks
 E=f'{R}/data/raw/sirene/etablissements/naf_96.parquet'
@@ -45,13 +45,15 @@ for yr in range(2016,2022):
     m=(coh.year==yr)&coh.hasxy; P=coh.loc[m,['x','y']].values
     coh.loc[m,'b300']=near(B,yr,P,300); coh.loc[m,'b1k']=near(B,yr,P,1000); coh.loc[m,'h300']=near(H,yr,P,300)
 c,t=load(minpop=0)
-# Point-in-time town stocks: 2016 stocks for 2016-18 train, 2019 stocks for 2019-21 test (no 2019 lookahead on 2016-18!)
-T=t.set_index('com')[STATIC+['ld_b2016','ret2016','food2016','ld_b2019','ret2019','food2019']]
-coh=coh.join(T,on='com')
-is_tr_yr=coh.year<=2018
-coh['ld_b_pit']=np.where(is_tr_yr,coh['ld_b2016'],coh['ld_b2019'])
-coh['ret_pit']=np.where(is_tr_yr,coh['ret2016'],coh['ret2019'])
-coh['food_pit']=np.where(is_tr_yr,coh['food2016'],coh['food2019'])
+# Strictly vintage-matched town covariates: v2016 (<=2016) for 2016-18 train, v2019 (<=2019) for 2019-21 test!
+v16=vintage_frame(t,'2016').set_index(t['com'].values)
+v19=vintage_frame(t,'2019').set_index(t['com'].values)
+is_tr_yr=(coh.year<=2018).values
+for k in STATIC:
+    coh[k]=np.where(is_tr_yr,coh['com'].map(v16[k]),coh['com'].map(v19[k]))
+coh['ld_b_pit']=np.where(is_tr_yr,coh['com'].map(v16['ld_b2016']),coh['com'].map(v19['ld_b2019']))
+coh['ret_pit']=np.where(is_tr_yr,coh['com'].map(v16['ret2016']),coh['com'].map(v19['ret2019']))
+coh['food_pit']=np.where(is_tr_yr,coh['com'].map(v16['food2016']),coh['com'].map(v19['food2019']))
 for k in ['b300','b1k','h300']: coh[k+'_l']=np.log1p(coh[k].fillna(0))
 base=['shop','home','sole','named','nails']  # no geocoding flag: BAN coordinates were refreshed mostly for active units (survivor leakage)
 town=STATIC+['ld_b_pit','ret_pit','food_pit']
@@ -62,6 +64,7 @@ tr=coh[coh.year<=2018].copy(); te=coh[coh.year>=2019].copy()
 med=tr[town].median(); tr[town]=tr[town].fillna(med); te[town]=te[town].fillna(med)
 out={'n_train':len(tr),'n_test':len(te),'surv3_train':round(tr.s3_econ.mean(),3),'surv3_test':round(te.s3_econ.mean(),3),
      'surv3_train_strict':round(tr.s3.mean(),3),'surv3_test_strict':round(te.s3.mean(),3),
+     'vintage_train':'<=2016','vintage_test':'<=2019',
      'definition':'economic (moves and same-address handovers excluded)','strict_comparison':{}}
 for nm_,cols in [('business type only',base),('+ town features',base+town),('+ micro-location',base+town+micro),('micro-location only',micro)]:
     Xtr=(tr[cols]-tr[cols].mean())/tr[cols].std().replace(0,1); Xte=(te[cols]-tr[cols].mean())/tr[cols].std().replace(0,1)

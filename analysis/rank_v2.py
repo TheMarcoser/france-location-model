@@ -245,9 +245,14 @@ def run_historical_backtest(
             "st24": st24, "op_post": op_post, "cl_post": cl_post,
         })
     bt = pd.DataFrame(bt_rows).set_index("c")
-    # Join static city demographics & NB2 expected shop count from u
-    for col in ["pop", "nb_oos_shops", "bpe", "pred_bpe_legacy", "inc", "young", "g"]:
-        bt[col] = u[col]
+    # Strictly vintage-matched <= 2019-01-01 demographics & income (RP 2019 pop & age, Filosofi 2018 income)
+    hist = pd.read_parquet(
+        os.path.join(REPO, "data/derived/insee_hist_features.parquet"),
+        columns=["v2019_pop", "v2019_med", "v2019_sh1524", "v2019_sh2539"],
+    )
+    bt["pop"] = hist["v2019_pop"].reindex(bt.index)
+    bt["inc"] = (hist["v2019_med"].reindex(bt.index) / 1000.0).round(2)
+    bt["young"] = ((hist["v2019_sh1524"] + hist["v2019_sh2539"]).reindex(bt.index) * 100.0).round(1)
 
     # Pre-2019 Empirical Bayes rates
     bt["pre_surv_eb"], _, _ = eb_shrink_proportion(bt["k_pre_econ"], bt["n_pre"])
@@ -256,12 +261,10 @@ def run_historical_backtest(
     bt["pre_net5_eb"], _, _ = eb_shrink_rate(bt["op_pre"] - bt["cl_pre"], bt["st14"].clip(lower=1))
     bt["pre_hand_eb"], _, _ = eb_shrink_proportion(bt["k_hand_pre"], bt["n_ex_pre"])
     # "Room" strictly as of 2019: % more shops expected than the 1 Jan 2019 stock, from a LODO density
-    # model fitted on 2019 counts (analysis/backtest_hair_pre2019.py, run first). Income and age shares
-    # are 2023 figures (no older vintage in data/raw); they move slowly. ROOM_SPEC picks the variant.
-    rp = pd.read_parquet(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                                      "data/derived/analysis/room_pit2019.parquet"))
+    # model fitted strictly on <=2019 counts and covariates (analysis/backtest_hair_pre2019.py, run first).
+    rp = pd.read_parquet(os.path.join(REPO, "data/derived/analysis/room_pit2019.parquet"))
     rp["com"] = rp["com"].astype(str)
-    room = rp.set_index("com")[os.environ.get("ROOM_SPEC", "room_pit2019_slow_demo")]
+    room = rp.set_index("com")[os.environ.get("ROOM_SPEC", "room_pit2019_vintage")]
     bt["pre_gap_shops"] = (np.exp(bt.index.to_series().map(room)) - 1.0) * 100.0
     bt["pre_men_per10k_y"] = bt["men19"] / (bt["pop"] * bt["young"] / 100.0) * 1e4
 

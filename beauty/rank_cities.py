@@ -5,7 +5,7 @@ Survival is shown but not scored: it was not predictable from location (business
 import pandas as pd, numpy as np, statsmodels.api as sm, json, warnings; warnings.filterwarnings('ignore')
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import LeaveOneGroupOut
-from common import load, STATIC, R
+from common import load, vintage_frame, STATIC, R
 c,t=load()
 def feats(o,prev,tag):
     return pd.DataFrame({'ld':t[f'ld_b{o}'],'mom':np.log((t[f'b_{o}']+.5)/(t[f'b_{prev}']+.5)),'ret':t[f'ret{o}'],'food':t[f'food{o}'],'ldh':t[f'ld_h{o}'],**{k:t[k] for k in STATIC}},index=t.index)
@@ -21,9 +21,11 @@ F16m=F16.drop(columns='mom'); F25m=F25.drop(columns='mom')
 P['OLS, earlier period (2016->19), rescaled']=sm.OLS(g3_16,sm.add_constant(F16m)).fit().predict(sm.add_constant(F25m))
 g7=np.log((t.b_2026+.5)/(t.b_2019+.5)).values
 P['OLS, long horizon (2019->26)']=sm.OLS(g7,sm.add_constant(F19)).fit().predict(sm.add_constant(F25))
-# out-of-sample check of the main variant on the same 99 cities, for the report
+# out-of-sample check of the main variant on the same 99 cities, strictly <=2019 vintage covariates
+v19=vintage_frame(t,'2019')
+F19_bt=pd.DataFrame({'ld':v19['ld_b2019'],'mom':np.log((t['b_2019']+.5)/(t['b_2016']+.5)),'ret':v19['ret2019'],'food':v19['food2019'],'ldh':v19['ld_h2019'],**{k:v19[k] for k in STATIC}},index=t.index)
 pr=np.zeros(len(t))
-for tr,te in LeaveOneGroupOut().split(F19,g4,t.dep_code): pr[te]=sm.OLS(g4[tr],sm.add_constant(F19.iloc[tr])).fit().predict(sm.add_constant(F19.iloc[te],has_constant='add'))
+for tr,te in LeaveOneGroupOut().split(F19_bt,g4,t.dep_code): pr[te]=sm.OLS(g4[tr],sm.add_constant(F19_bt.iloc[tr])).fit().predict(sm.add_constant(F19_bt.iloc[te],has_constant='add'))
 t['bt_pred']=pr; t['bt_actual']=g4
 for k,v in P.items(): t['f_'+k]=v
 t['city']=t.parent.astype(str)

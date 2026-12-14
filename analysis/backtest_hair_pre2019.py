@@ -106,7 +106,10 @@ def main() -> None:
 
     # Point-in-time 2019 high-street retail & food from beauty/panel.parquet
     pan = pd.read_parquet(os.path.join(REPO, "data/derived/beauty/panel.parquet"))[["ret_2019", "food_2019", "ret_2016", "food_2016"]]
-    md = md.join(pan, on="com")
+    # Strictly vintage-matched pre-2019 INSEE & SIRENE features (RP 2019, Logement 2017, Filosofi 2018, SIRENE < 2019-01-01)
+    hist = pd.read_parquet(os.path.join(REPO, "data/derived/insee_hist_features.parquet"))
+    v19_cols = [c for c in hist.columns if c.startswith("v2019_")]
+    md = md.join(pan, on="com").join(hist[v19_cols], on="com")
     for col in ("ret_2019", "food_2019", "ret_2016", "food_2016"):
         md[col] = md[col].fillna(0)
 
@@ -122,19 +125,26 @@ def main() -> None:
 
     # Filter to towns >= 5,000 (standard density modeling sample, n=2,198)
     t = md[md["pop"] >= 5000].copy().reset_index(drop=True)
-    t["lret_2019"] = np.log1p(1000.0 * t["ret_2019"] / t["pop"])
-    t["lfood_2019"] = np.log1p(1000.0 * t["food_2019"] / t["pop"])
-    t["ld_shops_2019"] = np.log((t["shops_2019"] + 0.5) / t["pop"] * 1000.0)
+    pop19 = t["v2019_pop"].clip(lower=1.0)
+    t["v2019_sh65_79"] = t["v2019_sh65"] - t["v2019_sh80"]
+    t["lret_2019"] = np.log1p(1000.0 * t["ret_2019"] / pop19)
+    t["lfood_2019"] = np.log1p(1000.0 * t["food_2019"] / pop19)
+    t["ld_shops_2019"] = np.log((t["shops_2019"] + 0.5) / pop19 * 1000.0)
     t["ld_shops_2026"] = np.log((t["shops_2026"] + 0.5) / t["pop"] * 1000.0)
     t["lret_2026"] = np.log1p(1000.0 * t["retail"].clip(lower=0) / t["pop"])
 
-    # Spec A: strictly 2019 shop stock + 2019 high-street + slow-moving demographics (NO 2026 counts, NO pop growth)
-    slow_demo = ["sh014", "sh1524", "sh65_79", "sh80", "sh_imm", "sh_nocar", "sh_sec", "ljpr", "ltour", "ld_pole50k", "is_top10", "cadres_10", "lpop"]
-    feats_a = ["lret_2019", "lfood_2019"] + slow_demo
-    # Spec B: strictly zero 2023 census/Filosofi variables (2019 SIRENE high-street + geography + population)
-    feats_b = ["lret_2019", "lfood_2019", "ld_pole50k", "is_top10", "lpop"]
-    # Incumbent leaky comparison: model fitted on 2026 shop stock (like rank_v2.py)
-    feats_26 = ["lret_2026", "lfood"] + slow_demo
+    # Spec A (PRIMARY, Mission 2): strictly vintage-matched <= 2019-01-01 (RP 2019, Logement 2017, SIRENE < 2019-01-01)
+    demo_v19 = [
+        "v2019_sh014", "v2019_sh1524", "v2019_sh65_79", "v2019_sh80", "v2019_sh_imm",
+        "v2019_sh_nocar", "v2019_sh_sec", "v2019_ljpr", "v2019_ltour", "v2019_ld_pole50k",
+        "v2019_is_top10", "v2019_cadres_10", "v2019_lpop",
+    ]
+    feats_a = ["lret_2019", "lfood_2019"] + demo_v19
+    # Spec B: minimal pre-2019 (2019 SIRENE high-street + physical geography + 2019 population only)
+    feats_b = ["lret_2019", "lfood_2019", "v2019_ld_pole50k", "v2019_is_top10", "v2019_lpop"]
+    # Incumbent leaky comparison (reference only): model fitted on 2026 shop stock + 2023 census
+    slow_demo_23 = ["sh014", "sh1524", "sh65_79", "sh80", "sh_imm", "sh_nocar", "sh_sec", "ljpr", "ltour", "ld_pole50k", "is_top10", "cadres_10", "lpop"]
+    feats_26 = ["lret_2026", "lfood"] + slow_demo_23
 
     for c in set(feats_a + feats_b + feats_26):
         t[c] = t[c].astype(float).fillna(t[c].astype(float).median())
@@ -152,7 +162,8 @@ def main() -> None:
     r2_b = round(r2(y19, p19_b), 4)
     r2_26 = round(r2(y26, p26_leaky), 4)
 
-    t["room_pit2019_slow_demo"] = p19_a - y19
+    t["room_pit2019_vintage"] = p19_a - y19
+    t["room_pit2019_slow_demo"] = t["room_pit2019_vintage"]  # alias kept for backward compatibility
     t["room_pit2019_no_census23"] = p19_b - y19
     t["room_leaky_2026fit"] = p26_leaky - y19
     t["naive_neg_density_2019"] = -y19
@@ -178,14 +189,14 @@ def main() -> None:
     rk = pd.read_json(os.path.join(REPO, "data/derived/analysis/rank_arr.json"), dtype={"c": str})
     m141 = t[t["com"].isin(set(rk["c"]))].copy()
 
-    # Composite strictly pre-2019 score (z(room_pit2019_slow_demo) + z(past_surv_pre2019) + z(past_growth_16_19))
+    # Composite strictly pre-2019 score (z(room_pit2019_vintage) + z(past_surv_pre2019) + z(past_growth_16_19))
     z = lambda s: (s - s.mean()) / s.std()
     m141["composite_strict_pre2019"] = (
-        z(m141["room_pit2019_slow_demo"]) + z(m141["past_surv_pre2019"]) + z(m141["past_growth_16_19"])
+        z(m141["room_pit2019_vintage"]) + z(m141["past_surv_pre2019"]) + z(m141["past_growth_16_19"])
     ) / 3.0
 
     strategies = {
-        "room_pit2019_slow_demo": eval_ranking(m141, "room_pit2019_slow_demo"),
+        "room_pit2019_vintage": eval_ranking(m141, "room_pit2019_vintage"),
         "room_pit2019_no_census23": eval_ranking(m141, "room_pit2019_no_census23"),
         "room_leaky_2026fit_baseline": eval_ranking(m141, "room_leaky_2026fit"),
         "naive_neg_density_2019": eval_ranking(m141, "naive_neg_density_2019"),
@@ -197,13 +208,17 @@ def main() -> None:
         "meta": {
             "n_towns_5k": int(len(t)),
             "n_ranked_markets": int(len(m141)),
+            "cutoff_date": "2019-01-01",
+            "max_covariate_year": 2019,
+            "covariates_used": feats_a,
+            "density_lodo_r2_2019_vintage": r2_a,
             "density_lodo_r2_2019_slow_demo": r2_a,
             "density_lodo_r2_2019_no_census23": r2_b,
             "density_lodo_r2_2026_leaky_ref": r2_26,
             "census_vintage_note": (
-                "Raw INSEE 2016/2018 commune census files are not present in data/raw/insee/ "
-                "(only RP 2023 and Filosofi 2023). Spec B tests zero-2023-census pre-2019 features "
-                "(2019 SIRENE high street + physical geography + population) alongside Spec A."
+                "Strictly vintage-matched <= 2019-01-01: INSEE RP 2019 (communes + 45 PLM ARMs, "
+                "harmonised to COG 2025), RP Logement 2017 (sh_nocar, sh_sec), and point-in-time "
+                "SIRENE < 2019-01-01 (retail, food, tourist lodgings). Zero 2023-2026 covariates."
             ),
         },
         "strategies": strategies,
@@ -212,8 +227,8 @@ def main() -> None:
         json.dump(out, f, indent=2)
 
     # Per-market strictly pre-2019 "room" (log expected/actual 2019 shop density), used by
-    # analysis/rank_v2.py so the page's ranking backtest no longer relies on the 2026-fitted model.
-    m141[["com", "room_pit2019_slow_demo", "room_pit2019_no_census23", "room_leaky_2026fit"]].to_parquet(
+    # analysis/rank_v2.py so the page's ranking backtest has ZERO post-2019 covariates.
+    m141[["com", "room_pit2019_vintage", "room_pit2019_slow_demo", "room_pit2019_no_census23", "room_leaky_2026fit"]].to_parquet(
         os.path.join(REPO, "data/derived/analysis/room_pit2019.parquet"), index=False
     )
 

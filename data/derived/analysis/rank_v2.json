@@ -45,52 +45,52 @@
     "n_units": 141,
     "strategies": {
       "density_room_only_pre2019": {
-        "top25_surv3_econ_pct": 92.38,
-        "bot25_surv3_econ_pct": 89.94,
-        "spread_surv3_econ_pp": 2.45,
-        "top25_surv3_strict_pct": 84.11,
-        "bot25_surv3_strict_pct": 83.82,
-        "spread_surv3_strict_pp": 0.28,
-        "top25_net_growth_19_24_pct": 17.34,
-        "bot25_net_growth_19_24_pct": 14.39,
-        "spread_net_growth_pp": 2.95,
-        "top25_close_19_24_pct": 33.01,
-        "bot25_close_19_24_pct": 28.88,
+        "top25_surv3_econ_pct": 90.82,
+        "bot25_surv3_econ_pct": 90.56,
+        "spread_surv3_econ_pp": 0.26,
+        "top25_surv3_strict_pct": 83.87,
+        "bot25_surv3_strict_pct": 84.18,
+        "spread_surv3_strict_pp": -0.31,
+        "top25_net_growth_19_24_pct": 16.92,
+        "bot25_net_growth_19_24_pct": 13.67,
+        "spread_net_growth_pp": 3.25,
+        "top25_close_19_24_pct": 30.75,
+        "bot25_close_19_24_pct": 28.14,
         "spearman_surv3_econ": {
-          "rho": 0.107,
-          "p": 0.2358
+          "rho": 0.072,
+          "p": 0.4255
         },
         "spearman_net_growth": {
-          "rho": 0.097,
-          "p": 0.2503
+          "rho": 0.044,
+          "p": 0.6018
         },
         "spearman_close_rate": {
-          "rho": 0.098,
-          "p": 0.2488
+          "rho": 0.112,
+          "p": 0.1872
         }
       },
       "legacy_v1_pre2019": {
-        "top25_surv3_econ_pct": 94.23,
-        "bot25_surv3_econ_pct": 88.03,
-        "spread_surv3_econ_pp": 6.2,
-        "top25_surv3_strict_pct": 86.88,
-        "bot25_surv3_strict_pct": 79.98,
-        "spread_surv3_strict_pp": 6.9,
-        "top25_net_growth_19_24_pct": 12.35,
-        "bot25_net_growth_19_24_pct": 12.13,
-        "spread_net_growth_pp": 0.22,
-        "top25_close_19_24_pct": 27.17,
-        "bot25_close_19_24_pct": 32.93,
+        "top25_surv3_econ_pct": 94.0,
+        "bot25_surv3_econ_pct": 88.17,
+        "spread_surv3_econ_pp": 5.83,
+        "top25_surv3_strict_pct": 86.9,
+        "bot25_surv3_strict_pct": 80.35,
+        "spread_surv3_strict_pp": 6.55,
+        "top25_net_growth_19_24_pct": 12.75,
+        "bot25_net_growth_19_24_pct": 12.33,
+        "spread_net_growth_pp": 0.42,
+        "top25_close_19_24_pct": 27.02,
+        "bot25_close_19_24_pct": 33.46,
         "spearman_surv3_econ": {
-          "rho": 0.242,
-          "p": 0.0067
+          "rho": 0.247,
+          "p": 0.0056
         },
         "spearman_net_growth": {
-          "rho": 0.022,
-          "p": 0.793
+          "rho": 0.017,
+          "p": 0.8431
         },
         "spearman_close_rate": {
-          "rho": -0.32,
+          "rho": -0.316,
           "p": 0.0001
         }
       },
@@ -107,16 +107,16 @@
         "top25_close_19_24_pct": 28.01,
         "bot25_close_19_24_pct": 33.59,
         "spearman_surv3_econ": {
-          "rho": 0.219,
-          "p": 0.0146
+          "rho": 0.222,
+          "p": 0.0133
         },
         "spearman_net_growth": {
-          "rho": 0.013,
-          "p": 0.8806
+          "rho": 0.011,
+          "p": 0.8995
         },
         "spearman_close_rate": {
-          "rho": -0.172,
-          "p": 0.0419
+          "rho": -0.174,
+          "p": 0.0392
         }
       },
       "past_survival_only_pre2019": {

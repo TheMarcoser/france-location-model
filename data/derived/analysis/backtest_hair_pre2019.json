@@ -2,94 +2,114 @@
   "meta": {
     "n_towns_5k": 2198,
     "n_ranked_markets": 141,
-    "density_lodo_r2_2019_slow_demo": 0.5651,
-    "density_lodo_r2_2019_no_census23": 0.4793,
+    "cutoff_date": "2019-01-01",
+    "max_covariate_year": 2019,
+    "covariates_used": [
+      "lret_2019",
+      "lfood_2019",
+      "v2019_sh014",
+      "v2019_sh1524",
+      "v2019_sh65_79",
+      "v2019_sh80",
+      "v2019_sh_imm",
+      "v2019_sh_nocar",
+      "v2019_sh_sec",
+      "v2019_ljpr",
+      "v2019_ltour",
+      "v2019_ld_pole50k",
+      "v2019_is_top10",
+      "v2019_cadres_10",
+      "v2019_lpop"
+    ],
+    "density_lodo_r2_2019_vintage": 0.5476,
+    "density_lodo_r2_2019_slow_demo": 0.5476,
+    "density_lodo_r2_2019_no_census23": 0.4666,
     "density_lodo_r2_2026_leaky_ref": 0.5443,
-    "census_vintage_note": "Raw INSEE 2016/2018 commune census files are not present in data/raw/insee/ (only RP 2023 and Filosofi 2023). Spec B tests zero-2023-census pre-2019 features (2019 SIRENE high street + physical geography + population) alongside Spec A."
+    "census_vintage_note": "Strictly vintage-matched <= 2019-01-01: INSEE RP 2019 (communes + 45 PLM ARMs, harmonised to COG 2025), RP Logement 2017 (sh_nocar, sh_sec), and point-in-time SIRENE < 2019-01-01 (retail, food, tourist lodgings). Zero 2023-2026 covariates."
   },
   "strategies": {
-    "room_pit2019_slow_demo": {
+    "room_pit2019_vintage": {
       "n_markets": 141,
-      "top25_net_growth_19_24_pct": 20.19,
-      "bot25_net_growth_19_24_pct": 14.42,
-      "spread_net_growth_pp": 5.76,
-      "spearman_net_growth": 0.097,
-      "spearman_net_growth_p": 0.2504,
+      "top25_net_growth_19_24_pct": 19.81,
+      "bot25_net_growth_19_24_pct": 13.56,
+      "spread_net_growth_pp": 6.25,
+      "spearman_net_growth": 0.044,
+      "spearman_net_growth_p": 0.6004,
       "spearman_net_growth_dep_boot95": [
-        -0.043,
-        0.274
+        -0.121,
+        0.227
       ],
-      "top25_surv3_econ_pct": 92.38,
-      "bot25_surv3_econ_pct": 89.94,
-      "spread_surv3_econ_pp": 2.45,
-      "spearman_surv3_econ": 0.101,
-      "spearman_surv3_econ_p": 0.2354,
+      "top25_surv3_econ_pct": 90.82,
+      "bot25_surv3_econ_pct": 90.56,
+      "spread_surv3_econ_pp": 0.26,
+      "spearman_surv3_econ": 0.074,
+      "spearman_surv3_econ_p": 0.3854,
       "spearman_surv3_econ_dep_boot95": [
-        -0.058,
-        0.23
+        -0.062,
+        0.165
       ]
     },
     "room_pit2019_no_census23": {
       "n_markets": 141,
-      "top25_net_growth_19_24_pct": 19.88,
-      "bot25_net_growth_19_24_pct": 12.9,
-      "spread_net_growth_pp": 6.98,
-      "spearman_net_growth": 0.133,
-      "spearman_net_growth_p": 0.1158,
+      "top25_net_growth_19_24_pct": 20.04,
+      "bot25_net_growth_19_24_pct": 12.45,
+      "spread_net_growth_pp": 7.59,
+      "spearman_net_growth": 0.118,
+      "spearman_net_growth_p": 0.1646,
       "spearman_net_growth_dep_boot95": [
-        -0.084,
-        0.356
+        -0.098,
+        0.321
       ],
-      "top25_surv3_econ_pct": 91.16,
-      "bot25_surv3_econ_pct": 90.6,
-      "spread_surv3_econ_pp": 0.56,
-      "spearman_surv3_econ": -0.008,
-      "spearman_surv3_econ_p": 0.9277,
+      "top25_surv3_econ_pct": 92.42,
+      "bot25_surv3_econ_pct": 90.69,
+      "spread_surv3_econ_pp": 1.73,
+      "spearman_surv3_econ": -0.003,
+      "spearman_surv3_econ_p": 0.9739,
       "spearman_surv3_econ_dep_boot95": [
-        -0.139,
-        0.132
+        -0.136,
+        0.114
       ]
     },
     "room_leaky_2026fit_baseline": {
       "n_markets": 141,
-      "top25_net_growth_19_24_pct": 21.82,
-      "bot25_net_growth_19_24_pct": 12.55,
-      "spread_net_growth_pp": 9.27,
-      "spearman_net_growth": 0.287,
-      "spearman_net_growth_p": 0.0006,
+      "top25_net_growth_19_24_pct": 23.41,
+      "bot25_net_growth_19_24_pct": 11.27,
+      "spread_net_growth_pp": 12.15,
+      "spearman_net_growth": 0.296,
+      "spearman_net_growth_p": 0.0004,
       "spearman_net_growth_dep_boot95": [
-        0.141,
-        0.409
+        0.132,
+        0.414
       ],
-      "top25_surv3_econ_pct": 95.0,
-      "bot25_surv3_econ_pct": 89.1,
-      "spread_surv3_econ_pp": 5.9,
-      "spearman_surv3_econ": 0.112,
-      "spearman_surv3_econ_p": 0.1843,
+      "top25_surv3_econ_pct": 95.52,
+      "bot25_surv3_econ_pct": 89.81,
+      "spread_surv3_econ_pp": 5.71,
+      "spearman_surv3_econ": 0.114,
+      "spearman_surv3_econ_p": 0.1789,
       "spearman_surv3_econ_dep_boot95": [
-        -0.114,
-        0.313
+        -0.138,
+        0.317
       ]
     },
     "naive_neg_density_2019": {
       "n_markets": 141,
-      "top25_net_growth_19_24_pct": 20.74,
-      "bot25_net_growth_19_24_pct": 16.03,
-      "spread_net_growth_pp": 4.72,
-      "spearman_net_growth": 0.107,
-      "spearman_net_growth_p": 0.2055,
+      "top25_net_growth_19_24_pct": 20.48,
+      "bot25_net_growth_19_24_pct": 16.15,
+      "spread_net_growth_pp": 4.33,
+      "spearman_net_growth": 0.115,
+      "spearman_net_growth_p": 0.1731,
       "spearman_net_growth_dep_boot95": [
-        -0.18,
-        0.371
+        -0.161,
+        0.4
       ],
-      "top25_surv3_econ_pct": 88.08,
-      "bot25_surv3_econ_pct": 91.43,
-      "spread_surv3_econ_pp": -3.34,
-      "spearman_surv3_econ": -0.127,
-      "spearman_surv3_econ_p": 0.1337,
+      "top25_surv3_econ_pct": 88.75,
+      "bot25_surv3_econ_pct": 91.31,
+      "spread_surv3_econ_pp": -2.55,
+      "spearman_surv3_econ": -0.131,
+      "spearman_surv3_econ_p": 0.1216,
       "spearman_surv3_econ_dep_boot95": [
-        -0.303,
-        0.069
+        -0.297,
+        0.056
       ]
     },
     "past_surv_pre2019_only": {
@@ -115,23 +135,23 @@
     },
     "composite_strict_pre2019": {
       "n_markets": 141,
-      "top25_net_growth_19_24_pct": 17.21,
-      "bot25_net_growth_19_24_pct": 10.25,
-      "spread_net_growth_pp": 6.95,
-      "spearman_net_growth": 0.187,
-      "spearman_net_growth_p": 0.0266,
+      "top25_net_growth_19_24_pct": 16.69,
+      "bot25_net_growth_19_24_pct": 10.76,
+      "spread_net_growth_pp": 5.93,
+      "spearman_net_growth": 0.149,
+      "spearman_net_growth_p": 0.0774,
       "spearman_net_growth_dep_boot95": [
-        0.04,
-        0.358
+        -0.005,
+        0.33
       ],
-      "top25_surv3_econ_pct": 92.67,
-      "bot25_surv3_econ_pct": 87.48,
-      "spread_surv3_econ_pp": 5.19,
-      "spearman_surv3_econ": 0.095,
-      "spearman_surv3_econ_p": 0.2644,
+      "top25_surv3_econ_pct": 92.87,
+      "bot25_surv3_econ_pct": 88.04,
+      "spread_surv3_econ_pp": 4.83,
+      "spearman_surv3_econ": 0.072,
+      "spearman_surv3_econ_p": 0.3985,
       "spearman_surv3_econ_dep_boot95": [
-        -0.12,
-        0.303
+        -0.125,
+        0.27
       ]
     }
   }
