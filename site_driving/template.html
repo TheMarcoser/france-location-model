@@ -159,7 +159,7 @@ nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);
 </div>
 <div id="paneG" hidden>
 <h3>Backtest: actual growth by fifth of the forecast</h3>
-<p class="small">The forecast uses only data dated on or before the start of the period (2016/2019 census, 2012/2017 housing, 2016/2018/2019 Filosofi income, and point-in-time SIRENE business, high-street and equipment counts). Bars show what actually happened, for all towns (left) and for the markets with 10+ establishments (right).</p>
+<p class="small">The forecast uses only data describing the start of the period or earlier (2016/2019 census, 2012/2017 housing, 2016/2018/2019 Filosofi income, and point-in-time SIRENE business, high-street and equipment counts). Bars show what actually happened, for all towns (left) and for the markets with 10+ establishments (right).</p>
 <div class="grid2 tight"><div><div class="qb" id="gQt"></div><div class="ql"><span>Lowest forecast</span><span>Highest</span></div></div><div><div class="qb" id="gQu"></div><div class="ql"><span>Lowest forecast</span><span>Highest</span></div></div></div>
 <h3 style="margin-top:22px">Ranking with your settings: top 20 markets, next 4 years</h3>
 <div class="scroll"><table id="gRank"><thead><tr><th class="n">#</th><th>Place</th><th class="n">Forecast</th><th class="n">Per 10k now</th><th class="n">Published #</th></tr></thead><tbody></tbody></table></div>
@@ -210,7 +210,7 @@ nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);
 
 <section class="band" id="test"><div class="wrap">
 <h2>The real test: fitted on the past, checked against what happened next</h2>
-<p>Markets with at least 10 establishments, split into fifths by what the model predicted using only data dated on or before the start of each period (2016/2019 census, 2012/2017 housing, 2016/2018/2019 Filosofi income, and point-in-time SIRENE business, high-street and equipment counts). The bars show how much their driving-school market actually grew. Each département was predicted by a model that had not seen it.</p>
+<p>Markets with at least 10 establishments, split into fifths by what the model predicted using only data describing the start of each period or earlier (2016/2019 census, 2012/2017 housing, 2016/2018/2019 Filosofi income, and point-in-time SIRENE business, high-street and equipment counts); INSEE published the census and income figures two to three years later, so a forecaster at the time would have used slightly older ones. The bars show how much their driving-school market actually grew. Each département was predicted by a model that had not seen it.</p>
 <div class="mults" id="mults"></div>
 <div class="grid2">
 <div>
@@ -301,7 +301,7 @@ nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);
 <h2>Limits</h2>
 <ul class="small">
 <li>The register counts candidates where the school is, not where they live. Schools near stations or universities draw from a wider area.</li>
-<li>Backtests use strictly pre-cut-off historical vintages (2016/2019 census, 2012/2017 housing, 2016/2018/2019 Filosofi income, and point-in-time SIRENE equipment counts, because INSEE no longer publishes standalone commune-level BPE 2018/2019 files); live 2026 rankings use consistent 2023–2025 BPE and census scales.</li>
+<li>Backtests use historical figures describing the start of each period or earlier (2016/2019 census, 2012/2017 housing, 2016/2018/2019 Filosofi income, and point-in-time SIRENE equipment counts, because INSEE no longer publishes standalone commune-level BPE 2018/2019 files); live 2026 rankings use consistent 2023–2025 BPE and census scales.</li>
 <li>Test-slot allocation, local rents, the founder's skill and online reviews are not in the model.</li>
 <li>Pass rates come from one published period and are noisy for small schools.</li>
 </ul>

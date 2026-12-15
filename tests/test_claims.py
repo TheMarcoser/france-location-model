@@ -105,15 +105,16 @@ def test_fixed_false_and_stale_claims_do_not_return() -> None:
     assert "why the next step is a survival model" not in hair
     assert "legal populations 2016 and 2022" not in hair
     assert "(income and age come from 2023 figures, which change slowly)" not in hair
-    assert "2019 census demographics, 2017 housing shares and 2018 Filosofi income" in hair
+    assert "2019 census demographics, 2017 housing shares and 2018 income" in hair
+    assert "known on 1 January 2019" not in hair
 
     # Mission 2: old 2023-2025 backtest caveats replaced by strictly vintage-matched backtests
     assert "paired with 2023–2025 census and equipment controls" not in beauty
     assert "paired with slow-moving 2023–2025 census and equipment controls" not in beauty
     assert "paired with 2023–2025 census and equipment controls" not in driving
     assert "paired with slow-moving 2023–2025 census and equipment controls" not in driving
-    assert "data dated on or before the start" in beauty
-    assert "data dated on or before the start" in driving
+    assert "data describing the start of" in beauty
+    assert "data describing the start of" in driving
 
 
 def test_backtest_and_survival_code_use_strictly_vintage_matched_inputs() -> None:
