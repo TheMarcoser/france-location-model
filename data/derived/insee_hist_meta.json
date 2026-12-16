@@ -1,0 +1,749 @@
+{
+  "n_communes_arm": 34770,
+  "plm_arrondissements": 45,
+  "plm_parents_excluded": [
+    "13055",
+    "69123",
+    "75056"
+  ],
+  "geography": "COG 2025 (harmonised via v_mvt_commune_2025.csv; Pierrefitte 93059 -> Saint-Denis 93066)",
+  "variables": {
+    "v2016_pop": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_lpop": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_sh014": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_sh1519": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_sh1524": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_sh2539": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_sh65": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_sh80": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_sh_imm": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_women": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_cadres": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_ljpr": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_unemp": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_students15": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_transit": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_parttime": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_sh_nocar": {
+      "max_year": 2012,
+      "source": "2012-01-01 (INSEE RP Logement 2012)",
+      "cutoff_year": 2016
+    },
+    "v2016_sh_sec": {
+      "max_year": 2012,
+      "source": "2012-01-01 (INSEE RP Logement 2012)",
+      "cutoff_year": 2016
+    },
+    "v2016_med": {
+      "max_year": 2016,
+      "source": "2016-12-31 (INSEE Filosofi 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_lmed": {
+      "max_year": 2016,
+      "source": "2016-12-31 (INSEE Filosofi 2016)",
+      "cutoff_year": 2016
+    },
+    "v2016_cadres_10": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016) + IGN centroids",
+      "cutoff_year": 2016
+    },
+    "v2016_ld_pole50k": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016) + IGN centroids",
+      "cutoff_year": 2016
+    },
+    "v2016_is_top10": {
+      "max_year": 2016,
+      "source": "2016-01-01 (INSEE RP 2016) + IGN centroids",
+      "cutoff_year": 2016
+    },
+    "v2016_physio": {
+      "max_year": 2016,
+      "source": "2016-01-01 (SIRENE PIT < 2016-01-01)",
+      "cutoff_year": 2016
+    },
+    "v2016_derm": {
+      "max_year": 2016,
+      "source": "2016-01-01 (SIRENE PIT < 2016-01-01)",
+      "cutoff_year": 2016
+    },
+    "v2016_clothes": {
+      "max_year": 2016,
+      "source": "2016-01-01 (SIRENE PIT < 2016-01-01)",
+      "cutoff_year": 2016
+    },
+    "v2016_hyper": {
+      "max_year": 2016,
+      "source": "2016-01-01 (SIRENE PIT < 2016-01-01)",
+      "cutoff_year": 2016
+    },
+    "v2016_ltour": {
+      "max_year": 2016,
+      "source": "2016-01-01 (SIRENE PIT < 2016-01-01)",
+      "cutoff_year": 2016
+    },
+    "v2016_lycees": {
+      "max_year": 2016,
+      "source": "2016-01-01 (SIRENE PIT < 2016-01-01)",
+      "cutoff_year": 2016
+    },
+    "v2016_higher": {
+      "max_year": 2016,
+      "source": "2016-01-01 (SIRENE PIT < 2016-01-01)",
+      "cutoff_year": 2016
+    },
+    "v2016_stations": {
+      "max_year": 2016,
+      "source": "2016-01-01 (SIRENE PIT < 2016-01-01)",
+      "cutoff_year": 2016
+    },
+    "v2016_apprent": {
+      "max_year": 2016,
+      "source": "2016-01-01 (SIRENE PIT < 2016-01-01)",
+      "cutoff_year": 2016
+    },
+    "v2016_ftravail": {
+      "max_year": 2016,
+      "source": "2016-01-01 (SIRENE PIT < 2016-01-01)",
+      "cutoff_year": 2016
+    },
+    "v2019_pop": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_lpop": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_sh014": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_sh1519": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_sh1524": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_sh2539": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_sh65": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_sh80": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_sh_imm": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_women": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_cadres": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_ljpr": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_unemp": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_students15": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_transit": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_parttime": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_sh_nocar": {
+      "max_year": 2017,
+      "source": "2017-01-01 (INSEE RP Logement 2017)",
+      "cutoff_year": 2019
+    },
+    "v2019_sh_sec": {
+      "max_year": 2017,
+      "source": "2017-01-01 (INSEE RP Logement 2017)",
+      "cutoff_year": 2019
+    },
+    "v2019_med": {
+      "max_year": 2018,
+      "source": "2018-12-31 (INSEE Filosofi 2018, strictly pre-2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_lmed": {
+      "max_year": 2018,
+      "source": "2018-12-31 (INSEE Filosofi 2018, strictly pre-2019)",
+      "cutoff_year": 2019
+    },
+    "v2019_cadres_10": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019) + IGN centroids",
+      "cutoff_year": 2019
+    },
+    "v2019_ld_pole50k": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019) + IGN centroids",
+      "cutoff_year": 2019
+    },
+    "v2019_is_top10": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019) + IGN centroids",
+      "cutoff_year": 2019
+    },
+    "v2019_physio": {
+      "max_year": 2019,
+      "source": "2019-01-01 (SIRENE PIT < 2019-01-01)",
+      "cutoff_year": 2019
+    },
+    "v2019_derm": {
+      "max_year": 2019,
+      "source": "2019-01-01 (SIRENE PIT < 2019-01-01)",
+      "cutoff_year": 2019
+    },
+    "v2019_clothes": {
+      "max_year": 2019,
+      "source": "2019-01-01 (SIRENE PIT < 2019-01-01)",
+      "cutoff_year": 2019
+    },
+    "v2019_hyper": {
+      "max_year": 2019,
+      "source": "2019-01-01 (SIRENE PIT < 2019-01-01)",
+      "cutoff_year": 2019
+    },
+    "v2019_ltour": {
+      "max_year": 2019,
+      "source": "2019-01-01 (SIRENE PIT < 2019-01-01)",
+      "cutoff_year": 2019
+    },
+    "v2019_lycees": {
+      "max_year": 2019,
+      "source": "2019-01-01 (SIRENE PIT < 2019-01-01)",
+      "cutoff_year": 2019
+    },
+    "v2019_higher": {
+      "max_year": 2019,
+      "source": "2019-01-01 (SIRENE PIT < 2019-01-01)",
+      "cutoff_year": 2019
+    },
+    "v2019_stations": {
+      "max_year": 2019,
+      "source": "2019-01-01 (SIRENE PIT < 2019-01-01)",
+      "cutoff_year": 2019
+    },
+    "v2019_apprent": {
+      "max_year": 2019,
+      "source": "2019-01-01 (SIRENE PIT < 2019-01-01)",
+      "cutoff_year": 2019
+    },
+    "v2019_ftravail": {
+      "max_year": 2019,
+      "source": "2019-01-01 (SIRENE PIT < 2019-01-01)",
+      "cutoff_year": 2019
+    },
+    "v2022_pop": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_lpop": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_sh014": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_sh1519": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_sh1524": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_sh2539": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_sh65": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_sh80": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_sh_imm": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_women": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_cadres": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_ljpr": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_unemp": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_students15": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_transit": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_parttime": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_sh_nocar": {
+      "max_year": 2017,
+      "source": "2017-01-01 (INSEE RP Logement 2017, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_sh_sec": {
+      "max_year": 2017,
+      "source": "2017-01-01 (INSEE RP Logement 2017, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_med": {
+      "max_year": 2019,
+      "source": "2019-12-31 (INSEE Filosofi 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_lmed": {
+      "max_year": 2019,
+      "source": "2019-12-31 (INSEE Filosofi 2019, <= 2022)",
+      "cutoff_year": 2022
+    },
+    "v2022_cadres_10": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022) + IGN centroids",
+      "cutoff_year": 2022
+    },
+    "v2022_ld_pole50k": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022) + IGN centroids",
+      "cutoff_year": 2022
+    },
+    "v2022_is_top10": {
+      "max_year": 2019,
+      "source": "2019-01-01 (INSEE RP 2019, <= 2022) + IGN centroids",
+      "cutoff_year": 2022
+    },
+    "v2022_physio": {
+      "max_year": 2022,
+      "source": "2022-01-01 (SIRENE PIT < 2022-01-01)",
+      "cutoff_year": 2022
+    },
+    "v2022_derm": {
+      "max_year": 2022,
+      "source": "2022-01-01 (SIRENE PIT < 2022-01-01)",
+      "cutoff_year": 2022
+    },
+    "v2022_clothes": {
+      "max_year": 2022,
+      "source": "2022-01-01 (SIRENE PIT < 2022-01-01)",
+      "cutoff_year": 2022
+    },
+    "v2022_hyper": {
+      "max_year": 2022,
+      "source": "2022-01-01 (SIRENE PIT < 2022-01-01)",
+      "cutoff_year": 2022
+    },
+    "v2022_ltour": {
+      "max_year": 2022,
+      "source": "2022-01-01 (SIRENE PIT < 2022-01-01)",
+      "cutoff_year": 2022
+    },
+    "v2022_lycees": {
+      "max_year": 2022,
+      "source": "2022-01-01 (SIRENE PIT < 2022-01-01)",
+      "cutoff_year": 2022
+    },
+    "v2022_higher": {
+      "max_year": 2022,
+      "source": "2022-01-01 (SIRENE PIT < 2022-01-01)",
+      "cutoff_year": 2022
+    },
+    "v2022_stations": {
+      "max_year": 2022,
+      "source": "2022-01-01 (SIRENE PIT < 2022-01-01)",
+      "cutoff_year": 2022
+    },
+    "v2022_apprent": {
+      "max_year": 2022,
+      "source": "2022-01-01 (SIRENE PIT < 2022-01-01)",
+      "cutoff_year": 2022
+    },
+    "v2022_ftravail": {
+      "max_year": 2022,
+      "source": "2022-01-01 (SIRENE PIT < 2022-01-01)",
+      "cutoff_year": 2022
+    }
+  },
+  "validation_towns_5k": {
+    "lpop": {
+      "corr_v2016_vs_2023": 0.9961,
+      "corr_v2019_vs_2023": 0.9983,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "sh014": {
+      "corr_v2016_vs_2023": 0.9263,
+      "corr_v2019_vs_2023": 0.9486,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "sh1519": {
+      "corr_v2016_vs_2023": 0.8036,
+      "corr_v2019_vs_2023": 0.8488,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "sh1524": {
+      "corr_v2016_vs_2023": 0.9341,
+      "corr_v2019_vs_2023": 0.957,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "sh2539": {
+      "corr_v2016_vs_2023": 0.9222,
+      "corr_v2019_vs_2023": 0.9487,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "sh65": {
+      "corr_v2016_vs_2023": 0.9609,
+      "corr_v2019_vs_2023": 0.9764,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "sh80": {
+      "corr_v2016_vs_2023": 0.9452,
+      "corr_v2019_vs_2023": 0.9651,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "sh_imm": {
+      "corr_v2016_vs_2023": 0.9864,
+      "corr_v2019_vs_2023": 0.9901,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "women": {
+      "corr_v2016_vs_2023": 0.8468,
+      "corr_v2019_vs_2023": 0.8715,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "cadres_10": {
+      "corr_v2016_vs_2023": 0.9925,
+      "corr_v2019_vs_2023": 0.9944,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "sh_nocar": {
+      "corr_v2016_vs_2023": 0.9726,
+      "corr_v2019_vs_2023": 0.9879,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "sh_sec": {
+      "corr_v2016_vs_2023": 0.9829,
+      "corr_v2019_vs_2023": 0.9904,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "ljpr": {
+      "corr_v2016_vs_2023": 0.8977,
+      "corr_v2019_vs_2023": 0.9035,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "unemp": {
+      "corr_v2016_vs_2023": 0.9413,
+      "corr_v2019_vs_2023": 0.9349,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "students15": {
+      "corr_v2016_vs_2023": 0.9217,
+      "corr_v2019_vs_2023": 0.944,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "transit": {
+      "corr_v2016_vs_2023": 0.9933,
+      "corr_v2019_vs_2023": 0.995,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "parttime": {
+      "corr_v2016_vs_2023": 0.9164,
+      "corr_v2019_vs_2023": 0.9283,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "lmed": {
+      "corr_v2016_vs_2023": 0.9884,
+      "corr_v2019_vs_2023": 0.9922,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "ld_pole50k": {
+      "corr_v2016_vs_2023": 0.9947,
+      "corr_v2019_vs_2023": 0.9957,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "is_top10": {
+      "corr_v2016_vs_2023": 0.9772,
+      "corr_v2019_vs_2023": 0.9816,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "physio": {
+      "corr_v2016_vs_2023": 0.732,
+      "corr_v2019_vs_2023": 0.7801,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "derm": {
+      "corr_v2016_vs_2023": 0.4757,
+      "corr_v2019_vs_2023": 0.5154,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "clothes": {
+      "corr_v2016_vs_2023": 0.9186,
+      "corr_v2019_vs_2023": 0.9436,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "hyper": {
+      "corr_v2016_vs_2023": 0.8588,
+      "corr_v2019_vs_2023": 0.8747,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "ltour": {
+      "corr_v2016_vs_2023": 0.8883,
+      "corr_v2019_vs_2023": 0.9079,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "lycees": {
+      "corr_v2016_vs_2023": 0.758,
+      "corr_v2019_vs_2023": 0.7324,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "higher": {
+      "corr_v2016_vs_2023": 0.7468,
+      "corr_v2019_vs_2023": 0.6936,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "stations": {
+      "corr_v2016_vs_2023": 0.3927,
+      "corr_v2019_vs_2023": 0.3773,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "apprent": {
+      "corr_v2016_vs_2023": 0.4439,
+      "corr_v2019_vs_2023": 0.4407,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    },
+    "ftravail": {
+      "corr_v2016_vs_2023": 0.9032,
+      "corr_v2019_vs_2023": 0.9321,
+      "na_5k_v2016": 0,
+      "na_5k_v2019": 0,
+      "plm_arms_v2016": 45,
+      "plm_arms_v2019": 45
+    }
+  }
+}

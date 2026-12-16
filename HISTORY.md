@@ -81,3 +81,20 @@ Everything below happened while building the report (Nov–Dec 2026). Read it be
 - Re-ran here: 25/25 tests, 1,330/1,330 page checks, three sites render without JS errors, no personal names in the new data files, no AI names on client pages.
 - Beauty/driving economic survival checked by hand: counting a moved business's new address as a fresh opening changes 3-year economic survival by under 1 point (beauty 73.0 → 73.3 first-time only; driving 84.5 → 85.4), so the headline numbers stand.
 - Follow-through gap fixed: the hair page's 2019 ranking backtest still used "room" from the model fitted on 2026 counts, although the review had built a 2019-only version. `analysis/backtest_hair_pre2019.py` now writes `data/derived/analysis/room_pit2019.parquet` and `analysis/rank_v2.py` reads it (run backtest_hair_pre2019 first). Our ranking: 94.2% vs 88.0% (+6.2 pts); alternative weighted to survival +5.7; room alone +2.5, not significant. With the stricter spec without any 2023 census variable the two rankings swap places (+5.5 vs +5.8): treat them as equal.
+
+## 2026-12-15: Round 3 review (Antigravity, missions 0–6) audited and merged
+
+- Re-ran here:
+  - 39/39 tests and 1,330/1,330 page checks pass
+  - the three sites render without JS errors
+  - no AI names on client pages and no personal names in the new data files
+- The historical census and income extracts match INSEE's official figures (Paris 2016 2,190,327; Toulouse 2016 475,438 and 2019 493,465).
+- `python3 -m locmodel build` reproduces the beauty and hair pages byte for byte, but only with pandas 2 (pandas 3 crashes the beauty build: now pinned `<3`). The driving backtest bars move by up to 3 points under scikit-learn 1.9.1 with the same seeds. Headline numbers are unchanged, but exact versions should be pinned. The `lab.json` row order is unstable on ties; the content is identical.
+- Wording fixed:
+  - The backtests use census and income figures for the start year, which INSEE published two to three years later. "Known on 1 January 2019" and "strictly pre-cut-off" were therefore not literally true. All three sites now say "data describing the start of the period or earlier" and note the publication lag.
+  - Removed "Universal Kriging" from the hair page body.
+- Not checked here (this session cannot reach those sites): the new Line 16 calendar behind the beauty tier changes (Aulnay-sous-Bois Recommended → Conditional, Le Blanc-Mesnil Downgraded → Conditional) and the T10 date. Check them at grandparisexpress.fr/gpe-avance before quoting.
+- Open for the next round:
+  - pin exact library versions
+  - give the hair site a template (today `site/index.html` is itself the source, patched in place by `locmodel/studies/hair.py`)
+  - stable sort for the `lab.json` rows

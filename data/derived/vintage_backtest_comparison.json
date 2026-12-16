@@ -1,0 +1,258 @@
+{
+  "hair": {
+    "density_2019_lodo_r2_2198towns": {
+      "old_2023_controls": 0.5651,
+      "new_vintage_matched": 0.5476,
+      "diff_new_minus_old": -0.0175,
+      "dep_boot_95ci": [
+        -0.0252,
+        -0.0101
+      ],
+      "ci_excludes_zero": true
+    },
+    "rank141_v1_surv3_spread_pp": {
+      "old_2023_controls": 6.1968,
+      "new_vintage_matched": 5.8285,
+      "diff_new_minus_old": -0.3683,
+      "dep_boot_95ci": [
+        -1.316,
+        1.3854
+      ],
+      "ci_excludes_zero": false
+    },
+    "rank141_v1_spearman_surv3": {
+      "old_2023_controls": 0.2436,
+      "new_vintage_matched": 0.2474,
+      "diff_new_minus_old": 0.0038,
+      "dep_boot_95ci": [
+        -0.0174,
+        0.0398
+      ],
+      "ci_excludes_zero": false
+    },
+    "rank141_v1_spearman_growth": {
+      "old_2023_controls": 0.0223,
+      "new_vintage_matched": 0.0155,
+      "diff_new_minus_old": -0.0068,
+      "dep_boot_95ci": [
+        -0.0297,
+        0.022
+      ],
+      "ci_excludes_zero": false
+    },
+    "rank141_v2_surv3_spread_pp": {
+      "old_2023_controls": 5.656,
+      "new_vintage_matched": 5.656,
+      "diff_new_minus_old": 0.0,
+      "dep_boot_95ci": [
+        -1.3186,
+        0.689
+      ],
+      "ci_excludes_zero": false
+    },
+    "rank141_v2_spearman_surv3": {
+      "old_2023_controls": 0.2187,
+      "new_vintage_matched": 0.2219,
+      "diff_new_minus_old": 0.0032,
+      "dep_boot_95ci": [
+        -0.0097,
+        0.0189
+      ],
+      "ci_excludes_zero": false
+    },
+    "rank141_v2_spearman_growth": {
+      "old_2023_controls": 0.0131,
+      "new_vintage_matched": 0.011,
+      "diff_new_minus_old": -0.0021,
+      "dep_boot_95ci": [
+        -0.0142,
+        0.0143
+      ],
+      "ci_excludes_zero": false
+    },
+    "rank141_room_surv3_spread_pp": {
+      "old_2023_controls": 2.4478,
+      "new_vintage_matched": 0.2576,
+      "diff_new_minus_old": -2.1902,
+      "dep_boot_95ci": [
+        -4.3704,
+        1.3479
+      ],
+      "ci_excludes_zero": false
+    },
+    "rank141_room_spearman_surv3": {
+      "old_2023_controls": 0.1072,
+      "new_vintage_matched": 0.0722,
+      "diff_new_minus_old": -0.035,
+      "dep_boot_95ci": [
+        -0.093,
+        0.0565
+      ],
+      "ci_excludes_zero": false
+    },
+    "rank141_room_spearman_growth": {
+      "old_2023_controls": 0.0975,
+      "new_vintage_matched": 0.0443,
+      "diff_new_minus_old": -0.0531,
+      "dep_boot_95ci": [
+        -0.0977,
+        -0.0097
+      ],
+      "ci_excludes_zero": true
+    }
+  },
+  "beauty": {
+    "density_2019_lodo_r2": {
+      "old_2023_controls": 0.3469,
+      "new_vintage_matched": 0.3588,
+      "diff_new_minus_old": 0.0118,
+      "dep_boot_95ci": [
+        -0.008,
+        0.0284
+      ],
+      "ci_excludes_zero": false
+    },
+    "growth_2019_2023_full_lodo_r2": {
+      "old_2023_controls": 0.3134,
+      "new_vintage_matched": 0.3002,
+      "diff_new_minus_old": -0.0132,
+      "dep_boot_95ci": [
+        -0.0227,
+        -0.0033
+      ],
+      "ci_excludes_zero": true
+    },
+    "growth_2019_2023_gap_lodo_r2": {
+      "old_2023_controls": 0.2614,
+      "new_vintage_matched": 0.2527,
+      "diff_new_minus_old": -0.0088,
+      "dep_boot_95ci": [
+        -0.0167,
+        -0.0024
+      ],
+      "ci_excludes_zero": true
+    },
+    "growth_2016_2019_full_lodo_r2": {
+      "old_2023_controls": 0.1422,
+      "new_vintage_matched": 0.1385,
+      "diff_new_minus_old": -0.0037,
+      "dep_boot_95ci": [
+        -0.0141,
+        0.0072
+      ],
+      "ci_excludes_zero": false
+    },
+    "growth_2019_2026_towns20k_lodo_r2": {
+      "old_2023_controls": 0.4353,
+      "new_vintage_matched": 0.4248,
+      "diff_new_minus_old": -0.0106,
+      "dep_boot_95ci": [
+        -0.0405,
+        0.0241
+      ],
+      "ci_excludes_zero": false
+    },
+    "cities99_2019_2023_spearman": {
+      "old_2023_controls": 0.5696,
+      "new_vintage_matched": 0.5794,
+      "diff_new_minus_old": 0.0098,
+      "dep_boot_95ci": [
+        -0.0295,
+        0.0535
+      ],
+      "ci_excludes_zero": false
+    },
+    "surv3_2019_2021_spearman_gap": {
+      "old_2023_controls": -0.031,
+      "new_vintage_matched": -0.028,
+      "diff_new_minus_old": 0.003,
+      "dep_boot_95ci": [
+        -0.0101,
+        0.0175
+      ],
+      "ci_excludes_zero": false
+    }
+  },
+  "driving": {
+    "all_2019_2023_ridge_lodo_r2": {
+      "old_2023_controls": 0.1161,
+      "new_vintage_matched": 0.1164,
+      "diff_new_minus_old": 0.0002,
+      "dep_boot_95ci": [
+        -0.0077,
+        0.0078
+      ],
+      "ci_excludes_zero": false
+    },
+    "all_2019_2023_markets10_spearman": {
+      "old_2023_controls": 0.6174,
+      "new_vintage_matched": 0.6066,
+      "diff_new_minus_old": -0.0109,
+      "dep_boot_95ci": [
+        -0.0642,
+        0.0325
+      ],
+      "ci_excludes_zero": false
+    },
+    "all_2016_2019_ridge_lodo_r2": {
+      "old_2023_controls": 0.1288,
+      "new_vintage_matched": 0.1296,
+      "diff_new_minus_old": 0.0009,
+      "dep_boot_95ci": [
+        -0.0072,
+        0.0084
+      ],
+      "ci_excludes_zero": false
+    },
+    "all_2016_2019_markets10_spearman": {
+      "old_2023_controls": 0.4,
+      "new_vintage_matched": 0.3703,
+      "diff_new_minus_old": -0.0297,
+      "dep_boot_95ci": [
+        -0.0908,
+        0.0191
+      ],
+      "ci_excludes_zero": false
+    },
+    "all_2019_2026_ridge_lodo_r2": {
+      "old_2023_controls": 0.1889,
+      "new_vintage_matched": 0.1957,
+      "diff_new_minus_old": 0.0069,
+      "dep_boot_95ci": [
+        -0.0013,
+        0.0161
+      ],
+      "ci_excludes_zero": false
+    },
+    "all_2019_2026_markets10_spearman": {
+      "old_2023_controls": 0.6716,
+      "new_vintage_matched": 0.6717,
+      "diff_new_minus_old": 0.0001,
+      "dep_boot_95ci": [
+        -0.0348,
+        0.0297
+      ],
+      "ci_excludes_zero": false
+    },
+    "all_2022_2026_ridge_lodo_r2": {
+      "old_2023_controls": 0.1408,
+      "new_vintage_matched": 0.1443,
+      "diff_new_minus_old": 0.0035,
+      "dep_boot_95ci": [
+        -0.0042,
+        0.0112
+      ],
+      "ci_excludes_zero": false
+    },
+    "all_2022_2026_markets10_spearman": {
+      "old_2023_controls": 0.5222,
+      "new_vintage_matched": 0.5397,
+      "diff_new_minus_old": 0.0174,
+      "dep_boot_95ci": [
+        -0.0201,
+        0.0504
+      ],
+      "ci_excludes_zero": false
+    }
+  }
+}

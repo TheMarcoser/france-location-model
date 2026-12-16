@@ -1,11 +1,14 @@
-pandas
-numpy
-pyarrow
-scipy
-statsmodels
-scikit-learn
-pyproj
-openpyxl
-lightgbm
-lifelines
-pytest
+pandas>=2.2.0,<3  # locmodel/studies/beauty.py fails on pandas 3 (ArrowStringArray groupby keys)
+numpy>=1.26.0
+pyarrow>=15.0.0
+scipy>=1.12.0
+statsmodels>=0.14.0
+scikit-learn>=1.4.0
+pyproj>=3.6.0
+openpyxl>=3.1.0
+lightgbm>=4.0.0
+lifelines>=0.28.0
+pytest>=8.0.0
+xlrd>=2.0.1
+PyYAML>=6.0.1
+

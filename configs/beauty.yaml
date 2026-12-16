@@ -1,0 +1,183 @@
+study: beauty
+title: Beauty salons in France (NAF 96.02B)
+naf_codes:
+  - "96.02B"
+snapshot_date: "2026-05-01"
+min_population: 5000
+
+paths:
+  derived_dir: data/derived/beauty
+  site_dir: site_beauty
+  template_html: site_beauty/template.html
+  data_json: site_beauty/data.json
+  lab_json: site_beauty/lab.json
+  index_html: site_beauty/index.html
+  bootstrap_json: data/derived/rank_bootstrap.json
+
+features:
+  static:
+    - sh014
+    - sh1524
+    - sh65
+    - sh80
+    - sh_imm
+    - sh_nocar
+    - sh_sec
+    - ljpr
+    - ltour
+    - ld_pole50k
+    - is_top10
+    - cadres_10
+    - lpop
+    - physio
+    - women
+    - hyper
+    - clothes
+    - transit
+    - derm
+    - parttime
+  lab_vars:
+    - lpop
+    - sh014
+    - sh1524
+    - sh65
+    - sh80
+    - women
+    - sh_imm
+    - sh_nocar
+    - sh_sec
+    - ljpr
+    - ltour
+    - ld_pole50k
+    - is_top10
+    - cadres_10
+    - physio
+    - hyper
+    - clothes
+    - transit
+    - derm
+    - parttime
+    - lmed
+    - pov
+    - cadres
+    - ouvriers
+    - sh_appt
+    - movers
+    - lrent
+    - gyms
+    - perfume
+    - daytime
+    - wemp
+
+backtests:
+  robust_periods:
+    - {origin: "2019", end: "2023", prev: "2016"}
+    - {origin: "2016", end: "2019", prev: null}
+    - {origin: "2019", end: "2026", prev: "2016"}
+  survival:
+    open_start: "2016-01-01"
+    open_end: "2022-01-01"
+    train_end: 2018
+    test_start: 2019
+    train_vintage: 2016
+    test_vintage: 2019
+
+ranking:
+  stable_worst_rank_max: 40
+  min_median_income: 20000
+  slow_growth_watch_pct: 20
+  # Field-verified catalysts (2026-2028 window; audited live 2026-12-14 in docs/review/CATALYSTS.md)
+  shortlist_catalysts:
+    Aubervilliers:
+      catalyst: false
+      note: "Line 15 East station only in 2031; Le Millénaire mall has lost tenants"
+      file: "aubervilliers.md"
+    Champigny-sur-Marne:
+      catalyst: true
+      note: "Line 15 South station Bry-Villiers-Champigny announced for 2027; town-centre renewal with new retail space"
+      file: "champigny-sur-marne.md"
+    Pantin:
+      catalyst: false
+      note: "Line 15 East station in 2031; Quatre-Chemins eco-district timetable not confirmed"
+      file: "pantin.md"
+    Saint-Denis:
+      catalyst: true
+      note: "Pleyel hub: housing and shops from 2027 (Lumières Pleyel, Landy-Pleyel); Paris 8 university (about 23k students)"
+      file: "saint-denis.md"
+    Le Blanc-Mesnil:
+      catalyst: true
+      note: "Line 16 phase 1 terminus Parc du Blanc-Mesnil scheduled for 2028 (SGP Nov 2026) and ZAC Centre-Ville renewal through 2028; most of La Molette housing after 2030"
+      file: "le-blanc-mesnil.md"
+    Roubaix:
+      catalyst: true
+      note: "ZAC de l'Union lots from 2026 and shop-revival measures on Grand'Rue"
+      file: "roubaix.md"
+    Drancy:
+      catalyst: false
+      note: "Line 16 (Le Bourget) delayed to 2028 and Line 15 East (Drancy–Bobigny) only in 2031; Gaston-Roulaud housing runs to 2032; Seine-Saint-Denis vacancy is the highest in the region"
+      file: "drancy.md"
+    Saint-Nazaire:
+      catalyst: true
+      note: "Moulin du Pé housing under way (94+65 homes starting winter 2026–27; Hélyce bus line 3 opened Jan 2026); centre rents about 110–170 €/m²/yr, far below Nantes"
+      file: "saint-nazaire.md"
+    Colombes:
+      catalyst: false
+      note: "No new station before 2030; central market hall works start 2029 (opening 2032); most Petit-Colombes housing after 2028"
+      file: "colombes.md"
+    Aulnay-sous-Bois:
+      catalyst: false
+      note: "Line 16 station Aulnay–Val Francilia slipped to 2029 (SGP Nov 2026); ZAC Savigny just created (Dec 2026) with main housing post-2028"
+      file: "aulnay-sous-bois.md"
+    Vitry-sur-Seine:
+      catalyst: true
+      note: "Line 15 South stations scheduled for 2027 (SGP Nov 2026); Ardoines and Seine Gare Vitry districts (thousands of homes to about 2030)"
+      file: "vitry-sur-seine.md"
+    Clichy:
+      catalyst: true
+      note: "Line 14 already open; ZAC Seine/Liberté housing deliveries through 2028 near the town hall"
+      file: "clichy-la-garenne.md"
+    Créteil:
+      catalyst: true
+      note: "Line 15 South station Créteil-L'Échat scheduled for 2027 (SGP Nov 2026); Créteil Soleil regional mall (about 270 brands); UPEC university (about 42k students)"
+      file: "creteil.md"
+    Évry-Courcouronnes:
+      catalyst: true
+      note: "Renovated Le Spot centre and 2026–2029 town-centre public-space renewal (Grand Paris Sud); university campus and new student housing"
+      file: "evry-courcouronnes.md"
+    Nantes:
+      catalyst: true
+      note: "Tram lines 6 and 7 confirmed for late 2027 (Nantes Métropole Dec 2026); Île de Nantes, République and Pirmil-Les Isles housing; centre rents high (about 375–570 €/m²/yr)"
+      file: "nantes.md"
+    Paris 20e:
+      catalyst: false
+      note: "Population falling; dense existing supply on the boulevards"
+      file: "paris-18-19-20.md"
+    Lyon 7e:
+      catalyst: true
+      note: "T10 tram to Gerland slipped from late 2026 to Summer 2027 (SYTRAL); ZAC des Girondins final lots delivering 2026–27; Guillotière already has several nail and beauty salons"
+      file: "lyon-7.md"
+    Lyon 4e:
+      catalyst: false
+      note: "No 2024–2030 housing or transport project found; population flat to falling; established Croix-Rousse beauty offer"
+      file: "lyon-4.md"
+    Lyon 5e:
+      catalyst: false
+      note: "No confirmed urban or transport project; ageing neighbourhoods (Ménival, Point du Jour)"
+      file: "lyon-5.md"
+    Marseille 3e:
+      catalyst: false
+      note: "Euroméditerranée housing growth, but the Belle de Mai tram is pushed to 2028–2030+ (on hold Sept 2026) and incomes are the lowest in Marseille"
+      file: "marseille-3.md"
+
+ledger_targets:
+  # Reproduced against docs/review/NUMBERS.md within ±0.005
+  density_2019_r2: 0.359
+  density_2026_r2: 0.426
+  growth_2019_2023_full_r2: 0.300
+  growth_2019_2023_naive_r2: 0.203
+  city99_backtest_rho: 0.579
+  surv_auc_type_logit: 0.600
+  surv_auc_town_logit: 0.600
+  surv_auc_micro_logit: 0.600
+  n_units: 141
+  n_recommended: 5

@@ -1,43 +1,45 @@
-# Unverified Items & Open Work (Round 2)
+# Unverified Items & Open Work (Post–Round 3)
 
-**Date:** 2026-12-09  
-**Branch:** `review/round2` → `staging`
+**Date:** 2026-12-14  
+**Branch:** `review/round3` → `staging`
 
-Everything below was either impossible to verify from the data committed in this repository or deliberately deferred so Missions 0–5 could be finished completely and verified end-to-end. For every item, we list the exact data, external access, or engineering work needed to settle it.
+This file records what **was resolved during Round 3** and what **genuinely remains unverified or outside open public data** after Round 3.
 
 ---
 
-## 1. Historical INSEE Census & Income Vintages (2016–2019) in Backtests
-- **What is unverified:** `data/raw/insee/` contains only **RP 2023** (`base_cc_evol_struct_pop_2023`), **Filosofi 2023**, and **IRIS 2022**. Consequently, the 2016→2019 and 2019→2023 historical backtests in Beauty (`beauty/backtest.py`), Driving (`driving/backtest.py`), and Hair Spec A (`analysis/backtest_hair_pre2019.py`) pair point-in-time historical SIRENE stocks with 2023 commune demographics/income (slow-moving structural covariates, not outcome variables).
-- **Mitigation already tested:** In Hair Mission 4, we added Spec B (`room_pit2019_no_census23`) with **zero 2023 census/income features** (2019 SIRENE stock + 2019 high-street counts + physical geography + 2019 population only), confirming the exact same conclusion (`ρ = +0.133`, 95% CI `[-0.084, +0.356]`).
-- **What settles it:** Download historical INSEE commune census files (`base_cc_evol_struct_pop_2016`, `base_cc_evol_struct_pop_2018`, `FILOSOFI_CC_2016`/`2018`) from `insee.fr`, harmonize commune mergers (`COG 2025`), and re-run `beauty/backtest.py`, `driving/backtest.py`, and `analysis/backtest_hair_pre2019.py` with strictly vintage-matched demographics.
+## Closed in Round 3 (Previously Open in Round 2)
 
-## 2. Field-Checked 2026–2028 Local Catalysts & City Profile Sources
-- **What is unverified:** Hand-written catalyst claims and external news/municipality URLs in Beauty's 20 field notes (`beauty/shortlist.py`), Hair's 10 top city profiles (`analysis/edit_v2_plain.py` → `site/data.json`), and Driving's national test-wait box (`site_driving/template.html`) were checked for numerical consistency against derived files, **not** re-fetched live from municipal websites to verify whether 2026–2028 construction/transit timelines slipped.
-- **What settles it:** Live web verification of each external URL in `site/data.json → cities`, `beauty/shortlist.py`, and `site_driving/template.html`, updating any delayed project dates before client publication.
+1. **Historical INSEE Census & Income Vintages (`2016`–`2019`) in Backtests — CLOSED (Mission 2):** Downloaded official INSEE `RP 2016`, `RP 2019`, `RP Logement 2012/2017`, `Filosofi 2016/2018/2019`, and COG 2025 commune merger crosswalk (`data/raw/insee_hist/`, 17 MB), rebuilt all backtests, survival splits, and browser `#lab` datasets strictly `<= cut-off` (`docs/review/VINTAGE_BACKTESTS_M2.md`), and enforced `VintageLeakError` in `locmodel/features.py` + `tests/test_locmodel.py`.
+2. **Field-Checked 2026–2028 Catalysts, City Profiles & Source URLs — CLOSED (Mission 3):** Audited all 60 external claims live on 2026-12-14 (`docs/review/CATALYSTS.md`), updated Beauty shortlist tiers (`Aulnay-sous-Bois` Recommended→Conditional after SGP Nov 2026 Line 16 slip to 2029; `Le Blanc-Mesnil` Downgraded→Conditional on Line 16 2028 terminus), replaced dead/AI/broker Hair URLs with live official public links, and corrected Driving's 2026 inspector count (`80` exam posts opened vs `150` union demand).
+3. **Sole-Trader Move & Handover Rules — VALIDATED VIA OFFICIAL INSEE `StockEtablissementLiensSuccession` (Mission 6):** Cross-validated 160,410 sole traders (`106,072` closures) against INSEE's official 01 Dec 2026 predecessor–successor register (`data/raw/sirene/liens_succession_3naf.parquet`) + live BODACC sole-trader sample (`docs/review/SOLE_TRADER_VALIDATION_M6.md`): `91.2%–95.4%` of sole-trader moves and `19×–55×` enrichment of same-address handovers confirmed; sole-trader 3y survival agrees within `−1.0` to `+0.6 pp` of official `LiensSuccession` alone.
+4. **Unified `locmodel/` Shared Engine & YAML Configs — CLOSED (Mission 4):** All three studies rebuild via `python3 -m locmodel build <driving|beauty|hair|all>` from `configs/{driving,beauty,hair}.yaml`, matching all 29 `NUMBERS.md` ledger targets at `diff = 0.0000`, with superseded scripts archived in `legacy/`.
+5. **Pre-Registered Model Upgrades (Rule 8) — CLOSED (Mission 5):** Tested all 4 candidates (`IRIS gravity`, `département REML random effects`, `Poisson/NB2 exposure count GLMs for towns < 20k`, `pooled multi-window growth`) in `docs/review/MODEL_TESTS.md`; 0/4 beat incumbents under Rule 8 and all results (including losers) are documented.
 
-## 3. Prefecture Driving-Exam Slot Allocations & Commercial Street Rents
-- **What is unverified:**
-  - **Driving schools:** Prefecture-level exam-slot allocation rules for newly approved driving schools (`RDVPermis` quotas) are not published in open structured datasets. A city with high candidate demand per existing school can still constrain a new entrant's year-one throughput if the local prefecture allocates minimal initial exam slots.
-  - **All three studies:** Actual micro-street commercial rents (€/m²/yr), key money (`droit au bail`), and pedestrian footfall are not available in open datasets (only residential rent averages at commune level exist in `data/raw/other/`).
-- **What settles it:** Local commercial brokerage listings / lease comps (SeLoger Bureaux & Commerces, LeBonCoin Pro) and direct inquiry to each département's *Bureau Éducation Routière* (BER) before signing a lease.
+---
 
-## 4. BODACC Coverage of Sole Traders (`EI` / Micro-Entrepreneurs)
-- **What is unverified:** Official BODACC `vente` (business sale) and judicial liquidation validations (`survival/validate_bodacc.py`, `tools/validate_bodacc_all.py`) cover **RCS-registered companies** (`SARL`, `SAS`, `EURL`, `SASU`) because French micro-entrepreneurs rarely file *fonds de commerce* sales in BODACC. Move/handover accuracy for sole traders is inferred from the same SIRENE exact-SIREN / ≤25 m address-matching rules rather than direct court filings.
-- **What settles it:** Cross-matching sole-trader handovers against *Registre National des Entreprises* (RNE / INPI) full establishment history events or municipal commercial-lease transfer records.
+## Still Open / Unverified After Round 3
 
-## 5. Mission 6 — Unified `locmodel/` Shared Library & YAML Configs
-- **What is deferred:** Refactoring `pipeline/`, `analysis/`, `beauty/`, and `driving/` into a single shared `locmodel/` package (`panel`, `geo`, `features`, `validate`, `models`, `rank`, `export`) driven by `configs/*.yaml` was deliberately deferred until after Missions 0–5 passed and are reviewed on `staging`. Note that key reusable building blocks are already factored into `tools/leak_audit.py`, `tools/competing_risks.py`, `tools/validate_bodacc_all.py`, `tools/rank_bootstrap.py`, and `tools/check_page_numbers.py`, and all Mission 6 pytest invariants (stock identities, PLM non-double-counting, LODO fold separation, leak detector, `lab.json` columns) are already live in `tests/`.
-- **What settles it:** Dedicated engineering PR building `locmodel/` + `configs/{hair,beauty,driving}.yaml` and proving numerical reproduction of `docs/review/NUMBERS.md` to ±0.005 before migrating the three study directories.
+### 1. Prefecture Driving-Exam Slot Allocations (`RDVPermis`)
+- **What is missing:** Prefecture-level exam-slot allocation rules for newly approved driving schools (`RDVPermis` quotas and local *Bureau Éducation Routière* backlog wait times by département) are not published in open structured datasets. High candidate demand per existing school does not guarantee year-one exam-slot throughput for a new entrant.
+- **How to settle before a client decision:** Direct inquiry to the local prefecture's *Bureau Éducation Routière* (BER) and local trade syndicate (`Mobilians` / `UNIDEC`) in the target département before signing a lease.
 
-## 6. Mission 7 — Pre-Registered Candidate Model Upgrades (Rule 8)
-- **What is deferred:** The four candidate model ideas in `docs/ANTIGRAVITY_ROUND2.md` §3 Mission 7 were not run in Round 2:
-  1. Catchment/gravity accessibility from IRIS residents for PLM arrondissements and driving schools.
-  2. Département random-effects models for Beauty & Driving (already tested for Hair in `pipeline/model_v2.py`).
-  3. Count models with population exposure offset for small towns (`pop < 20k`).
-  4. Pooled multi-window growth forecasting (stacking 2016→19, 2019→23, 2022→26 with period fixed effects).
-- **What settles it:** Pre-register each experiment in `docs/review/MODEL_TESTS.md` (same units, same LODO folds, same window/cutoff, département-clustered bootstrap CI on metric difference excluding zero per Rule 8) and keep a challenger only if it strictly beats the incumbent.
+### 2. Street-Level Commercial Lease Rents, Key Money & Pedestrian Footfall
+- **What is missing:** Public open datasets cover only indicative *residential* apartment rents (`Carte des loyers 2023`, commune level) and SIRENE/BPE point counts. Actual micro-street commercial rents (€/m²/yr), *droit au bail* / *pas-de-porte*, storefront visibility, haircut/lesson pricing, and pedestrian counts are not publicly available nationwide.
+- **Impact:** Confirmed by our survival models across all three trades — public data caps business-level 3-year survival AUC at `~0.60–0.70` (`location alone ~0.54–0.60`). The remainder is site- and operator-specific.
+- **How to settle:** On-site feasibility audit (commercial lease comparables, footfall counts, pricing mystery-shopping, local Google Maps review audit).
 
-## 7. Hair Site Live Vercel Deployment Check
-- **What is unverified:** `gh api` statuses on `staging` show automated Vercel preview deployments for `beauty-salons-france` and `driving-schools-france`; no Vercel project status check is attached to `site/` (Hair) on this repository's GitHub commit statuses.
-- **What settles it:** Confirm whether `site/` deploys via a separate Vercel project or manual deployment, and visually inspect `site/index.html` locally (`python3 -m http.server` from `site/`) before merging `staging` → `main`.
+### 3. INPI RNE Authenticated Sole-Trader Closure Motives (Voluntary Exit vs Financial Distress)
+- **What is missing:** Live check on 2026-12-14 confirmed `registre-national-entreprises.inpi.fr/api/companies/{siren}` returns **`HTTP 401 Unauthorized`** (requires an INPI account & OAuth token), `data.inpi.fr` returns `HTTP 403`, `recherche-entreprises.api.gouv.fr` explicitly omits predecessor–successor links and non-diffusible sole traders, and no open bulk RNE dump exists on `data.gouv.fr`.
+- **Exact remaining gap:** While INSEE `StockEtablissementLiensSuccession` validates `91%–95%` of sole-trader moves and confirms `19×–55×` handover enrichment (Mission 6), it cannot separate *voluntary retirement / career switch* from *financial distress* among the `75%–95%` of sole-trader clean closures that never appear in BODACC, nor confirm whether the remaining `~52%–72%` of same-address sole-trader handovers without a formal INSEE `continuiteEconomique` flag were informal lease re-lets vs undeclared goodwill sales.
+- **How to settle:** Register an INPI RNE API account (free under French public-data licence, requires OAuth login) and pull formal `radiation` / `cessation` event codes on a sample of sole-trader closures.
+
+### 4. Historical BPE Vintages (Pre-2025 Equipment Counts) & Non-Vintage Static Geo Proxies
+- **What is missing:** INSEE's historical `BPE` archives (`2016`/`2019`) were not downloaded in raw form; in Mission 2, pre-cut-off equipment densities (`physio`, `derm`, `clothes`, `hyper`, `lycees`, `higher`, `stations`, `apprent`, `ftravail`, `ltour`) were reconstructed strictly point-in-time from the 43.3M-row SIRENE establishment stock (`dateCreation < cut-off` and not closed before cut-off). Correlation against BPE 2025 is high (`0.72–0.92` for retail/physio/higher-ed), lower for public schools/stations (`0.42–0.58`) where SIRENE head-office vs campus coding differs from BPE.
+- **How to settle:** Download INSEE archived `BPE 2016` and `BPE 2019` ZIPs from `insee.fr` if exact BPE-series backtesting is ever needed (low expected impact given Driving's `2019→2026` growth `ρ = 0.67` was unchanged under vintage SIRENE proxies).
+
+### 5. Hair Site (`site/`) Automated Vercel Preview Integration
+- **What is unverified:** GitHub commit statuses on `staging` show live automated Vercel preview deployments for `beauty-salons-france` (`site_beauty/`) and `driving-schools-france` (`site_driving/`), but no Vercel GitHub integration is attached to `site/` (Hair).
+- **How to settle:** Confirm how `site/` is hosted/deployed (separate Vercel project or manual push) and visually inspect `site/index.html` locally (`python3 -m http.server` inside `site/`) before merging `staging` → `main`.
+
+### 6. Time-Decay of Live Catalyst Timetables (Post–December 2026)
+- **What is unverified:** All 60 external catalyst/profile URLs were verified live on **2026-12-14** (`docs/review/CATALYSTS.md`), including Société des Grands Projets' November 2026 Grand Paris Express schedule and SYTRAL's Summer 2027 T10 schedule. Infrastructure timelines in France slip frequently; these notes should be re-checked before any client capital commitment in 2027+.

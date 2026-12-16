@@ -56,8 +56,10 @@ const rankcorr=(a,b)=>{const rk=z=>{const o=z.map((v,i)=>[v,i]).sort((p,q)=>p[0]
 // ---------- features ----------
 const g=(r,c)=>r[ix[c]];
 function staticVal(r,k){if(k==='ret')return g(r,'ret2026');if(k==='food')return g(r,'food2026');if(k==='ldh')return Math.log((g(r,'h_2026')+.5)/g(r,'pop')*1000);return g(r,k)}
-function growthVal(r,k,o,p,ov){if(ov&&k in ov)return ov[k];if(k==='ld')return Math.log((g(r,'b_'+o)+.5)/g(r,'pop')*1000);if(k==='mom')return Math.log((g(r,'b_'+o)+.5)/(g(r,'b_'+p)+.5));
- if(k==='ret')return g(r,'ret'+o);if(k==='food')return g(r,'food'+o);if(k==='ldh')return Math.log((g(r,'h_'+o)+.5)/g(r,'pop')*1000);return g(r,k)}
+function growthVal(r,k,o,p,ov){if(ov&&k in ov)return ov[k];const pv=('v'+o+'_pop' in ix)?g(r,'v'+o+'_pop'):g(r,'pop');
+ if(k==='ld')return Math.log((g(r,'b_'+o)+.5)/pv*1000);if(k==='mom')return Math.log((g(r,'b_'+o)+.5)/(g(r,'b_'+p)+.5));
+ if(k==='ret')return ('v'+o+'_ret' in ix)?g(r,'v'+o+'_ret'):g(r,'ret'+o);if(k==='food')return ('v'+o+'_food' in ix)?g(r,'v'+o+'_food'):g(r,'food'+o);
+ if(k==='ldh')return Math.log((g(r,'h_'+o)+.5)/pv*1000);const vk='v'+o+'_'+k;return (vk in ix)?g(r,vk):g(r,k)}
 const dVars=()=>VARS.filter(v=>on.has(v[0])&&v[2]!=='Growth only').map(v=>v[0]);
 function gVars(){const[,,p]=$('lPer').value.split(',');return VARS.filter(v=>on.has(v[0])&&!(v[0]==='mom'&&!p)).map(v=>v[0])}
 function sample(){const m=+$('lMin').value;return rows.map((r,i)=>i).filter(i=>g(rows[i],'pop')>=m)}
